@@ -9,25 +9,21 @@ const teamSource = [
 		githubId: 17621558
 	},
 	{
-		name: 'Marco',
-		username: 'MarcoBllfr',
-		role: 'Mobile Dev',
-		github: 'https://github.com/MarcoBllfr',
-		githubId: 122992858
-	},
-	{
-		name: 'Giulia',
-		username: 'hikarii2',
-		role: 'Designer UI/UX',
-		github: 'https://github.com/hikarii2',
-		githubId: 242011098
+		name: 'Aether',
+		username: 'Aether-V',
+		role: 'AI Engineer',
+		// GitHub account Aether-V is currently suspended: the link starts resolving once restored.
+		// Its GitHub avatar is still the stale one: serve the new Aether logo locally and add
+		// `githubId: 336262835` back once the account is unbanned.
+		github: 'https://github.com/Aether-V',
+		avatar: '/aether-logo.png'
 	}
 ] satisfies SiteTeamMember[];
 
 const team = teamSource.map(
 	(member): TeamMember => ({
 		...member,
-		avatarSrc: `https://avatars.githubusercontent.com/u/${member.githubId}?v=4&size=128`
+		avatarSrc: member.avatar ?? `https://avatars.githubusercontent.com/u/${member.githubId}?v=4&size=128`
 	})
 );
 export const SITE_URL = 'https://minepanel.xyz';

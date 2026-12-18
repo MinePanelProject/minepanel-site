@@ -427,8 +427,8 @@ nav a:hover { color: var(--green); }
   flex: none;
   object-fit: cover;
   display: block;
-  border: 2px solid #1e1e1e;
-  box-shadow: 4px 4px 0 #0a0a0a;
+  /* drop-shadow follows the image alpha: square avatars get a square shadow, shaped logos a shaped one */
+  filter: drop-shadow(4px 4px 0 #0a0a0a);
 }
 
 .team-block-avatar--placeholder {
@@ -810,7 +810,15 @@ footer {
 
 /* ─── RESPONSIVE ─── */
 @media (min-width: 640px) {
-  .team-roster { grid-template-columns: repeat(3, 1fr); }
+  .team-roster {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .team-block {
+    flex: 0 1 calc((100% - 48px) / 3);
+    min-width: 0;
+  }
 }
 
 @media (min-width: 751px) {

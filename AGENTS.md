@@ -65,9 +65,9 @@ Node is pinned by `.node-version` and `package.json#engines` (22.12.x).
   opt-out flag). The privacy notice describes the actual processing surface; if the surface changes,
   the notice and `/privacy` copy change with it.
 - **Never add a remote font, script or asset host** without a documented reason; fonts are self-hosted
-  from `static/fonts/` under the SIL Open Font License, team avatars are the only intentionally remote
-  images (GitHub's avatar service), and the Umami analytics scripts are the documented remote-script
-  exception (see `/privacy`).
+  from `static/fonts/` under the SIL Open Font License, GitHub-hosted team avatars are the only
+  intentionally remote images, other team avatars are local assets under `static/`, and the Umami
+  analytics scripts are the documented remote-script exception (see `/privacy`).
 - **Never claim unshipped behaviour as shipped**, and never soften a limitation into a promise. If a
   capability is exploratory, say so or omit it; if it is committed, it must match the owning
   repository's `ROADMAP.md`.

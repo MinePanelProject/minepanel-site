@@ -50,10 +50,11 @@
 				roadmap data.
 			</li>
 			<li>
-				Team avatars are loaded directly by your browser from GitHub's avatar service
-				(<code>avatars.githubusercontent.com</code>). That connection may disclose normal technical
-				request data, such as your IP address and user-agent or network metadata, to GitHub. This is
-				not used by MinePanel as analytics, advertising, or profiling.
+				Team avatars hosted on GitHub are loaded directly by your browser from GitHub's avatar
+				service (<code>avatars.githubusercontent.com</code>); other team avatars are served from this
+				site. The GitHub connection may disclose normal technical request data, such as your IP
+				address and user-agent or network metadata, to GitHub. This is not used by MinePanel as
+				analytics, advertising, or profiling.
 			</li>
 			<li>
 				If you follow a link to GitHub, the hosted dashboard, or another external service, that service
@@ -84,8 +85,9 @@
 			standard <code>umami.disabled</code> opt-out flag. Anonymous, cookieless usage statistics are
 			processed by MinePanel's self-hosted analytics service — aggregate page views, click positions,
 			scroll depth, and anonymized session replays — with input fields masked and sensitive areas
-			excluded from recording. It uses locally hosted fonts; team avatars are the intentional
-			remote exception and load from GitHub's avatar service. Platform security and request logging
+			excluded from recording. It uses locally hosted fonts; GitHub-hosted team avatars are the
+			intentional remote exception and load from GitHub's avatar service. Platform security and
+			request logging
 			may still occur at the infrastructure layer. A cookie banner is not used: the analytics are
 			anonymous, cookieless, and store no personal data.
 		</p>

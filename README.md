@@ -48,7 +48,7 @@ docs/                  # deployment notes
 
 Static presentation content is owned by this repository in typed TypeScript at
 [`src/lib/data/site-content.ts`](./src/lib/data/site-content.ts). This includes metadata, feature cards,
-tech-stack presentation, team data, GitHub links, and avatar IDs. Static copy changes require a
+tech-stack presentation, team data, GitHub links, and avatar assets. Static copy changes require a
 minepanel-site deployment.
 
 `src/routes/+page.server.ts` calls `loadSiteData()` at runtime. The loader fetches and validates only
@@ -71,7 +71,7 @@ browser dependencies* below).
 
 ## Privacy and browser dependencies
 
-The site has no advertising, profiling, marketing tracking, contact form, or non-essential cookie. It does not set cookies and does not store anything in `localStorage` or `sessionStorage` (the analytics script only reads the standard `umami.disabled` opt-out flag). Anonymous, cookieless usage statistics — aggregate page views, click positions, scroll depth — and masked, anonymized session replays are processed by a self-hosted Umami instance; this is the only analytics the site uses, input fields are masked, and sensitive areas are excluded from recording. The project fonts are served from `static/fonts/` under the SIL Open Font License, so normal homepage loads do not request Google Fonts. Team avatars remain dynamically loaded from GitHub's avatar service, which is documented in [`/privacy`](https://minepanel.xyz/privacy) together with Cloudflare platform logging, server-side GitHub content retrieval, and external links.
+The site has no advertising, profiling, marketing tracking, contact form, or non-essential cookie. It does not set cookies and does not store anything in `localStorage` or `sessionStorage` (the analytics script only reads the standard `umami.disabled` opt-out flag). Anonymous, cookieless usage statistics — aggregate page views, click positions, scroll depth — and masked, anonymized session replays are processed by a self-hosted Umami instance; this is the only analytics the site uses, input fields are masked, and sensitive areas are excluded from recording. The project fonts are served from `static/fonts/` under the SIL Open Font License, so normal homepage loads do not request Google Fonts. Team avatars for members with a GitHub profile are dynamically loaded from GitHub's avatar service (other team avatars are local assets under `static/`), which is documented in [`/privacy`](https://minepanel.xyz/privacy) together with Cloudflare platform logging, server-side GitHub content retrieval, and external links.
 
 ## Deployment
 

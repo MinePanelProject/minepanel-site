@@ -251,7 +251,7 @@ test.describe('homepage maturity pass', () => {
 		expect(await page.evaluate(() => document.activeElement?.classList.contains('nav-toggle'))).toBe(true);
 	});
 
-	test('team avatars remain GitHub-hosted and local fonts resolve', async ({ page }) => {
+	test('team avatars stay GitHub-hosted or same-origin and local fonts resolve', async ({ page }) => {
 		const thirdParty: string[] = [];
 		const fonts: string[] = [];
 		page.on('request', (request) => {
@@ -260,13 +260,14 @@ test.describe('homepage maturity pass', () => {
 			if (url.endsWith('.woff2')) fonts.push(url);
 		});
 		await ready(page);
-		await expect(page.locator('.team-block-avatar')).toHaveCount(3);
+		await expect(page.locator('.team-block-avatar')).toHaveCount(2);
 		const allowedThirdPartyPrefixes = [
 			'https://avatars.githubusercontent.com/',
 			'https://umami.okazakee.dev/'
 		];
-		expect(thirdParty.length).toBeGreaterThanOrEqual(3);
+		expect(thirdParty.length).toBeGreaterThanOrEqual(2);
 		expect(thirdParty.every((url) => allowedThirdPartyPrefixes.some((prefix) => url.startsWith(prefix)))).toBe(true);
+		expect(thirdParty.some((url) => url.startsWith('https://avatars.githubusercontent.com/'))).toBe(true);
 		expect(thirdParty.some((url) => url.startsWith('https://umami.okazakee.dev/'))).toBe(true);
 		expect(fonts.some((url) => url.includes('/fonts/press-start-2p-latin.woff2'))).toBe(true);
 		expect(fonts.some((url) => url.includes('/fonts/vt323-latin.woff2'))).toBe(true);
@@ -292,7 +293,7 @@ test.describe('homepage maturity pass', () => {
 		await expect(page.locator('#status')).toBeVisible();
 		await expect(page.locator('.feature-card')).toHaveCount(8);
 		await expect(page.locator('.stack-pill')).toHaveCount(13);
-		await expect(page.locator('.team-block')).toHaveCount(3);
+		await expect(page.locator('.team-block')).toHaveCount(2);
 		expect(await page.locator('.tl-phase-block').count()).toBeGreaterThan(0);
 		await context.close();
 	});
@@ -308,11 +309,16 @@ test.describe('data layer: ownership and roadmap fixtures', () => {
 	test('site presentation is local and remote roadmap data cannot replace it', () => {
 		expect(SITE_CONTENT.features).toHaveLength(8);
 		expect(SITE_CONTENT.stack).toHaveLength(13);
-		expect(SITE_CONTENT.team).toHaveLength(3);
-		expect(SITE_CONTENT.team.map((member) => member.githubId)).toEqual([17621558, 122992858, 242011098]);
-		expect(
-			SITE_CONTENT.team.every((member) => member.avatarSrc.startsWith('https://avatars.githubusercontent.com/'))
-		).toBe(true);
+		expect(SITE_CONTENT.team).toHaveLength(2);
+		expect(SITE_CONTENT.team.map((member) => member.name)).toEqual(['Cristian', 'Aether']);
+		expect(SITE_CONTENT.team.map((member) => member.avatarSrc)).toEqual([
+			'https://avatars.githubusercontent.com/u/17621558?v=4&size=128',
+			'/aether-logo.png'
+		]);
+		expect(SITE_CONTENT.team.map((member) => member.github)).toEqual([
+			'https://github.com/okazakee',
+			'https://github.com/Aether-V'
+		]);
 
 		const data = buildSiteData({
 			backend: {

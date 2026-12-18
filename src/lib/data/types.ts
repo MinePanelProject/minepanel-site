@@ -17,12 +17,16 @@ export interface SiteTeamMember {
 	name: string;
 	username: string;
 	role: string;
+	/** GitHub profile URL; empty when the member has no linked profile */
 	github: string;
-	githubId: number;
+	/** GitHub numeric id for the GitHub-hosted avatar; omitted when a local asset is used */
+	githubId?: number;
+	/** same-origin avatar asset under `static/`, used instead of the GitHub avatar */
+	avatar?: string;
 }
 
 export interface TeamMember extends SiteTeamMember {
-	/** dynamically loaded GitHub avatar URL */
+	/** GitHub avatar URL, or the same-origin asset from `avatar` */
 	avatarSrc: string;
 }
 export interface SiteMetadata {

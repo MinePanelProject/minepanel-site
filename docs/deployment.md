@@ -16,8 +16,9 @@ site deployment. The homepage loader fetches only roadmap sources from GitHub in
 runtime. Failures are isolated and fall back to truthful empty/unavailable roadmap states. These
 requests are server-side; the browser does not call GitHub APIs. Normal page loads use same-origin
 JavaScript, CSS, local assets, and locally hosted fonts, plus two intentional remote exceptions: the
-GitHub team avatar images, and the anonymous, cookieless analytics scripts served by the self-hosted
-Umami instance at `umami.okazakee.dev` (see `/privacy`).
+GitHub-hosted team avatar images (other team avatars are local assets under `static/`), and the
+anonymous, cookieless analytics scripts served by the self-hosted Umami
+instance at `umami.okazakee.dev` (see `/privacy`).
 
 ## Cloudflare Pages settings
 
