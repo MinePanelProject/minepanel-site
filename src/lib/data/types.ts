@@ -1,16 +1,67 @@
-export interface Feature {
-	icon: string;
-	title: string;
-	description: string;
-	coming: boolean;
-	/** 'aqua' | 'yellow' only; anything else is neutral */
-	accent: 'aqua' | 'yellow' | null;
+export type BadgeState = 'live' | 'planned' | 'neutral';
+
+export interface BadgeContent {
+	label: string;
+	state: BadgeState;
 }
 
-export interface StackEntry {
+export interface SectionCopy {
+	kicker: string;
+	heading: string;
+	description: string;
+}
+
+export type FeatureKind = 'deploy' | 'docker' | 'network' | 'roles' | 'metrics' | 'security';
+
+export interface Feature {
+	kind: FeatureKind;
+	heading: string;
+	description: string;
+}
+
+export interface RoleGroup {
+	badge: BadgeContent;
+	lines: string[];
+}
+
+export interface RoleCardContent {
+	role: 'admin' | 'player';
+	title: string;
+	headline: string;
+	description: string;
+	available: RoleGroup;
+	planned: RoleGroup;
+}
+
+export interface HeroAction {
 	label: string;
-	/** 'lang' | 'db' | 'infra' | 'auth' only; anything else is untyped */
-	type: string | null;
+	href: string;
+}
+
+export interface HeroContent {
+	badge: BadgeContent;
+	heading: string;
+	headingAccent: string;
+	descriptor: string;
+	copy: string;
+	primaryAction: HeroAction;
+	secondaryAction: HeroAction;
+	note: string[];
+}
+
+export interface SelfHostContent {
+	section: SectionCopy;
+	body: string;
+	buttonLabel: string;
+	buttonHref: string;
+	diagram: {
+		webLabel: string;
+		webUrl: string;
+		linkLabel: string;
+		hardwareLabel: string;
+		hardwareName: string;
+		containers: string[];
+	};
 }
 
 export interface SiteTeamMember {
@@ -29,24 +80,62 @@ export interface TeamMember extends SiteTeamMember {
 	/** GitHub avatar URL, or the same-origin asset from `avatar` */
 	avatarSrc: string;
 }
+
 export interface SiteMetadata {
 	title: string;
-	tagline: string;
-	description: string;
 	seoDescription: string;
-	heroDescription: {
-		before: string;
-		command: string;
-		after: string;
-	};
+}
+
+export type RoadmapKey = 'backend' | 'web' | 'mobile';
+
+export interface RoadmapTrackCopy {
+	/** short label shown on the tab */
+	label: string;
+	/** descriptor under the tab label */
+	subtitle: string;
+	/** heading used above the phase list when data is available */
+	panelTitle: string;
+	/** editorial line paired with the panel heading */
+	panelSubtitle: string;
+	emptyTitle: string;
+	emptyCopy: string;
+	sourceUrl: string;
 }
 
 export interface SiteContent {
 	metadata: SiteMetadata;
-	githubHref: string;
-	features: Feature[];
-	stack: StackEntry[];
-	team: TeamMember[];
+	hero: HeroContent;
+	features: {
+		section: SectionCopy;
+		items: Feature[];
+	};
+	roles: {
+		section: SectionCopy;
+		server: {
+			name: string;
+			caption: string;
+		};
+		cards: RoleCardContent[];
+	};
+	selfHost: SelfHostContent;
+	roadmap: {
+		section: SectionCopy;
+		tracks: Record<RoadmapKey, RoadmapTrackCopy>;
+	};
+	team: {
+		section: SectionCopy;
+		label: string;
+		buttonLabel: string;
+		buttonHref: string;
+		members: TeamMember[];
+	};
+	footer: {
+		description: string[];
+		projectHeading: string;
+		legalHeading: string;
+		backToTop: string;
+		disclaimer: string;
+	};
 }
 
 export interface PhaseItem {
@@ -69,24 +158,17 @@ export interface Phase {
 	collapsed: boolean;
 }
 
-export interface RoadmapTrack {
-	key: 'backend' | 'frontend' | 'mobile';
-	name: string;
-	subtitle: string;
-	repoLabel: string;
-	emptyTitle: string;
-	emptyCopy: string;
-	/** phase count text, e.g. '[ 6 PHASES ]' or '[ TBD ]' */
+export interface RoadmapTrack extends RoadmapTrackCopy {
+	key: RoadmapKey;
+	/** tab count, e.g. "10 PHASES" or "PLANNED" */
 	stateText: string;
-	/** source note text shown when this tab is active */
+	/** source note shown under the phase list when data is available */
 	sourceNote: string;
-	/** null = render empty state */
+	/** null = render the track's empty state */
 	phases: Phase[] | null;
 }
 
 export interface SiteData {
-	updatedAt: string | null;
 	content: SiteContent;
 	tracks: RoadmapTrack[];
 }
-

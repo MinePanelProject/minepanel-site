@@ -7,9 +7,12 @@ import {
 	parsePhases,
 	parseTrackEnvelope
 } from '../src/lib/data/validate';
-import { BACKEND_URL, FRONTEND_URL, MOBILE_URL } from '../src/lib/data/endpoints';
+import {
+	BACKEND_ROADMAP_URL,
+	MOBILE_ROADMAP_URL,
+	WEB_APP_ROADMAP_URL
+} from '../src/lib/data/endpoints';
 import { SITE_CONTENT } from '../src/lib/data/site-content';
-import { EMPTY_STATE } from '../src/lib/data/fallbacks';
 
 const CAND = 'http://127.0.0.1:8788';
 const pageErrors = new WeakMap<Page, string[]>();
@@ -27,7 +30,7 @@ async function ready(page: Page, path = '/') {
 		});
 	});
 	await page.goto(`${CAND}${path}`, { waitUntil: 'networkidle' });
-	await page.waitForSelector(path === '/' ? '#status' : '.legal-page', { timeout: 30000 });
+	await page.waitForSelector(path === '/' ? '#features' : '.legal-page', { timeout: 30000 });
 	await page.evaluate(() => document.fonts.ready);
 	await page.evaluate(() => {
 		document.querySelectorAll('img').forEach((image) => {
@@ -63,50 +66,200 @@ test.afterEach(async ({ page }) => {
 	expect(pageErrors.get(page), 'console/page/network errors observed').toEqual([]);
 });
 
-test.describe('homepage maturity pass', () => {
-	test('renders status, current capabilities, and roadmap', async ({ page }) => {
+test.describe('homepage redesign', () => {
+	test('renders the new hero, navigation, and section structure', async ({ page }) => {
 		await ready(page);
-		await expect(page.locator('#status')).toBeVisible();
-		await expect(page.locator('#status-title')).toHaveText('Usable today. Still being built.');
-		await expect(page.locator('.status-kicker--live')).toHaveText('[ EARLY ACCESS ]');
-		await expect(page.locator('#status')).toContainText('Create, start, stop, restart, and delete Minecraft servers');
-		await expect(page.locator('#status')).toContainText('Per-server OPEN, REQUEST, and PRIVATE access controls');
-		await expect(page.locator('#roadmap')).toBeVisible();
-		await expect(page.locator('.roadmap-tab')).toHaveCount(3);
-	});
+		await expect(page.locator('.site-nav')).toBeVisible();
+		await expect(page.locator('.site-nav .brand-wordmark')).toHaveText('MinePanel');
+		await expect(page.locator('.nav-panel .nav-item')).toHaveCount(7);
+		await expect(page.locator('.nav-item[data-kind="home"]')).toBeHidden();
+		await expect(page.locator('.nav-item[data-kind="external"]')).toHaveText('GitHub');
+		await expect(page.locator('.terrain-divider')).toHaveCount(2);
 
-	test('hero actions explain the deployment and hosted dashboard roles', async ({ page }) => {
-		await ready(page);
-		await expect(page.locator('.btn-primary')).toHaveAttribute(
+		await expect(page.locator('#about')).toBeVisible();
+		await expect(page.locator('.hero .badge')).toHaveText('EARLY ACCESS');
+		await expect(page.locator('.hero .badge')).toHaveAttribute('data-state', 'planned');
+		await expect(page.locator('h1')).toHaveText('MinePanel');
+		await expect(page.locator('.hero-heading')).toHaveText('One panel. Two perspectives.');
+		await expect(page.locator('.hero-descriptor')).toHaveText(
+			'Self-hosted Minecraft server management for admins and players.'
+		);
+		await expect(page.locator('.hero-copy')).toContainText(
+			'Manage the servers you run. Access the servers you play on.'
+		);
+		await expect(page.locator('.hero-actions .btn')).toHaveCount(2);
+		await expect(page.locator('.hero-actions .btn').first()).toHaveAttribute(
 			'href',
 			'https://github.com/MinePanelProject/minepanel-backend#quick-deploy'
 		);
-		await expect(page.locator('.btn-secondary')).toHaveAttribute('href', 'https://app.minepanel.xyz');
-		await expect(page.locator('.hero-app-note')).toContainText('self-hosted MinePanel instance');
-		await expect(page.locator('.hero-links a')).toHaveCount(2);
+		await expect(page.locator('.hero-actions .btn').first()).toContainText('Deploy MinePanel');
+		await expect(page.locator('.hero-actions .btn').last()).toHaveAttribute(
+			'href',
+			'https://app.minepanel.xyz'
+		);
+		await expect(page.locator('.hero-actions .btn').last()).toContainText('Open Web App');
+		await expect(page.locator('.hero-note')).toHaveText(
+			'Pre-stable release · Requires your own Docker host'
+		);
+		await expect(page.locator('.hero-note')).not.toContainText('Hosted web app');
+		await expect(page.locator('.scroll-cue')).toHaveAttribute('href', '#features');
+		await expect(page.locator('.scroll-cue svg rect')).toHaveCount(5);
+
+		for (const id of ['features', 'roles', 'selfhost', 'roadmap', 'team']) {
+			await expect(page.locator(`#${id}`)).toBeVisible();
+		}
+		await expect(page.locator('h1')).toHaveCount(1);
+		await expect(page.locator('h2')).toHaveCount(6);
 	});
 
-	test('quick deploy is current and footer links are present', async ({ page }) => {
+	test('core features grid matches the backend capabilities', async ({ page }) => {
 		await ready(page);
-		const deploy = page.locator('.deploy-box');
-		await expect(deploy).not.toContainText('git clone');
-		await expect(deploy).toContainText('raw.githubusercontent.com/MinePanelProject/minepanel-backend');
-		await expect(deploy).toContainText('curl');
-		await expect(deploy).toContainText('docker-compose.yml');
-		await expect(deploy).toContainText('.env.example');
-		await expect(deploy).toContainText('Caddyfile');
-		await expect(deploy).toContainText('cp .env.example .env');
-		await expect(deploy).toContainText("-i 's|^MINEPANEL_IMAGE=.*|MINEPANEL_IMAGE=ghcr.io/minepanelproject/minepanel-backend:edge|'");
-		await expect(deploy).toContainText('docker compose pull');
-		await expect(deploy).toContainText('docker compose up');
-		await expect(deploy).toContainText('no stable release is published yet');
-		await expect(page.locator('.deploy-doc-link')).toHaveAttribute(
+		await expect(page.locator('#features .section-kicker')).toHaveText('WHAT MAKES IT MINEPANEL');
+		await expect(page.locator('#features .section-title')).toHaveText('Core Features');
+		await expect(page.locator('#features')).toContainText(
+			'not every backend capability is exposed in the panel yet'
+		);
+		await expect(page.locator('.core-feature')).toHaveCount(6);
+		await expect(page.locator('.core-feature h3')).toHaveText([
+			'Deploy with Compose',
+			'Docker-native',
+			'Multi-backend',
+			'Roles & permissions',
+			'Live host metrics',
+			'Secure access'
+		]);
+		await expect(page.locator('.core-feature .core-icon svg')).toHaveCount(6);
+		const kinds = await page
+			.locator('.core-feature')
+			.evaluateAll((cards) => cards.map((card) => card.getAttribute('data-kind')));
+		expect(kinds).toEqual(['deploy', 'docker', 'network', 'roles', 'metrics', 'security']);
+	});
+
+	test('roles section separates available and planned experience', async ({ page }) => {
+		await ready(page);
+		await expect(page.locator('#roles .section-title')).toHaveText('Same server. Different tools.');
+		await expect(page.locator('.role-server')).toContainText('Survival SMP');
+		await expect(page.locator('.role-server')).toContainText('One example server, two roles');
+		await expect(page.locator('.role-card')).toHaveCount(2);
+
+		const admin = page.locator('.role-card[data-role="admin"]');
+		await expect(admin.locator('.role-title')).toHaveText('FOR ADMINS & MODS');
+		await expect(admin.locator('.role-headline')).toHaveText('Run your servers.');
+		await expect(admin.locator('.badge').nth(0)).toHaveText('AVAILABLE TODAY');
+		await expect(admin.locator('.badge').nth(0)).toHaveAttribute('data-state', 'live');
+		await expect(admin).toContainText('Create, start, stop and restart servers');
+		await expect(admin.locator('.badge').nth(1)).toHaveText('PLANNED EXPERIENCE');
+		await expect(admin.locator('.badge').nth(1)).toHaveAttribute('data-state', 'planned');
+		await expect(admin).toContainText('Console, backups, files and scheduled tasks');
+
+		const player = page.locator('.role-card[data-role="player"]');
+		await expect(player.locator('.role-title')).toHaveText('FOR PLAYERS');
+		await expect(player.locator('.role-headline')).toHaveText('Your game, your stats.');
+		await expect(player.locator('.badge').nth(0)).toHaveText('CURRENT EARLY ACCESS');
+		await expect(player.locator('.badge').nth(0)).toHaveAttribute('data-state', 'neutral');
+		await expect(player).toContainText('Basic account access and sign-in.');
+		await expect(player).toContainText('Personal stats and playtime per server');
+	});
+
+	test('self-hosted architecture diagram and team/footer context', async ({ page }) => {
+		await ready(page);
+		const selfhost = page.locator('#selfhost');
+		await expect(selfhost.locator('.section-kicker')).toHaveText('SELF-HOSTED BY DESIGN');
+		await expect(selfhost.locator('.section-title')).toHaveText('Your hardware. Your rules.');
+		await expect(selfhost).toContainText('The hosted web app connects directly to your backend.');
+		await expect(selfhost.locator('.diagram-web')).toContainText('Web panel');
+		await expect(selfhost.locator('.diagram-web')).toContainText('app.minepanel.xyz');
+		await expect(selfhost.locator('.diagram-link')).toHaveText('Direct HTTPS / WebSocket');
+		await expect(selfhost.locator('.diagram-hardware-label')).toHaveText('YOUR HARDWARE');
+		await expect(selfhost.locator('.diagram-hardware-name')).toHaveText(
+			'MinePanel backend + database'
+		);
+		await expect(selfhost.locator('.container-preview')).toHaveCount(2);
+		await expect(selfhost.locator('.container-preview').nth(0)).toContainText('Survival SMP');
+		await expect(selfhost.locator('.container-preview').nth(0)).toContainText('Docker container');
+		await expect(selfhost.locator('.container-preview').nth(1)).toContainText('Creative');
+		await expect(selfhost.locator('.btn')).toHaveAttribute(
 			'href',
 			'https://github.com/MinePanelProject/minepanel-backend/blob/master/docs/deployment.md'
 		);
-		await expect(page.locator('footer')).toBeVisible();
-		await expect(page.locator('footer')).not.toContainText('MinePanel contributors');
-		await expect(page.locator('footer a[href="/privacy"]')).toHaveCount(1);
+
+		const team = page.locator('#team');
+		await expect(team.locator('.section-title')).toHaveText('Build on your own terms.');
+		await expect(team.locator('.team-member')).toHaveCount(2);
+		await expect(team.locator('.team-name')).toHaveText(['Cristian', 'Aether']);
+		await expect(team.locator('.team-role')).toHaveText([
+			'@okazakee · Founder / Full-stack',
+			'@Aether-V · AI Engineer'
+		]);
+		await expect(team.locator('.team-actions .btn')).toHaveAttribute(
+			'href',
+			'https://github.com/MinePanelProject'
+		);
+
+		const footer = page.locator('footer');
+		await expect(footer).toContainText('Self-hosted Minecraft server management');
+		await expect(footer).toContainText('for admins and players.');
+		await expect(footer).toContainText('Not affiliated with Mojang Studios or Microsoft.');
+		await expect(footer.locator('a[href="/privacy"]')).toHaveCount(1);
+		await expect(footer.locator('a[href="#about"]')).toHaveCount(1);
+		await expect(footer.locator('a[href="https://app.minepanel.xyz"]')).toHaveCount(1);
+		await expect(
+			footer.locator(
+				'a[href="https://github.com/MinePanelProject/minepanel-site/blob/main/LICENSE"]'
+			)
+		).toHaveCount(1);
+	});
+
+	test('roadmap renders live tracks with accessible tabs and disclosures', async ({ page }) => {
+		await ready(page);
+		await expect(page.locator('#roadmap .section-title')).toHaveText('Roadmap');
+		await expect(page.locator('.roadmap-tab')).toHaveCount(3);
+		await expect(page.locator('.roadmap-tab .tab-title')).toHaveText(['Backend', 'Web app', 'Mobile']);
+		await expect(page.locator('.roadmap-tab .tab-sub')).toHaveText(['Core API', 'PWA', 'Native app']);
+		await expect(page.locator('#roadmap-tab-backend')).toHaveAttribute('aria-selected', 'true');
+		await expect(page.locator('#roadmap-panel-backend')).toBeVisible();
+		await expect(page.locator('#roadmap-panel-web')).toBeHidden();
+		await expect(page.locator('#roadmap-panel-mobile')).toBeHidden();
+		await expect(page.locator('.roadmap-statuskey')).toContainText('Completed');
+		await expect(page.locator('.roadmap-statuskey')).toContainText('In progress');
+		await expect(page.locator('.roadmap-statuskey')).toContainText('Future');
+
+		await expect(page.locator('#roadmap-panel-backend .phase').first()).toBeVisible();
+		await expect(page.locator('#roadmap-panel-backend .roadmap-metric')).toContainText(
+			/\d+\/\d+/
+		);
+		await expect(page.locator('#roadmap-panel-backend .roadmap-foot a')).toHaveAttribute(
+			'href',
+			'https://github.com/MinePanelProject/minepanel-backend/blob/master/roadmap.json'
+		);
+
+		const firstPhase = page.locator('#roadmap-panel-backend .phase').first();
+		if ((await firstPhase.getAttribute('open')) === null) {
+			await firstPhase.locator('summary').click();
+			await expect(firstPhase).toHaveAttribute('open', '');
+		}
+
+		await page.click('#roadmap-tab-web');
+		await expect(page.locator('#roadmap-panel-web')).toBeVisible();
+		await expect(page.locator('#roadmap-panel-backend')).toBeHidden();
+		await expect(page.locator('#roadmap-tab-web')).toHaveAttribute('aria-selected', 'true');
+		await expect(page.locator('#roadmap-panel-web .phase').first()).toBeVisible();
+		await expect(page.locator('#roadmap-panel-web .roadmap-metric')).toContainText(/\d+\/\d+/);
+		await expect(page.locator('#roadmap-panel-web .roadmap-foot a')).toHaveAttribute(
+			'href',
+			'https://github.com/MinePanelProject/minepanel-pwa/blob/master/roadmap.json'
+		);
+
+		await page.focus('#roadmap-tab-web');
+		await page.keyboard.press('ArrowRight');
+		await expect(page.locator('#roadmap-tab-mobile')).toHaveAttribute('aria-selected', 'true');
+		await expect(page.locator('#roadmap-panel-mobile')).toBeVisible();
+		if ((await page.locator('#roadmap-panel-mobile .phase').count()) === 0) {
+			await expect(page.locator('#roadmap-panel-mobile')).toContainText('Mobile app · Planned');
+		}
+		await page.keyboard.press('Home');
+		await expect(page.locator('#roadmap-tab-backend')).toHaveAttribute('aria-selected', 'true');
+		await expect(page.locator('#roadmap-panel-backend')).toBeVisible();
 	});
 
 	test('privacy route has dedicated metadata and notice content', async ({ page }) => {
@@ -118,17 +271,17 @@ test.describe('homepage maturity pass', () => {
 		await expect(page.locator('.legal-page')).toContainText('avatars.githubusercontent.com');
 		await expect(page.locator('.legal-page')).toContainText('not used by MinePanel as analytics');
 		await expect(page.locator('.legal-page')).toContainText('Cloudflare Pages/Workers');
+		await expect(page.locator('.legal-page')).toContainText('hosted MinePanel web app');
 		await expect(page.locator('.legal-page')).toContainText('Last updated:');
 	});
 
 	test('public SEO endpoints and homepage metadata remain canonical', async ({ page, request }) => {
 		await ready(page);
-		await expect(page.locator('h1')).toHaveCount(1);
-		await expect(page.locator('h2')).toHaveCount(5);
+		await expect(page).toHaveTitle(SITE_CONTENT.metadata.title);
 		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://minepanel.xyz/');
 		await expect(page.locator('meta[name="description"]')).toHaveAttribute(
 			'content',
-			'Self-hosted Minecraft server management panel. Run the backend, database, and Minecraft servers on your own hardware with Docker.'
+			SITE_CONTENT.metadata.seoDescription
 		);
 		await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
 			'content',
@@ -184,70 +337,51 @@ test.describe('homepage maturity pass', () => {
 		expect(sitemapBody).not.toContain('github.com');
 	});
 
-	test('llms.txt identifies authoritative project resources', async ({ request }) => {
+	test('llms.txt identifies authoritative project resources and positioning', async ({ request }) => {
 		const llms = await request.get(`${CAND}/llms.txt`);
 		expect(llms.ok()).toBe(true);
 		const body = await llms.text();
 		expect(body).toContain('# MinePanel');
 		expect(body).toContain('open-source');
 		expect(body).toContain('self-hosted');
+		expect(body).toContain('for admins and players');
 		expect(body).toContain('https://github.com/MinePanelProject/minepanel-backend');
 		expect(body).toContain('https://github.com/MinePanelProject/minepanel-pwa');
 		expect(body).toContain('https://github.com/MinePanelProject/minepanel-site');
 		expect(body).toContain(
 			'https://github.com/MinePanelProject/minepanel-backend/blob/master/docs/deployment.md'
 		);
+		expect(body).toContain('https://github.com/MinePanelProject/minepanel-backend/blob/master/roadmap.json');
+		expect(body).toContain('https://github.com/MinePanelProject/minepanel-pwa/blob/master/roadmap.json');
 		expect(body).not.toMatch(/coming soon|planned feature|will support/i);
-	});
-
-	test('back to top and roadmap interactions remain usable', async ({ page }) => {
-		await ready(page);
-		await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-		await expect(page.locator('.back-to-top')).toHaveClass(/visible/);
-		await page.locator('.back-to-top').click();
-		await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-
-		await page.click('#roadmap-tab-frontend');
-		await expect(page.locator('#roadmap-panel-frontend')).toBeVisible();
-		await expect(page.locator('#roadmap-panel-backend')).toBeHidden();
-		await page.focus('#roadmap-tab-frontend');
-		await page.keyboard.press('ArrowRight');
-		await expect(page.locator('#roadmap-tab-mobile')).toHaveAttribute('aria-selected', 'true');
-	});
-
-	test('roadmap markers use track-local presentation numbering', async ({ page }) => {
-		await ready(page);
-		const trackMarkers = await page.locator('.roadmap-panel').evaluateAll((panels) =>
-			panels.map((panel) => ({
-				id: panel.id,
-				markers: [...panel.querySelectorAll('.tl-dot')].map((marker) => marker.textContent?.trim() ?? '')
-			}))
-		);
-
-		expect(trackMarkers.map(({ id }) => id)).toEqual([
-			'roadmap-panel-backend',
-			'roadmap-panel-frontend',
-			'roadmap-panel-mobile'
-		]);
-		for (const { markers } of trackMarkers) {
-			expect(markers).toEqual(markers.map((_, index) => String(index + 1)));
-			expect(markers).not.toContain('next');
-			expect(markers).not.toContain('backend-2');
-		}
 	});
 
 	test('mobile navigation opens, closes, and retains valid links', async ({ page }) => {
 		await ready(page);
 		await page.setViewportSize({ width: 375, height: 812 });
+		const nav = page.locator('.site-nav');
 		const toggle = page.locator('.nav-toggle');
+		const panel = page.locator('.nav-panel');
+		const main = page.locator('#main-content');
+		await expect(toggle).toBeVisible();
+		await expect(toggle).toHaveText('');
+		await expect(toggle).toHaveAttribute('aria-label', 'Open navigation');
+		await expect(panel).toBeHidden();
 		await toggle.click();
-		await expect(page.locator('.nav-links')).toBeVisible();
-		await expect(page.locator('.nav-links a[href="#status"]')).toHaveCount(1);
-		await page.click('.nav-links a[href="#status"]');
-		await expect(page.locator('.nav-links')).toBeHidden();
+		await expect(panel).toBeVisible();
+		await expect(page.locator('.nav-item[data-kind="home"]')).toBeVisible();
+		await expect(nav).toHaveAttribute('data-state', 'open');
+		await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+		await expect(toggle).toHaveAttribute('aria-label', 'Close navigation');
+		await expect(main).toHaveAttribute('inert', '');
+		await page.click('.nav-panel .nav-item[href="#roles"]');
+		await expect(panel).toBeHidden();
+		await expect(nav).toHaveAttribute('data-state', 'closed');
+		expect(await main.getAttribute('inert')).toBeNull();
 		await toggle.click();
+		await expect(panel).toBeVisible();
 		await page.keyboard.press('Escape');
-		await expect(page.locator('.nav-links')).toBeHidden();
+		await expect(panel).toBeHidden();
 		expect(await page.evaluate(() => document.activeElement?.classList.contains('nav-toggle'))).toBe(true);
 	});
 
@@ -260,7 +394,7 @@ test.describe('homepage maturity pass', () => {
 			if (url.endsWith('.woff2')) fonts.push(url);
 		});
 		await ready(page);
-		await expect(page.locator('.team-block-avatar')).toHaveCount(2);
+		await expect(page.locator('.team-avatar')).toHaveCount(2);
 		const allowedThirdPartyPrefixes = [
 			'https://avatars.githubusercontent.com/',
 			'https://umami.okazakee.dev/'
@@ -290,32 +424,33 @@ test.describe('homepage maturity pass', () => {
 		const context = await browser.newContext({ javaScriptEnabled: false });
 		const page = await context.newPage();
 		await page.goto(CAND, { waitUntil: 'networkidle' });
-		await expect(page.locator('#status')).toBeVisible();
-		await expect(page.locator('.feature-card')).toHaveCount(8);
-		await expect(page.locator('.stack-pill')).toHaveCount(13);
-		await expect(page.locator('.team-block')).toHaveCount(2);
-		expect(await page.locator('.tl-phase-block').count()).toBeGreaterThan(0);
+		await expect(page.locator('h1')).toHaveText('MinePanel');
+		await expect(page.locator('.core-feature')).toHaveCount(6);
+		await expect(page.locator('.role-card')).toHaveCount(2);
+		await expect(page.locator('.team-member')).toHaveCount(2);
+		await expect(page.locator('.roadmap-tab')).toHaveCount(3);
+		expect(await page.locator('#roadmap-panel-backend .phase').count()).toBeGreaterThan(0);
 		await context.close();
 	});
 });
 
 test.describe('data layer: ownership and roadmap fixtures', () => {
 	test('roadmap endpoints use independently owned roadmap files', () => {
-		expect(BACKEND_URL).toMatch(/minepanel-backend\/refs\/heads\/master\/roadmap\.json$/);
-		expect(FRONTEND_URL).toMatch(/minepanel-pwa\/refs\/heads\/master\/roadmap\.json$/);
-		expect(MOBILE_URL).toMatch(/minepanel-mobile\/refs\/heads\/master\/roadmap\.json$/);
+		expect(BACKEND_ROADMAP_URL).toMatch(/minepanel-backend\/refs\/heads\/master\/roadmap\.json$/);
+		expect(WEB_APP_ROADMAP_URL).toMatch(/minepanel-pwa\/refs\/heads\/master\/roadmap\.json$/);
+		expect(MOBILE_ROADMAP_URL).toMatch(/minepanel-mobile\/refs\/heads\/master\/roadmap\.json$/);
 	});
 
 	test('site presentation is local and remote roadmap data cannot replace it', () => {
-		expect(SITE_CONTENT.features).toHaveLength(8);
-		expect(SITE_CONTENT.stack).toHaveLength(13);
-		expect(SITE_CONTENT.team).toHaveLength(2);
-		expect(SITE_CONTENT.team.map((member) => member.name)).toEqual(['Cristian', 'Aether']);
-		expect(SITE_CONTENT.team.map((member) => member.avatarSrc)).toEqual([
+		expect(SITE_CONTENT.features.items).toHaveLength(6);
+		expect(SITE_CONTENT.roles.cards).toHaveLength(2);
+		expect(SITE_CONTENT.team.members).toHaveLength(2);
+		expect(SITE_CONTENT.team.members.map((member) => member.name)).toEqual(['Cristian', 'Aether']);
+		expect(SITE_CONTENT.team.members.map((member) => member.avatarSrc)).toEqual([
 			'https://avatars.githubusercontent.com/u/17621558?v=4&size=128',
 			'/aether-logo.png'
 		]);
-		expect(SITE_CONTENT.team.map((member) => member.github)).toEqual([
+		expect(SITE_CONTENT.team.members.map((member) => member.github)).toEqual([
 			'https://github.com/okazakee',
 			'https://github.com/Aether-V'
 		]);
@@ -328,12 +463,18 @@ test.describe('data layer: ownership and roadmap fixtures', () => {
 				team: [],
 				phases: []
 			},
-			frontend: null,
+			web: null,
 			mobile: null
 		});
 		expect(data.content).toBe(SITE_CONTENT);
-		expect(data.content.metadata.title).toBe('MinePanel - Self-Hosted Minecraft Server Manager');
-		expect(data.tracks.find((track) => track.key === 'backend')?.phases).toBeNull();
+		expect(data.content.metadata.title).toBe(
+			'MinePanel — Self-Hosted Minecraft Server Management for Admins and Players'
+		);
+		const backend = data.tracks.find((track) => track.key === 'backend');
+		expect(backend?.phases).toBeNull();
+		expect(backend?.stateText).toBe('UNAVAILABLE');
+		expect(data.tracks.find((track) => track.key === 'web')?.stateText).toBe('UNAVAILABLE');
+		expect(data.tracks.find((track) => track.key === 'mobile')?.stateText).toBe('PLANNED');
 	});
 
 	test('published roadmap envelope is parsed with phases and updatedAt', () => {
@@ -355,17 +496,12 @@ test.describe('data layer: ownership and roadmap fixtures', () => {
 		expect(track.phases).toHaveLength(1);
 		expect(track.updatedAt).toBe('2026-05-01');
 		expect(track.phases?.[0].status).toBe('wip');
-		const built = buildTrack(
-			'frontend',
-			'Web',
-			'Dashboard',
-			'[ Dashboard / Web ]',
-			EMPTY_STATE.frontend,
-			track.phases,
-			track.updatedAt
-		);
-		expect(built.sourceNote).toBe('[ live data - last updated: 2026-05-01 ]');
-		expect(built.stateText).toBe('[ 1 PHASE ]');
+		expect(track.phases?.[0].badge).toBe('IN PROGRESS');
+		expect(track.phases?.[0].collapsed).toBe(false);
+		const built = buildTrack('web', track.phases, track.updatedAt);
+		expect(built.sourceNote).toBe('Repository snapshot · 2026-05-01');
+		expect(built.stateText).toBe('1 PHASE');
+		expect(built.panelTitle).toBe(SITE_CONTENT.roadmap.tracks.web.panelTitle);
 	});
 
 	test('semantic phase IDs remain unchanged during normalization', () => {
@@ -382,10 +518,20 @@ test.describe('data layer: ownership and roadmap fixtures', () => {
 		expect(phases.map((phase) => phase.id)).toEqual(ids);
 	});
 
+	test('phase disclosure defaults only open active work', () => {
+		const phases = parsePhases([
+			{ id: '1', label: 'Phase 1', name: 'Done', status: 'completed', description: 'x' },
+			{ id: '2', label: 'Phase 2', name: 'Active', status: 'wip', description: 'x' },
+			{ id: '3', label: 'Phase 3', name: 'Later', status: 'future', description: 'x' }
+		]);
+		expect(phases.map((phase) => phase.collapsed)).toEqual([true, false, true]);
+		expect(phases.map((phase) => phase.badge)).toEqual(['DONE', 'IN PROGRESS', 'FUTURE']);
+	});
+
 	test('one unavailable roadmap source degrades independently', () => {
 		const data = buildSiteData({
 			backend: null,
-			frontend: {
+			web: {
 				updatedAt: '2026-05-01',
 				phases: [
 					{
@@ -400,9 +546,15 @@ test.describe('data layer: ownership and roadmap fixtures', () => {
 			},
 			mobile: null
 		});
-		expect(data.tracks.find((track) => track.key === 'backend')?.sourceNote).toBe('[ roadmap data unavailable ]');
-		expect(data.tracks.find((track) => track.key === 'frontend')?.phases).toHaveLength(1);
-		expect(data.tracks.find((track) => track.key === 'mobile')?.sourceNote).toBe('[ public roadmap not published ]');
+		const backend = data.tracks.find((track) => track.key === 'backend');
+		const web = data.tracks.find((track) => track.key === 'web');
+		const mobile = data.tracks.find((track) => track.key === 'mobile');
+		expect(backend?.phases).toBeNull();
+		expect(backend?.sourceNote).toBe('');
+		expect(web?.phases).toHaveLength(1);
+		expect(web?.sourceNote).toBe('Repository snapshot · 2026-05-01');
+		expect(mobile?.phases).toBeNull();
+		expect(mobile?.stateText).toBe('PLANNED');
 	});
 
 	test('status normalization and progress clamping', () => {

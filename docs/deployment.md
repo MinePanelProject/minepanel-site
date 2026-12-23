@@ -11,7 +11,8 @@ CSR disabled, and prerendering enabled by default. The homepage opts out with
 content with validated roadmap JSON fetched at request time and sends `no-cache, must-revalidate`,
 so a fresh deployment is visible immediately. The `/privacy` route uses the default prerender behavior.
 
-Static presentation content lives in `src/lib/data/site-content.ts`. Changes to that content require a
+Static presentation content lives in `src/lib/data/site-content.ts` (hero, core features, admin/player
+roles, self-hosted architecture, roadmap labels, team, footer). Changes to that content require a
 site deployment. The homepage loader fetches only roadmap sources from GitHub in the Cloudflare
 runtime. Failures are isolated and fall back to truthful empty/unavailable roadmap states. These
 requests are server-side; the browser does not call GitHub APIs. Normal page loads use same-origin
@@ -42,9 +43,9 @@ deployments are created for pull requests; rollbacks are available in the Cloudf
 The website owns its presentation content locally in typed TypeScript. Factual implementation
 progress remains remote and is independently owned by each implementation repository:
 
-- `roadmap.json` from `minepanel-backend`
-- `roadmap.json` from `minepanel-pwa`
-- the mobile `roadmap.json` when published
+- `roadmap.json` from `minepanel-backend` (Backend tab)
+- `roadmap.json` from `minepanel-pwa` (Web app tab)
+- the mobile `roadmap.json` when published (Mobile tab; otherwise shown as planned)
 
 Each `roadmap.json` is the published machine-readable projection of that repository's `ROADMAP.md`,
 which carries the rationale, dependencies and gates behind the progress items. Roadmap updates do not

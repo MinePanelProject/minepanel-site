@@ -1,4 +1,4 @@
-import { BACKEND_URL, FRONTEND_URL, MOBILE_URL } from './endpoints';
+import { BACKEND_ROADMAP_URL, MOBILE_ROADMAP_URL, WEB_APP_ROADMAP_URL } from './endpoints';
 import { buildSiteData } from './validate';
 import type { SiteData } from './types';
 
@@ -53,11 +53,11 @@ async function fetchJson(url: string): Promise<unknown | null> {
  * Every endpoint is independent: a failure only degrades its own section.
  */
 export async function loadSiteData(): Promise<SiteData> {
-	const [backend, frontend, mobile] = await Promise.all([
-		fetchJson(BACKEND_URL),
-		fetchJson(FRONTEND_URL),
-		fetchJson(MOBILE_URL)
+	const [backend, web, mobile] = await Promise.all([
+		fetchJson(BACKEND_ROADMAP_URL),
+		fetchJson(WEB_APP_ROADMAP_URL),
+		fetchJson(MOBILE_ROADMAP_URL)
 	]);
 
-	return buildSiteData({ backend, frontend, mobile });
+	return buildSiteData({ backend, web, mobile });
 }

@@ -1,8 +1,8 @@
 # MinePanel Site
 
-SvelteKit site for [minepanel.xyz](https://minepanel.xyz), the public landing page for MinePanel: a self-hosted Minecraft server management panel.
+SvelteKit site for [minepanel.xyz](https://minepanel.xyz), the public site for MinePanel: a self-hosted Minecraft server management panel for admins and players.
 
-The site uses TypeScript, SvelteKit, and [`@sveltejs/adapter-cloudflare`](https://svelte.dev/docs/kit/adapter-cloudflare). It is served by Cloudflare Pages with a Pages Worker for the runtime landing route. The homepage is intentionally not fully prerendered: its server loader fetches and validates current project content and roadmap data, revalidating on every request (`no-cache, must-revalidate`) so new deployments are immediately visible. Only the remote roadmap fetches are cached, at the Cloudflare subrequest layer. The `/privacy` route is prerendered.
+The site uses TypeScript, SvelteKit, and [`@sveltejs/adapter-cloudflare`](https://svelte.dev/docs/kit/adapter-cloudflare). It is served by Cloudflare Pages with a Pages Worker for the runtime landing route. The homepage is intentionally not fully prerendered: its server loader fetches and validates current roadmap data, revalidating on every request (`no-cache, must-revalidate`) so new deployments are immediately visible. Only the remote roadmap fetches are cached, at the Cloudflare subrequest layer. The `/privacy` route is prerendered.
 
 ## Requirements
 
@@ -27,19 +27,21 @@ src/
   routes/
     +layout.ts         # shared SSR/prerender/CSR flags
     +layout.svelte     # metadata, canonical URLs, and global styles
-    +page.server.ts    # runtime homepage data loader and revalidation headers
+    +page.server.ts    # runtime homepage roadmap loader and revalidation headers
     +page.svelte       # homepage section composition
     privacy/            # prerendered Privacy Notice route
+    sitemap.xml/       # generated sitemap
   lib/
-    components/        # page sections: Nav, Hero, ProjectStatus, Features,
-                       # TechStack, QuickDeploy, Team, Footer, roadmap/*
+    components/        # Nav, Hero, Brand, Button, Badge, SectionHeading,
+                       # TerrainDivider, Features, Roles, RoleCard, SelfHost,
+                       # Team, Footer, roadmap/*
     data/              # local typed site content, roadmap endpoints/validation/loading
-    styles/             # design tokens + global CSS
+    styles/            # design tokens + global, primitive, section and roadmap CSS
 static/
   fonts/               # locally hosted Press Start 2P and VT323 WOFF2 files
-  robots.txt, sitemap.xml, llms.txt
-  favicon.png, og.png, logo-hero.png, icon-512.png
-  interactions.js      # framework-independent browser interactions
+  robots.txt, llms.txt
+  favicon.png, og.png, logo-hero.png, icon-512.png, aether-logo.png
+  interactions.js      # framework-independent tab and mobile-nav interactions
 tests/                 # Playwright behavior and data-layer tests
 docs/                  # deployment notes
 ```
@@ -47,8 +49,9 @@ docs/                  # deployment notes
 ## Content and data loading
 
 Static presentation content is owned by this repository in typed TypeScript at
-[`src/lib/data/site-content.ts`](./src/lib/data/site-content.ts). This includes metadata, feature cards,
-tech-stack presentation, team data, GitHub links, and avatar assets. Static copy changes require a
+[`src/lib/data/site-content.ts`](./src/lib/data/site-content.ts). This includes metadata, the hero,
+core-feature cards, admin/player role cards, the self-hosted architecture diagram, roadmap
+presentation labels, team data, GitHub links, and avatar assets. Static copy changes require a
 minepanel-site deployment.
 
 `src/routes/+page.server.ts` calls `loadSiteData()` at runtime. The loader fetches and validates only
@@ -63,7 +66,7 @@ Each `roadmap.json` is the published machine-readable projection of that reposit
 engineering sources and are not consumed by this site).
 
 Each request has an independent timeout and is validated before it reaches the roadmap components.
-Missing or invalid sources degrade only their own roadmap section. These are server-side
+Missing or invalid sources degrade only their own roadmap track. These are server-side
 Cloudflare/runtime requests; the browser does not fetch GitHub APIs or roadmap JSON. Roadmap updates
 therefore do not require a minepanel-site deployment. The site has no star counter or client-side
 content fetch; the only analytics it uses are anonymous, cookieless, and self-hosted (see *Privacy and
@@ -71,7 +74,7 @@ browser dependencies* below).
 
 ## Privacy and browser dependencies
 
-The site has no advertising, profiling, marketing tracking, contact form, or non-essential cookie. It does not set cookies and does not store anything in `localStorage` or `sessionStorage` (the analytics script only reads the standard `umami.disabled` opt-out flag). Anonymous, cookieless usage statistics — aggregate page views, click positions, scroll depth — and masked, anonymized session replays are processed by a self-hosted Umami instance; this is the only analytics the site uses, input fields are masked, and sensitive areas are excluded from recording. The project fonts are served from `static/fonts/` under the SIL Open Font License, so normal homepage loads do not request Google Fonts. Team avatars for members with a GitHub profile are dynamically loaded from GitHub's avatar service (other team avatars are local assets under `static/`), which is documented in [`/privacy`](https://minepanel.xyz/privacy) together with Cloudflare platform logging, server-side GitHub content retrieval, and external links.
+The site has no advertising, profiling, marketing tracking, contact form, or non-essential cookie. It does not set cookies and does not store anything in `localStorage` or `sessionStorage` (the analytics script only reads the standard `umami.disabled` opt-out flag). Anonymous, cookieless usage statistics — aggregate page views, click positions, scroll depth — and masked, anonymized session replays are processed by a self-hosted Umami instance; this is the only analytics the site uses, input fields are masked, and sensitive areas are excluded from recording. The project fonts are served from `static/fonts/` under the SIL Open Font License, so normal homepage loads do not request Google Fonts. Team avatars for members with a GitHub profile are dynamically loaded from GitHub's avatar service (`avatars.githubusercontent.com`); the other team avatar is served from this site. The analytics scripts load from `umami.okazakee.dev`. See [`src/routes/privacy/+page.svelte`](./src/routes/privacy/+page.svelte) for the full notice.
 
 ## Deployment
 
@@ -82,9 +85,9 @@ Hosted on **Cloudflare Pages**, connected to this repository:
 - output directory: `.svelte-kit/cloudflare`
 - Node version: 22.12.x
 
-`svelte.config.js` routes requests through the Cloudflare adapter. The homepage opts into runtime rendering with `prerender = false` and sends `no-cache, must-revalidate`, so deployed HTML is never served stale; remote roadmap fetches are cached by Cloudflare at the subrequest layer (2xx 10 minutes, 404 60 s, 5xx never). Static assets and `/privacy` remain prerendered. `wrangler.jsonc` contains the `nodejs_als` compatibility flag and no account IDs or secrets.
+`svelte.config.js` routes requests through the Cloudflare adapter. The homepage opts into runtime rendering with `prerender = false` and sends `no-cache, must-revalidate`, so deployed HTML is never served stale; remote roadmap fetches are cached by Cloudflare at the subrequest layer (2xx 10 minutes, 404 60 s, 5xx never). Static assets and `/privacy` remain prerendered. `wrangler.jsonc` contains the `nodejs_als` compatibility flag and no account IDs or secrets. See [`docs/deployment.md`](./docs/deployment.md).
 
 ## Related projects
 
 - [`minepanel-backend`](https://github.com/MinePanelProject/minepanel-backend): self-hosted NestJS API, PostgreSQL, Caddy, Docker orchestration, authentication, and server lifecycle — engineering documentation in [`SPEC.md`](https://github.com/MinePanelProject/minepanel-backend/blob/master/SPEC.md), [`ARCHITECTURE.md`](https://github.com/MinePanelProject/minepanel-backend/blob/master/ARCHITECTURE.md), [`ROADMAP.md`](https://github.com/MinePanelProject/minepanel-backend/blob/master/ROADMAP.md)
-- [`minepanel-pwa`](https://github.com/MinePanelProject/minepanel-pwa): hosted dashboard client for operator-selected self-hosted backends at [app.minepanel.xyz](https://app.minepanel.xyz) — engineering documentation in [`SPEC.md`](https://github.com/MinePanelProject/minepanel-pwa/blob/master/SPEC.md), [`ARCHITECTURE.md`](https://github.com/MinePanelProject/minepanel-pwa/blob/master/ARCHITECTURE.md), [`ROADMAP.md`](https://github.com/MinePanelProject/minepanel-pwa/blob/master/ROADMAP.md)
+- [`minepanel-pwa`](https://github.com/MinePanelProject/minepanel-pwa): hosted web app / PWA client for operator-selected self-hosted backends at [app.minepanel.xyz](https://app.minepanel.xyz) — engineering documentation in [`SPEC.md`](https://github.com/MinePanelProject/minepanel-pwa/blob/master/SPEC.md), [`ARCHITECTURE.md`](https://github.com/MinePanelProject/minepanel-pwa/blob/master/ARCHITECTURE.md), [`ROADMAP.md`](https://github.com/MinePanelProject/minepanel-pwa/blob/master/ROADMAP.md)

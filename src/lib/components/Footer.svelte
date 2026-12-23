@@ -1,32 +1,57 @@
 <script lang="ts">
-	let { githubHref }: { githubHref: string } = $props();
-	const getStartedHref = 'https://github.com/MinePanelProject/minepanel-backend#quick-deploy';
-	const webAppHref = 'https://app.minepanel.xyz';
+	import {
+		DEPLOYMENT_GUIDE_URL,
+		LICENSE_URL,
+		MINEPANEL_REPOSITORIES,
+		SITE_CONTENT,
+		WEB_APP_URL
+	} from '$lib/data/site-content';
+	import Brand from './Brand.svelte';
+
+	const { footer } = SITE_CONTENT;
+	const projectLinks = [
+		{ label: 'GitHub', href: MINEPANEL_REPOSITORIES.organization },
+		{ label: 'Documentation', href: DEPLOYMENT_GUIDE_URL },
+		{ label: 'Web app', href: WEB_APP_URL }
+	];
 </script>
 
-<footer>
+<footer class="site-footer">
 	<div class="footer-grid">
-		<div class="footer-brand">
-			<p class="footer-logo">Mine<span>Panel</span></p>
-			<p>Open source. Self-hosted. No cloud required.</p>
+		<div>
+			<Brand />
+			<p class="footer-description">
+				{#each footer.description as line, i}
+					{#if i > 0}<br />{/if}{line}
+				{/each}
+			</p>
+			<a class="footer-top" href="#about">
+				<svg
+					width="16"
+					height="16"
+					viewBox="0 0 16 16"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.5"
+					stroke-linecap="square"
+					aria-hidden="true"
+				>
+					<path d="M8 14V2M3 7l5-5 5 5" />
+				</svg>
+				{footer.backToTop}
+			</a>
 		</div>
 		<div class="footer-links">
-			<p class="footer-heading">Project</p>
-			<a href={githubHref} target="_blank" rel="noopener">GitHub</a>
-			<a href={getStartedHref} target="_blank" rel="noopener">Get Started / Documentation</a>
-			<a href="#roadmap">Roadmap</a>
-			<a href={webAppHref} target="_blank" rel="noopener">Web App</a>
+			<p class="footer-heading">{footer.projectHeading}</p>
+			{#each projectLinks as link (link.label)}
+				<a class="text-link" href={link.href} target="_blank" rel="noopener">{link.label}</a>
+			{/each}
 		</div>
 		<div class="footer-links">
-			<p class="footer-heading">Legal</p>
-			<a href="https://github.com/MinePanelProject/minepanel-site/blob/main/LICENSE" target="_blank" rel="noopener"
-				>MIT License</a
-			>
-			<a href="/privacy">Privacy</a>
+			<p class="footer-heading">{footer.legalHeading}</p>
+			<a class="text-link" href={LICENSE_URL} target="_blank" rel="noopener">MIT License</a>
+			<a class="text-link" href="/privacy">Privacy</a>
 		</div>
 	</div>
-	<p class="footer-disclaimer">
-		Not affiliated with Mojang Studios or Microsoft.<br />
-		Minecraft is a trademark of Mojang Synergies AB.
-	</p>
+	<p class="footer-disclaimer">{footer.disclaimer}</p>
 </footer>

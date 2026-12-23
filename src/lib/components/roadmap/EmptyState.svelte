@@ -1,9 +1,12 @@
 <script lang="ts">
-	let { title, copy }: { title: string; copy: string } = $props();
+	let {
+		title,
+		copy,
+		tone = 'unavailable'
+	}: { title: string; copy: string; tone?: 'planned' | 'unavailable' } = $props();
 </script>
 
-<div class="tbd-block" role="note">
-	<span class="tbd-glyph" aria-hidden="true">?</span>
-	<p class="tbd-title">{title}</p>
-	{#if copy}<p class="tbd-copy">{copy}</p>{/if}
+<div class="roadmap-empty" data-tone={tone}>
+	<p class="roadmap-empty-title">{title}</p>
+	<p class="roadmap-empty-copy">{copy}</p>
 </div>

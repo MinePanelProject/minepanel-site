@@ -1,7 +1,7 @@
 
 <main class="legal-page">
 	<a class="legal-back" href="/">← Back to MinePanel</a>
-	<p class="section-label">[ Privacy ]</p>
+	<p class="section-kicker">PRIVACY</p>
 	<h1 class="section-title">Privacy Notice</h1>
 	<p class="legal-lede">
 		This notice describes the public MinePanel website at <strong>minepanel.xyz</strong>. It does not
@@ -57,7 +57,7 @@
 				analytics, advertising, or profiling.
 			</li>
 			<li>
-				If you follow a link to GitHub, the hosted dashboard, or another external service, that service
+				If you follow a link to GitHub, the hosted web app, or another external service, that service
 				processes your request under its own policies.
 			</li>
 		</ul>
@@ -123,12 +123,12 @@
 	<section class="legal-section">
 		<h2>External links and related services</h2>
 		<p>
-			MinePanel links to GitHub repositories and to the hosted MinePanel dashboard at
+			MinePanel links to GitHub repositories and to the hosted MinePanel web app at
 			<a href="https://app.minepanel.xyz" target="_blank" rel="noopener">app.minepanel.xyz</a>.
-			The dashboard connects directly to operator-selected self-hosted backends and has its own
+			The web app connects directly to operator-selected self-hosted backends and has its own
 			processing model. Review each service's notice before using it.
 		</p>
 	</section>
 
-	<p class="legal-updated">Last updated: <time datetime="2026-10-10">10 October 2026</time></p>
+	<p class="legal-updated">Last updated: <time datetime="2026-12-24">24 December 2026</time></p>
 </main>

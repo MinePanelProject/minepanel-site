@@ -5,37 +5,76 @@
 (function () {
 	'use strict';
 
-	/* ─── Mobile nav toggle ─── */
+	/* ─── Navigation ─── */
 	(function () {
-		const nav = document.querySelector('nav');
-		const toggle = document.querySelector('.nav-toggle');
-		if (!nav || !toggle) return;
+		const nav = document.querySelector('nav.site-nav');
+		if (!nav) return;
+		const toggle = nav.querySelector('.nav-toggle');
+		const scrim = nav.querySelector('.nav-scrim');
+		const items = Array.from(nav.querySelectorAll('.nav-item'));
+		if (!toggle || !scrim) return;
 
-		function setOpen(open) {
-			nav.classList.toggle('nav-open', open);
+		const narrow = window.matchMedia('(max-width: 960px)');
+		const inertTargets = [document.getElementById('main-content'), document.querySelector('.site-footer')].filter(Boolean);
+
+		function setOpen(open, returnFocus) {
+			nav.dataset.state = open ? 'open' : 'closed';
 			toggle.setAttribute('aria-expanded', String(open));
+			toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+			const inert = open && narrow.matches;
+			inertTargets.forEach((target) => {
+				target.inert = inert;
+			});
+			if (returnFocus) toggle.focus();
 		}
 
-		toggle.addEventListener('click', () => {
-			setOpen(!nav.classList.contains('nav-open'));
-		});
+		const sections = items
+			.map((item) => item.dataset.section)
+			.filter((section) => section && section !== 'github')
+			.map((section) => document.getElementById(section))
+			.filter(Boolean);
 
-		nav.querySelectorAll('.nav-links a').forEach((a) => {
-			a.addEventListener('click', () => setOpen(false));
-		});
+		let frame = 0;
+		function updateCurrent() {
+			frame = 0;
+			const threshold = nav.getBoundingClientRect().bottom + 24;
+			const atBottom =
+				window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+			let current = sections.length ? sections[0].id : 'about';
+			if (atBottom && sections.length) {
+				current = sections[sections.length - 1].id;
+			} else {
+				for (const section of sections) {
+					if (section.getBoundingClientRect().top <= threshold) current = section.id;
+				}
+			}
+			nav.dataset.current = current;
+			items.forEach((item) => {
+				if (item.dataset.section === current) item.setAttribute('aria-current', 'location');
+				else item.removeAttribute('aria-current');
+			});
+		}
 
-		document.addEventListener('keydown', (e) => {
-			if (e.key === 'Escape' && nav.classList.contains('nav-open')) {
-				setOpen(false);
-				toggle.focus();
+		function scheduleUpdate() {
+			if (!frame) frame = window.requestAnimationFrame(updateCurrent);
+		}
+
+		updateCurrent();
+		window.addEventListener('scroll', scheduleUpdate, { passive: true });
+		window.addEventListener('resize', scheduleUpdate);
+		window.addEventListener('hashchange', scheduleUpdate);
+
+		toggle.addEventListener('click', () => setOpen(nav.dataset.state !== 'open', false));
+		scrim.addEventListener('click', () => setOpen(false, true));
+		nav.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && nav.dataset.state === 'open') {
+				event.preventDefault();
+				setOpen(false, true);
 			}
 		});
-
-		document.addEventListener('click', (e) => {
-			if (nav.classList.contains('nav-open') && !nav.contains(e.target)) {
-				setOpen(false);
-			}
-		});
+		items.forEach((item) => item.addEventListener('click', () => setOpen(false, false)));
+		narrow.addEventListener('change', () => setOpen(false, false));
+		setOpen(false, false);
 	})();
 
 	/* ─── Roadmap tabs ─── */
@@ -43,18 +82,14 @@
 		const tabs = Array.from(document.querySelectorAll('.roadmap-tab'));
 		if (!tabs.length) return;
 		const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
-		const sourceEl = document.getElementById('data-source');
 
 		function selectTab(tab) {
 			tabs.forEach((t, i) => {
 				const active = t === tab;
 				t.setAttribute('aria-selected', String(active));
 				t.tabIndex = active ? 0 : -1;
-				panels[i].hidden = !active;
+				if (panels[i]) panels[i].hidden = !active;
 			});
-			if (sourceEl && tab.dataset.sourceNote != null) {
-				sourceEl.textContent = tab.dataset.sourceNote;
-			}
 		}
 
 		tabs.forEach((tab, i) => {
@@ -72,68 +107,5 @@
 				}
 			});
 		});
-	})();
-
-	/* ─── Roadmap phase collapse ─── */
-	(function () {
-		document.querySelectorAll('.tl-phase-toggle').forEach((toggle) => {
-			toggle.addEventListener('click', () => {
-				const block = toggle.closest('.tl-phase-block');
-				if (!block) return;
-				const collapsed = block.classList.toggle('phase-collapsed');
-				toggle.setAttribute('aria-expanded', String(!collapsed));
-			});
-		});
-	})();
-
-	/* ─── Quick Deploy copy ─── */
-	(function () {
-		const btn = document.getElementById('copy-deploy');
-		if (!btn) return;
-		btn.addEventListener('click', async () => {
-			const pre = btn.closest('.deploy-box').querySelector('pre');
-			if (!pre) return;
-			const text = pre.textContent;
-			let ok = false;
-			try {
-				await navigator.clipboard.writeText(text);
-				ok = true;
-			} catch (_) {
-				try {
-					const range = document.createRange();
-					range.selectNodeContents(pre);
-					const sel = window.getSelection();
-					sel.removeAllRanges();
-					sel.addRange(range);
-					ok = document.execCommand('copy');
-					sel.removeAllRanges();
-				} catch (_2) {
-					ok = false;
-				}
-			}
-			btn.textContent = ok ? '[ Copied! ]' : '[ Copy failed ]';
-			setTimeout(() => {
-				btn.textContent = '[ Copy ]';
-			}, 2000);
-		});
-	})();
-
-	/* ─── Back to top ─── */
-	(function () {
-		const btn = document.querySelector('.back-to-top');
-		if (!btn) return;
-		const SHOW_AFTER = 600;
-		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-		function update() {
-			btn.classList.toggle('visible', window.scrollY > SHOW_AFTER);
-		}
-
-		btn.addEventListener('click', () => {
-			window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-		});
-
-		window.addEventListener('scroll', update, { passive: true });
-		update();
 	})();
 })();

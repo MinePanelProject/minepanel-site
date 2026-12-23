@@ -1,5 +1,5 @@
 import type { Graph } from 'schema-dts';
-import { MINEPANEL_REPOSITORIES, SITE_CONTENT, SITE_URL } from './site-content';
+import { SITE_CONTENT, SITE_URL } from './site-content';
 
 export const STRUCTURED_DATA: Graph = {
 	'@context': 'https://schema.org',
@@ -22,7 +22,7 @@ export const STRUCTURED_DATA: Graph = {
 			applicationSubCategory: 'Minecraft server management',
 			operatingSystem: 'Linux',
 			isAccessibleForFree: true,
-			license: 'https://opensource.org/license/mit/',
+			license: 'https://opensource.org/license/mit/'
 		}
 	]
 };

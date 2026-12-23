@@ -2,10 +2,10 @@
 
 ## 1. Overview
 
-This repository is the public marketing site for MinePanel, served at `https://minepanel.xyz` by
-Cloudflare Pages through `@sveltejs/adapter-cloudflare`. It is presentation plus one runtime data
-load. It is **not** the dashboard (`minepanel-pwa`) and it contains no backend, no authentication and
-no user data.
+This repository is the public marketing site for MinePanel, the self-hosted Minecraft server
+management panel for admins and players, served at `https://minepanel.xyz` by Cloudflare Pages
+through `@sveltejs/adapter-cloudflare`. It is presentation plus one runtime data load. It is **not**
+the web app (`minepanel-pwa`) and it contains no backend, no authentication and no user data.
 
 Read these before changing anything:
 
@@ -18,11 +18,13 @@ Read these before changing anything:
 ## 2. Structure and ownership rules
 
 ```text
-src/routes/        +layout.{ts,svelte}, +page.server.ts, +page.svelte, privacy/
-src/lib/components/  Nav, Hero, ProjectStatus, Features, TechStack, QuickDeploy, Team, Footer, roadmap/
-src/lib/data/        site-content.ts (local typed copy), endpoints.ts, validate.ts, load-site-data.ts
-src/lib/styles/      design tokens and global CSS
-static/              fonts, robots.txt, sitemap.xml, llms.txt, images, interactions.js
+src/routes/        +layout.{ts,svelte}, +page.server.ts, +page.svelte, privacy/, sitemap.xml/
+src/lib/components/  Nav, Hero, Brand, Button, Badge, SectionHeading, TerrainDivider, Features,
+                     Roles, RoleCard, SelfHost, Team, Footer, roadmap/
+src/lib/data/        site-content.ts (local typed copy), types.ts, endpoints.ts, validate.ts,
+                     load-site-data.ts, structured-data.ts
+src/lib/styles/      tokens.css, global.css, primitives.css, roadmap.css, sections.css
+static/              fonts, robots.txt, llms.txt, images, interactions.js
 tests/               Playwright behavior, accessibility, asset and data-layer suite
 docs/                deployment notes
 ```
@@ -78,4 +80,4 @@ Node is pinned by `.node-version` and `package.json#engines` (22.12.x).
 - **Never commit secrets or account identifiers.** `wrangler.jsonc` must stay free of account IDs and
   secrets.
 - **Never let the site imply MinePanel hosts Minecraft servers.** It is self-hosted software; the
-  dashboard is a client for operator-run backends.
+  hosted web app is a client for operator-run backends.

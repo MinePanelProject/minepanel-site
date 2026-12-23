@@ -1,35 +1,67 @@
 @font-face {
-  font-family: 'Press Start 2P';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/press-start-2p-latin.woff2') format('woff2');
+	font-family: 'Press Start 2P';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/press-start-2p-latin.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'VT323';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/vt323-latin.woff2') format('woff2');
+	font-family: 'VT323';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/vt323-latin.woff2') format('woff2');
 }
 
 :root {
-  --bg:        #0d0d0d;
-  --bg2:       #141414;
-  --panel:     #1a1a2e;
-  --border:    #2d5a27;
-  --border2:   #3d7a37;
-  --green:     #55ff55;
-  --green2:    #33cc33;
-  --yellow:    #ffff55;
-  --white:     #ffffff;
-  --gray:      #aaaaaa;
-  --dark-gray: #555555;
-  --red:       #ff5555;
-  --aqua:      #55ffff;
-  --gold:      #ffaa00;
-  --purple:    #aa00ff;
-  --pixel:     'Press Start 2P', monospace;
-  --vt:        'VT323', monospace;
+	/* Palette — repository token names preserved */
+	--bg: #0d0d0d;
+	--bg2: #141414;
+	--panel: #1a1a2e;
+	--surface: #111111;
+	--border: #2d5a27;
+	--border2: #3d7a37;
+	--green: #55ff55;
+	--green2: #33cc33;
+	--yellow: #ffff55;
+	--white: #ffffff;
+	--gray: #aaaaaa;
+	--dark-gray: #555555;
+	--aqua: #55ffff;
+	--gold: #ffaa00;
+	--black: #0a0a0a;
+	--raised: #1a1a1a;
+	--neutral: #2f2f2f;
+	--future: #6f6f2f;
+	--future-marker: #333333;
+	--yellow-shadow: #aa8800;
+
+	/* Terrain */
+	--grass-light: #5d9e3e;
+	--grass-dark: #4a8030;
+	--grass-edge: #3a6020;
+	--dirt-light: #5c4033;
+	--dirt-dark: #4a3228;
+	--dirt-edge: #3a2520;
+
+	/* Effects */
+	--scanline: #00000014;
+	--hero-wash: #55ff5512;
+	--wash: #55ff5512;
+	--green-glow: #55ff5559;
+	--yellow-glow: #ffff554d;
+	--inset-highlight: #ffffff0d;
+
+	/* Layout */
+	--page-max: 1280px;
+
+	/* Type */
+	--pixel: 'Press Start 2P', monospace;
+	--vt: 'VT323', monospace;
+	--text-label: 10px;
+	--text-small: 12px;
+	--text-body: 21px;
+	--text-lede: 26px;
+	--text-section: 25px;
 }
