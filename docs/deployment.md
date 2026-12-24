@@ -37,7 +37,7 @@ instance at `umami.okazakee.dev` (see `/privacy`).
 - `wrangler.jsonc` contains no account IDs or secrets. It declares the Workers AI binding as `AI`
   and the Pages project name `minepanel`.
 - Confirm Workers AI is enabled for the account and that the API token used for verification has
-  Workers AI permission; `@cf/google/gemma-4-26b-a4b-it` must be callable in production.
+  Workers AI permission; `@cf/zai-org/glm-4.7-flash` must be callable in production.
 - Roadmap translations are cached in Cloudflare Cache API by content hash (`locale`, track, SHA-256
   of translatable phase fields); a roadmap diff produces a new cache key, and missing AI bindings or
   failed translations fall back to the English source text.

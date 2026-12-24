@@ -22,8 +22,8 @@ export interface PhaseFragment {
 	items: string[];
 }
 
-const TRANSLATION_MODEL = '@cf/google/gemma-4-26b-a4b-it';
-const CACHE_VERSION = 'v2';
+const TRANSLATION_MODEL = '@cf/zai-org/glm-4.7-flash';
+const CACHE_VERSION = 'v3';
 const CACHE_URL_BASE = 'https://cache.minepanel.xyz/roadmap-translation';
 const CACHE_TTL_SECONDS = 60 * 60 * 24 * 30;
 
@@ -193,7 +193,8 @@ async function translateChunkWithAi(
 			}
 		],
 		temperature: 0,
-		max_completion_tokens: 4096
+		max_completion_tokens: 4096,
+		chat_template_kwargs: { enable_thinking: false }
 	});
 	try {
 		const result = await Promise.race([run, timeout]);
