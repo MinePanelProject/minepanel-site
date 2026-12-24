@@ -10,7 +10,7 @@ export default defineConfig({
 		trace: 'retain-on-failure'
 	},
 	webServer: {
-		command: 'bunx wrangler pages dev .svelte-kit/cloudflare --port 8788',
+		command: 'bun scripts/pages-preview.mjs --port 8788',
 		url: 'http://127.0.0.1:8788/',
 		reuseExistingServer: true,
 		timeout: 60000

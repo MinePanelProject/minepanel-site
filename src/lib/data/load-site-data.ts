@@ -1,3 +1,8 @@
+import type { Locale } from '$lib/i18n/locales';
+import {
+	translateRoadmapEnvelope,
+	type RoadmapTranslationRuntime
+} from '$lib/i18n/roadmap-translation';
 import { BACKEND_ROADMAP_URL, MOBILE_ROADMAP_URL, WEB_APP_ROADMAP_URL } from './endpoints';
 import { buildSiteData } from './validate';
 import type { SiteData } from './types';
@@ -52,12 +57,21 @@ async function fetchJson(url: string): Promise<unknown | null> {
  * Fetch and normalize all site content at request time in the Cloudflare runtime.
  * Every endpoint is independent: a failure only degrades its own section.
  */
-export async function loadSiteData(): Promise<SiteData> {
+export async function loadSiteData(
+	locale: Locale = 'en',
+	runtime?: RoadmapTranslationRuntime
+): Promise<SiteData> {
 	const [backend, web, mobile] = await Promise.all([
 		fetchJson(BACKEND_ROADMAP_URL),
 		fetchJson(WEB_APP_ROADMAP_URL),
 		fetchJson(MOBILE_ROADMAP_URL)
 	]);
 
-	return buildSiteData({ backend, web, mobile });
+	const [translatedBackend, translatedWeb, translatedMobile] = await Promise.all([
+		translateRoadmapEnvelope('backend', backend, locale, runtime),
+		translateRoadmapEnvelope('web', web, locale, runtime),
+		translateRoadmapEnvelope('mobile', mobile, locale, runtime)
+	]);
+
+	return buildSiteData({ backend: translatedBackend, web: translatedWeb, mobile: translatedMobile }, locale);
 }

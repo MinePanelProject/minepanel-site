@@ -12,7 +12,13 @@ import {
 	MOBILE_ROADMAP_URL,
 	WEB_APP_ROADMAP_URL
 } from '../src/lib/data/endpoints';
-import { SITE_CONTENT } from '../src/lib/data/site-content';
+import { getSiteContent, SITE_CONTENT } from '../src/lib/data/site-content';
+import { LANGUAGE_GROUPS, LOCALE_CODES, LOCALE_INFO } from '../src/lib/i18n/locales';
+import { getMessages } from '../src/lib/i18n/messages';
+import {
+	translateRoadmapEnvelope,
+	type RoadmapTranslationRuntime
+} from '../src/lib/i18n/roadmap-translation';
 
 const CAND = 'http://127.0.0.1:8788';
 const pageErrors = new WeakMap<Page, string[]>();
@@ -186,6 +192,8 @@ test.describe('homepage redesign', () => {
 		const team = page.locator('#team');
 		await expect(team.locator('.section-title')).toHaveText('Build on your own terms.');
 		await expect(team.locator('.team-member')).toHaveCount(2);
+		await expect(team.locator('.team-avatar').first()).toHaveCSS('border-top-width', '0px');
+		await expect(team.locator('.team-avatar').first()).toHaveCSS('border-radius', '50%');
 		await expect(team.locator('.team-name')).toHaveText(['Cristian', 'Aether']);
 		await expect(team.locator('.team-role')).toHaveText([
 			'@okazakee · Founder / Full-stack',
@@ -208,6 +216,19 @@ test.describe('homepage redesign', () => {
 				'a[href="https://github.com/MinePanelProject/minepanel-site/blob/main/LICENSE"]'
 			)
 		).toHaveCount(1);
+	});
+
+	test('back to top control is icon-only and returns to the top', async ({ page }) => {
+		await ready(page);
+		const button = page.locator('.back-to-top');
+		await expect(button).toBeHidden();
+		await expect(button).toHaveText('');
+		await expect(button).toHaveAttribute('aria-label', 'Back to top');
+		await page.evaluate(() => window.scrollTo(0, 1400));
+		await expect(button).toBeVisible();
+		await button.click();
+		await page.waitForFunction(() => window.scrollY < 2);
+		await expect(button).toBeHidden();
 	});
 
 	test('roadmap renders live tracks with accessible tabs and disclosures', async ({ page }) => {
@@ -267,7 +288,9 @@ test.describe('homepage redesign', () => {
 		await expect(page).toHaveTitle('Privacy Notice - MinePanel');
 		await expect(page.locator('h1')).toHaveText('Privacy Notice');
 		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://minepanel.xyz/privacy');
-		await expect(page.locator('.legal-page')).toContainText('does not set cookies');
+		await expect(page.locator('.legal-page')).toContainText('does not set analytics cookies');
+		await expect(page.locator('.legal-page')).toContainText('minepanel_locale');
+		await expect(page.locator('.legal-page')).toContainText('localStorage');
 		await expect(page.locator('.legal-page')).toContainText('avatars.githubusercontent.com');
 		await expect(page.locator('.legal-page')).toContainText('not used by MinePanel as analytics');
 		await expect(page.locator('.legal-page')).toContainText('Cloudflare Pages/Workers');
@@ -364,6 +387,8 @@ test.describe('homepage redesign', () => {
 		const panel = page.locator('.nav-panel');
 		const main = page.locator('#main-content');
 		await expect(toggle).toBeVisible();
+		await expect(page.locator('.nav-lang-mobile .language-trigger')).toBeVisible();
+		await expect(page.locator('.nav-lang-desktop')).toBeHidden();
 		await expect(toggle).toHaveText('');
 		await expect(toggle).toHaveAttribute('aria-label', 'Open navigation');
 		await expect(panel).toBeHidden();
@@ -434,6 +459,289 @@ test.describe('homepage redesign', () => {
 	});
 });
 
+test.describe('localization', () => {
+	function messageShape(value: unknown, prefix = ''): string[] {
+		if (Array.isArray(value)) {
+			return value.flatMap((item, index) => messageShape(item, `${prefix}[${index}]`));
+		}
+		if (value && typeof value === 'object') {
+			return Object.entries(value).flatMap(([key, child]) =>
+				messageShape(child, prefix ? `${prefix}.${key}` : key)
+			);
+		}
+		return [prefix];
+	}
+
+	test('all 20 locales share the English message shape and placeholders', () => {
+		expect(LOCALE_CODES).toHaveLength(20);
+		const expectedShape = messageShape(getMessages('en'));
+		for (const locale of LOCALE_CODES) {
+			const messages = getMessages(locale);
+			expect(messageShape(messages), locale).toEqual(expectedShape);
+			expect(messages.roadmap.percentComplete, locale).toContain('{progress}');
+			expect(messages.roadmap.phaseCount, locale).toContain('{count}');
+			expect(messages.roadmap.phaseCountPlural, locale).toContain('{count}');
+			expect(messages.roadmap.snapshotWithDate, locale).toContain('{date}');
+			const json = JSON.stringify(messages);
+			expect(json, `${locale} contains an em dash`).not.toContain('\u2014');
+			expect(json, `${locale} contains an unresolved placeholder`).not.toContain('@@PH');
+		}
+		expect(LOCALE_INFO.ar.dir).toBe('rtl');
+		expect(LOCALE_INFO.fa.dir).toBe('rtl');
+		expect(LOCALE_INFO.ur.dir).toBe('rtl');
+	});
+
+	test('navbar labels and team roles stay in English across locales', () => {
+		for (const locale of LOCALE_CODES) {
+			const content = getSiteContent(locale);
+			expect(content.nav).toEqual(getSiteContent('en').nav);
+			expect(content.nav.features).toBe('Features');
+			expect(content.nav.roles).toBe('Admins & Players');
+			expect(content.nav.selectLanguage).toBe('Select language');
+			expect(content.team.members.map((member) => member.role)).toEqual([
+				'Founder / Full-stack',
+				'AI Engineer'
+			]);
+		}
+		const italian = getMessages('it');
+		expect(italian.hero.copy).toContain('Gestisci i tuoi server.');
+		expect(italian.hero.copy).not.toContain('che gestisci');
+	});
+
+	test('server resolves locale from browser language, cookie, and RTL', async ({ request }) => {
+		const spanish = await request.get(`${CAND}/`, {
+			headers: { 'accept-language': 'es-MX,es;q=0.9,en;q=0.5' }
+		});
+		expect(spanish.ok()).toBe(true);
+		expect(spanish.headers()['content-language']).toBe('es');
+		expect(spanish.headers()['vary']).toContain('Accept-Language');
+		const esHtml = await spanish.text();
+		const es = getMessages('es');
+		expect(esHtml).toContain('<html lang="es" dir="ltr"');
+		expect(esHtml).toContain(es.hero.heading);
+		expect(esHtml).toContain(es.metadata.title);
+
+		const arabic = await request.get(`${CAND}/`, {
+			headers: { 'accept-language': 'ar-EG,ar;q=0.9' }
+		});
+		const ar = getMessages('ar');
+		const arHtml = await arabic.text();
+		expect(arHtml).toContain('<html lang="ar" dir="rtl"');
+		expect(arHtml).toContain(ar.hero.heading);
+
+		const cookieWins = await request.get(`${CAND}/`, {
+			headers: { 'accept-language': 'es-MX', cookie: 'minepanel_locale=ja' }
+		});
+		const ja = getMessages('ja');
+		const jaHtml = await cookieWins.text();
+		expect(jaHtml).toContain('<html lang="ja" dir="ltr"');
+		expect(jaHtml).toContain(ja.hero.heading);
+
+		const fallback = await request.get(`${CAND}/`, {
+			headers: { 'accept-language': 'xx-YY' }
+		});
+		expect(await fallback.text()).toContain('<html lang="en" dir="ltr"');
+
+		const privacy = await request.get(`${CAND}/privacy`, {
+			headers: { 'accept-language': 'de-DE,de;q=0.9' }
+		});
+		const de = getMessages('de');
+		const deHtml = await privacy.text();
+		expect(deHtml).toContain('<html lang="de" dir="ltr"');
+		expect(deHtml).toContain(de.privacy.title);
+	});
+
+	test('language switch lists all locales and persists the choice', async ({ page }) => {
+		await ready(page);
+		const desktopSwitch = page.locator('.nav-lang-desktop .language-switch');
+		await expect(desktopSwitch.locator('.language-trigger')).toBeVisible();
+		await desktopSwitch.locator('.language-trigger').click();
+		await expect(desktopSwitch.locator('.language-option')).toHaveCount(20);
+		await expect(desktopSwitch.locator('.language-group')).toHaveCount(LANGUAGE_GROUPS.length);
+		await expect(desktopSwitch.locator('.language-group-label')).toHaveText(['Europe', 'Asia']);
+		const orderedCodes = await desktopSwitch
+			.locator('.language-option')
+			.evaluateAll((options) => options.map((option) => option.getAttribute('data-locale')));
+		expect(orderedCodes).toEqual(LANGUAGE_GROUPS.flatMap((group) => [...group.codes]));
+		const optionsFit = await desktopSwitch.locator('.language-option').evaluateAll((options) =>
+			options.every((option) => option.scrollWidth <= option.clientWidth + 1)
+		);
+		expect(optionsFit).toBe(true);
+		await expect(desktopSwitch.locator('.language-option[aria-current="true"]')).toContainText(
+			'English'
+		);
+		await page.locator('.nav-lang-desktop .language-option[data-locale="fr"]').click();
+		await page.waitForFunction(() => document.documentElement.lang === 'fr');
+		await page.waitForLoadState('networkidle');
+		const fr = getMessages('fr');
+		await expect(page.locator('.hero-heading')).toContainText(fr.hero.heading);
+		await expect(page.locator('.nav-lang-desktop .language-trigger')).toContainText('FR');
+		expect(await page.evaluate(() => localStorage.getItem('minepanel_locale'))).toBe('fr');
+		expect(await page.evaluate(() => document.cookie)).toContain('minepanel_locale=fr');
+		expect(await page.evaluate(() => window.minepanelSetLocale('xx'))).toBe(false);
+	});
+
+	test('navigation fits without overlapping controls in every locale', async ({ browser }) => {
+		test.setTimeout(120000);
+		for (const code of LOCALE_CODES) {
+			for (const width of [1280, 390]) {
+				const context = await browser.newContext({
+					viewport: { width, height: 900 },
+					extraHTTPHeaders: { 'Accept-Language': code }
+				});
+				const page = await context.newPage();
+				await page.route('https://umami.okazakee.dev/**', (route) =>
+					route.fulfill({ status: 200, body: '' })
+				);
+				await page.goto(`${CAND}/`, { waitUntil: 'domcontentloaded' });
+				await page.waitForSelector('.site-nav');
+				const result = await page.evaluate(() => {
+					const visible = (element: Element) => {
+						const style = getComputedStyle(element);
+						const rect = element.getBoundingClientRect();
+						return (
+							style.display !== 'none' &&
+							style.visibility !== 'hidden' &&
+							rect.width > 0 &&
+							rect.height > 0
+						);
+					};
+					const selectors = [
+						'.nav-home .brand',
+						'.nav-lang-desktop .language-trigger',
+						'.nav-lang-mobile .language-trigger',
+						'.nav-toggle',
+						'.nav-sections .nav-item',
+						'.nav-resource .nav-item'
+					];
+					const rects = selectors
+						.flatMap((selector) => [...document.querySelectorAll(selector)])
+						.filter(visible)
+						.map((element) => {
+							const rect = element.getBoundingClientRect();
+							return {
+								label: element.textContent?.trim().slice(0, 24) ?? '',
+								left: rect.left,
+								right: rect.right,
+								top: rect.top,
+								bottom: rect.bottom
+							};
+						})
+						.sort((a, b) => a.left - b.left);
+					const overlaps: string[] = [];
+					for (let first = 0; first < rects.length; first += 1) {
+						for (let second = first + 1; second < rects.length; second += 1) {
+							const a = rects[first];
+							const b = rects[second];
+							if (
+								a.right > b.left + 0.5 &&
+								a.left < b.right - 0.5 &&
+								a.bottom > b.top + 0.5 &&
+								a.top < b.bottom - 0.5
+							) {
+								overlaps.push(`${a.label} overlaps ${b.label}`);
+							}
+						}
+					}
+					const inner = document.querySelector('.nav-inner');
+					if (!inner) return { overlaps: ['missing nav'], outside: true, overflow: true };
+					const navRect = inner.getBoundingClientRect();
+					const outside = rects
+						.filter((rect) => rect.left < navRect.left - 0.5 || rect.right > navRect.right + 0.5)
+						.map((rect) => rect.label);
+					const overflow = inner.scrollWidth > inner.clientWidth + 1;
+					return { overlaps, outside, overflow };
+				});
+				expect(result, `${code} at ${width}px`).toEqual({
+					overlaps: [],
+					outside: [],
+					overflow: false
+				});
+				await context.close();
+			}
+		}
+	});
+
+	test('roadmap translations cache by source hash and refresh on source diffs', async () => {
+		const source = {
+			updatedAt: '2026-05-01',
+			phases: [
+				{
+					id: '1',
+					label: 'Phase 1',
+					name: 'Bootstrap',
+					status: 'done',
+					description: 'First phase',
+					items: [{ text: 'Set up', done: true }],
+					progress: 100,
+					progressLabel: null
+				}
+			]
+		};
+		let aiCalls = 0;
+		const cacheEntries = new Map<string, string>();
+		const runtime: RoadmapTranslationRuntime = {
+			env: {
+				AI: {
+					async run() {
+						aiCalls += 1;
+						return {
+							response: JSON.stringify({
+								phases: [
+									{
+										label: 'Fase 1',
+										name: 'Arranque',
+										description: 'Primera fase',
+										progressLabel: null,
+										items: ['Configurar']
+									}
+								]
+							})
+						};
+					}
+				}
+			},
+			caches: {
+				default: {
+					async match(key) {
+						const value = cacheEntries.get(String(key));
+						return value === undefined ? undefined : new Response(value);
+					},
+					async put(key, response) {
+						cacheEntries.set(String(key), await response.text());
+					}
+				}
+			}
+		};
+		const first = await translateRoadmapEnvelope('backend', source, 'es', runtime);
+		expect(aiCalls).toBe(1);
+		expect(JSON.stringify(first)).toContain('Arranque');
+		const second = await translateRoadmapEnvelope('backend', source, 'es', runtime);
+		expect(aiCalls).toBe(1);
+		expect(JSON.stringify(second)).toBe(JSON.stringify(first));
+		expect(cacheEntries.size).toBe(1);
+
+		const changed = {
+			...source,
+			phases: [{ ...source.phases[0], name: 'Bootstrap updated' }]
+		};
+		const third = await translateRoadmapEnvelope('backend', changed, 'es', runtime);
+		expect(aiCalls).toBe(2);
+		expect(cacheEntries.size).toBe(2);
+		expect(JSON.stringify(third)).toContain('Primera fase');
+		expect(JSON.stringify(source)).toContain('Bootstrap');
+
+		const noAi = await translateRoadmapEnvelope('backend', changed, 'es', {});
+		expect(JSON.stringify(noAi)).toContain('Bootstrap updated');
+		const badAi: RoadmapTranslationRuntime = {
+			env: { AI: { async run() { return { response: 'not json' }; } } },
+			caches: { default: { async match() { return undefined; }, async put() {} } }
+		};
+		const fallback = await translateRoadmapEnvelope('backend', changed, 'es', badAi);
+		expect(JSON.stringify(fallback)).toContain('Bootstrap updated');
+	});
+});
+
 test.describe('data layer: ownership and roadmap fixtures', () => {
 	test('roadmap endpoints use independently owned roadmap files', () => {
 		expect(BACKEND_ROADMAP_URL).toMatch(/minepanel-backend\/refs\/heads\/master\/roadmap\.json$/);
@@ -468,7 +776,7 @@ test.describe('data layer: ownership and roadmap fixtures', () => {
 		});
 		expect(data.content).toBe(SITE_CONTENT);
 		expect(data.content.metadata.title).toBe(
-			'MinePanel — Self-Hosted Minecraft Server Management for Admins and Players'
+			'MinePanel: Self-Hosted Minecraft Server Management for Admins and Players'
 		);
 		const backend = data.tracks.find((track) => track.key === 'backend');
 		expect(backend?.phases).toBeNull();

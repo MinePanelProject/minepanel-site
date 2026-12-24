@@ -39,7 +39,7 @@
 		</p>
 	</div>
 	<div class="hero-scroll">
-		<a class="scroll-cue" href="#features" aria-label="Scroll down to core features">
+		<a class="scroll-cue" href="#features" aria-label={hero.scrollLabel}>
 			<svg
 				shape-rendering="crispEdges"
 				viewBox="0 0 16 16"

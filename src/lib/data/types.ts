@@ -47,6 +47,7 @@ export interface HeroContent {
 	primaryAction: HeroAction;
 	secondaryAction: HeroAction;
 	note: string[];
+	scrollLabel: string;
 }
 
 export interface SelfHostContent {
@@ -61,6 +62,7 @@ export interface SelfHostContent {
 		hardwareLabel: string;
 		hardwareName: string;
 		containers: string[];
+		containerType: string;
 	};
 }
 
@@ -86,6 +88,45 @@ export interface SiteMetadata {
 	seoDescription: string;
 }
 
+export interface NavCopy {
+	ariaLabel: string;
+	overview: string;
+	features: string;
+	roles: string;
+	selfhost: string;
+	roadmap: string;
+	team: string;
+	github: string;
+	openNavigation: string;
+	closeNavigation: string;
+	selectLanguage: string;
+	availableLanguages: string;
+	continentEurope: string;
+	continentAsia: string;
+}
+
+export interface RoadmapUiCopy {
+	tabsAria: string;
+	statusAria: string;
+	statusDone: string;
+	statusInProgress: string;
+	statusFuture: string;
+	phasesCompleted: string;
+	sourceOnGitHub: string;
+	phaseCompletion: string;
+	percentComplete: string;
+	phaseCount: string;
+	phaseCountPlural: string;
+	planned: string;
+	unavailable: string;
+	statusDoneBadge: string;
+	statusWipBadge: string;
+	statusPlannedBadge: string;
+	statusFutureBadge: string;
+	snapshot: string;
+	snapshotWithDate: string;
+}
+
 export type RoadmapKey = 'backend' | 'web' | 'mobile';
 
 export interface RoadmapTrackCopy {
@@ -104,6 +145,7 @@ export interface RoadmapTrackCopy {
 
 export interface SiteContent {
 	metadata: SiteMetadata;
+	nav: NavCopy;
 	hero: HeroContent;
 	features: {
 		section: SectionCopy;
@@ -121,6 +163,7 @@ export interface SiteContent {
 	roadmap: {
 		section: SectionCopy;
 		tracks: Record<RoadmapKey, RoadmapTrackCopy>;
+		ui: RoadmapUiCopy;
 	};
 	team: {
 		section: SectionCopy;
@@ -135,6 +178,11 @@ export interface SiteContent {
 		legalHeading: string;
 		backToTop: string;
 		disclaimer: string;
+		github: string;
+		documentation: string;
+		webApp: string;
+		license: string;
+		privacy: string;
 	};
 }
 

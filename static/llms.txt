@@ -8,8 +8,8 @@ MinePanel lets operators run the backend, database, and Minecraft servers on the
 
 - [Website](https://minepanel.xyz/)
 - [Hosted web app](https://app.minepanel.xyz)
-- [Backend](https://github.com/MinePanelProject/minepanel-backend) — NestJS API, database, Docker orchestration, authentication, and server lifecycle
-- [Web app / PWA](https://github.com/MinePanelProject/minepanel-pwa) — hosted client for operator-selected self-hosted backends
+- [Backend](https://github.com/MinePanelProject/minepanel-backend): NestJS API, database, Docker orchestration, authentication, and server lifecycle
+- [Web app / PWA](https://github.com/MinePanelProject/minepanel-pwa): hosted client for operator-selected self-hosted backends
 - [Project Website Repository](https://github.com/MinePanelProject/minepanel-site)
 - [Deployment Guide](https://github.com/MinePanelProject/minepanel-backend/blob/master/docs/deployment.md)
 - [Source Organization](https://github.com/MinePanelProject)
@@ -17,6 +17,8 @@ MinePanel lets operators run the backend, database, and Minecraft servers on the
 ## Product scope and status
 
 MinePanel is designed around one Minecraft server experienced from two perspectives: admins and mods operate the infrastructure, while players access the servers they play on. Backend infrastructure and host metrics are established; the hosted web app is in early access and currently covers basic server management. Richer operations, personal player statistics, and other roadmap capabilities are planned. The backend is distributed on a pre-stable edge channel.
+
+The public website is localized in 20 languages. It follows the browser or OS language by default and stores an explicit language preference when changed. Remote roadmap phase content is displayed in the source language of its owning repository.
 
 The backend repository is authoritative for backend behavior and deployment. The PWA repository is authoritative for web app behavior. The website repository is authoritative for public site content. Current implementation progress is published on the [website roadmap](https://minepanel.xyz/#roadmap) from each implementation repository's machine-readable roadmap file:
 

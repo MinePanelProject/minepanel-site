@@ -1,0 +1,229 @@
+{
+	"metadata": {
+		"title": "MinePanel: zelfgehost Minecraft-serverbeheer voor beheerders en spelers",
+		"seoDescription": "Zelfgehost Minecraft-serverbeheer voor beheerders en spelers. Draai de backend-, database- en Minecraft-servers op uw eigen hardware met Docker."
+	},
+	"hero": {
+		"badge": "VROEGE TOEGANG",
+		"heading": "Eén paneel.",
+		"headingAccent": "Twee perspectieven.",
+		"descriptor": "Zelfgehost Minecraft-serverbeheer voor beheerders en spelers.",
+		"copy": "Beheer de servers die u gebruikt. Krijg toegang tot de servers waarop u speelt. Alles vanuit één paneel, ondersteund door de infrastructuur die u beheert.",
+		"primaryAction": "Implementeer MinePanel",
+		"secondaryAction": "Webapp openen",
+		"note": [
+			"Pre-stabiele release · Vereist uw eigen Docker-host"
+		],
+		"scrollLabel": "Scroll naar beneden naar de kernfuncties"
+	},
+	"features": {
+		"section": {
+			"kicker": "WAT MAAKT HET MINEPANEL",
+			"heading": "Kernfuncties",
+			"description": "De infrastructuur en de backendfundamenten zijn al aanwezig. De web-app is vroege toegang, dus nog niet alle backend-mogelijkheden zijn zichtbaar in het paneel."
+		},
+		"items": {
+			"deploy": {
+				"heading": "Implementeren met Compose",
+				"description": "Configureer uw instance en start vervolgens de stack op uw eigen hardware met Docker Compose."
+			},
+			"docker": {
+				"heading": "Docker-native",
+				"description": "Elke Minecraft-server draait in zijn eigen geïsoleerde container, met zijn eigen gegevens en levenscyclus."
+			},
+			"network": {
+				"heading": "Multi-backend",
+				"description": "Maak verbinding met onafhankelijke MinePanel-installaties vanuit dezelfde webapp, zonder een centrale API."
+			},
+			"roles": {
+				"heading": "Rollen en machtigingen",
+				"description": "ADMIN-, MOD- en GEBRUIKERsrollen, met gedetailleerde machtigingen en toegangsbeleid op elke server."
+			},
+			"metrics": {
+				"heading": "Live hoststatistieken",
+				"description": "De backend streamt CPU-, geheugen- en schijfgebruik naar geautoriseerde beheerders via WebSocket."
+			},
+			"security": {
+				"heading": "Veilige toegang",
+				"description": "Accountsessies, optionele TOTP 2FA en Google-aanmelding, plus snelheidsbeperking en Docker-vangrails."
+			}
+		}
+	},
+	"roles": {
+		"section": {
+			"kicker": "DE ERVARING",
+			"heading": "Dezelfde server. Verschillende gereedschappen.",
+			"description": "Dezelfde Minecraft-server is een andere werkruimte, afhankelijk van uw rol."
+		},
+		"server": {
+			"name": "Overleving SMP",
+			"caption": "Eén voorbeeldserver, twee rollen"
+		},
+		"cards": {
+			"admin": {
+				"title": "VOOR BEHEERDERS EN MODS",
+				"headline": "Voer uw servers uit.",
+				"description": "Beheer uw server en delegeer dagelijkse taken aan moderators zonder de volledige controle over te dragen.",
+				"availableBadge": "VANDAAG BESCHIKBAAR",
+				"availableLines": [
+					"Servers maken, starten, stoppen en opnieuw opstarten",
+					"Basisserver- en toegangscontroles"
+				],
+				"plannedBadge": "GEPLANDE ERVARING",
+				"plannedLines": [
+					"Console, back-ups, bestanden en geplande taken",
+					"Spelerbeheer, plug-ins en presets"
+				]
+			},
+			"player": {
+				"title": "VOOR SPELERS",
+				"headline": "Jouw spel, jouw statistieken.",
+				"description": "Krijg toegang tot de Minecraft-servers waarop u speelt, met een persoonlijke ervaring die aan elke server is gekoppeld.",
+				"availableBadge": "HUIDIGE VROEGE TOEGANG",
+				"availableLines": [
+					"Basisaccounttoegang en inloggen."
+				],
+				"plannedBadge": "GEPLANDE ERVARING",
+				"plannedLines": [
+					"Persoonlijke statistieken en speeltijd per server",
+					"Gekoppelde Minecraft-identiteit en -meldingen"
+				]
+			}
+		}
+	},
+	"selfHost": {
+		"section": {
+			"kicker": "ZELF-HOSTED DOOR ONTWERP",
+			"heading": "Jouw hardware. Jouw regels.",
+			"description": "De gehoste webapp maakt rechtstreeks verbinding met uw backend. Uw servergegevens en inloggegevens blijven bij de infrastructuur die u beheert."
+		},
+		"body": "De backend, PostgreSQL-database en Minecraft-containers draaien op uw hardware. Caddy verwerkt HTTPS in de aanbevolen implementatie.",
+		"buttonLabel": "Implementatiehandleiding",
+		"diagram": {
+			"webLabel": "Webpaneel",
+			"webUrl": "app.minepanel.xyz",
+			"linkLabel": "Directe HTTPS/WebSocket",
+			"hardwareLabel": "UW HARDWARE",
+			"hardwareName": "MinePanel-backend + database",
+			"containers": [
+				"Overleving SMP",
+				"Creatief"
+			],
+			"containerType": "Docker-container"
+		}
+	},
+	"roadmap": {
+		"section": {
+			"kicker": "IN DE OPENHEID GEBOUWD",
+			"heading": "Routekaart",
+			"description": "Volg het project per oppervlak. Selecteer een routekaart en breid een fase uit om de voortgang ervan te verkennen."
+		},
+		"tabsAria": "Project-routekaart",
+		"statusAria": "Statussleutel van de routekaart",
+		"statusDone": "Voltooid",
+		"statusInProgress": "In uitvoering",
+		"statusFuture": "Toekomst",
+		"phasesCompleted": "fasen afgerond",
+		"sourceOnGitHub": "Bron op GitHub ↗",
+		"phaseCompletion": "Fase voltooiing",
+		"percentComplete": "{progress}% voltooid",
+		"phaseCount": "{count} FASE",
+		"phaseCountPlural": "{count} FASEN",
+		"planned": "GEPLAND",
+		"unavailable": "NIET BESCHIKBAAR",
+		"statusDoneBadge": "KLAAR",
+		"statusWipBadge": "IN UITVOERING",
+		"statusPlannedBadge": "GEPLAND",
+		"statusFutureBadge": "TOEKOMST",
+		"snapshot": "Momentopname van de opslagplaats",
+		"snapshotWithDate": "Momentopname van de opslagplaats · {date}",
+		"tracks": {
+			"backend": {
+				"label": "Achterkant",
+				"subtitle": "Kern-API",
+				"panelTitle": "Backend-ontwikkeling",
+				"panelSubtitle": "Backend eerst · Kernactiviteiten aan de gang",
+				"emptyTitle": "[ ROADMAP-GEGEVENS NIET BESCHIKBAAR ]",
+				"emptyCopy": "De backend-roadmap kan niet worden geladen. Vernieuw de pagina om het opnieuw te proberen."
+			},
+			"web": {
+				"label": "Web-app",
+				"subtitle": "PWA",
+				"panelTitle": "Ontwikkeling van webapps",
+				"panelSubtitle": "Huidige basis · Volledige ervaring gepland",
+				"emptyTitle": "[ ROADMAP-GEGEVENS NIET BESCHIKBAAR ]",
+				"emptyCopy": "De webapp-roadmap kan niet worden geladen. Vernieuw de pagina om het opnieuw te proberen."
+			},
+			"mobile": {
+				"label": "Mobiel",
+				"subtitle": "Native app",
+				"panelTitle": "Ontwikkeling van mobiele apps",
+				"panelSubtitle": "Routekaart voor native klanten",
+				"emptyTitle": "Mobiele app · Gepland",
+				"emptyCopy": "Een native ervaring voor beheerders en spelers zal na de web-app op dezelfde backend worden gebouwd. Er is nog geen gedetailleerde openbare mobiele roadmap gepubliceerd."
+			}
+		}
+	},
+	"team": {
+		"section": {
+			"kicker": "OPEN BRON",
+			"heading": "Bouw op uw eigen voorwaarden.",
+			"description": "MinePanel is gratis en open source onder de MIT-licentie. Verken de code, rapporteer problemen of draag bij aan het project."
+		},
+		"label": "HET TEAM",
+		"buttonLabel": "Ontdek op GitHub"
+	},
+	"footer": {
+		"description": [
+			"Zelf-gehost Minecraft-serverbeheer",
+			"voor beheerders en spelers."
+		],
+		"projectHeading": "PROJECT",
+		"legalHeading": "JURIDISCH",
+		"backToTop": "Terug naar boven",
+		"disclaimer": "Niet aangesloten bij Mojang Studios of Microsoft. Minecraft is een handelsmerk van Mojang Synergies AB.",
+		"github": "GitHub",
+		"documentation": "Documentatie",
+		"webApp": "Web-app",
+		"license": "MIT-licentie",
+		"privacy": "Privacy"
+	},
+	"privacy": {
+		"back": "← Terug naar MinePanel",
+		"kicker": "PRIVACY",
+		"title": "Privacyverklaring",
+		"lede": "Deze kennisgeving beschrijft de openbare MinePanel-website op <strong>minepanel.xyz</strong>. Het vervangt niet de privacyverklaringen van gekoppelde diensten of van een zelfgehoste MinePanel-instantie.",
+		"sections": [
+			{
+				"heading": "Wie beheert deze site",
+				"html": "<dl class=\"legal-contact\"><div><dt>Controleur/operator</dt><dd> MinePanel-bijdragers</dd></div><div><dt> Privacy-contact</dt><dd> De projectopslagplaatsen publiceren momenteel geen speciaal privacy-e-mailadres. Het beschikbare projectcontactkanaal is de <a href=\"https://github.com/MinePanelProject\" target=\"_blank\" rel=\"noopener\">MinePanelProject GitHub-organisatie</a> . Plaats geen persoonlijke informatie in een openbaar nummer.</dd></div></dl>"
+			},
+			{
+				"heading": "Wat deze site verwerkt",
+				"html": "<ul><li>Wanneer u de site bezoekt, kan Cloudflare metagegevens van verzoeken verwerken, zoals uw IP-adres, browser- en apparaatheaders, gevraagde URL, tijdstempel en beveiligingssignalen in zijn rol als hosting- en edge-infrastructuur.</li><li> Geanonimiseerde gebruiksstatistieken worden verzameld via de zelfgehoste analyses van MinePanel: verzamelde gegevens zoals paginaweergaven, klikposities en scrolldiepte, plus anonieme sessieherhalingen die alleen worden gebruikt om te begrijpen hoe de site wordt gebruikt en om deze te verbeteren. De gegevens zijn niet gekoppeld aan een identificatiemiddel en kunnen niet worden gebruikt om u te identificeren of te profileren; het analysescript respecteert de Do Not Track-browserinstelling, invoervelden worden gemaskeerd en gevoelige gebieden worden uitgesloten van opname.</li><li> Uw taalvoorkeur wordt opgeslagen in een first-party cookie genaamd <code>minepanel_locale</code> en in een <code>localStorage</code> item onder dezelfde naam. De site gebruikt deze alleen om de weergegeven taal te selecteren en deelt deze niet met derden.</li><li> De siteserver haalt projectinhoud en roadmap-JSON op van openbare GitHub-eindpunten met onbewerkte inhoud. Dit is een ophaalactie aan de serverzijde; uw browser maakt geen verbinding met die eindpunten voor routekaartgegevens.</li><li> Teamavatars die op GitHub worden gehost, worden rechtstreeks door uw browser geladen vanuit de avatarservice van GitHub ( <code>avatars.githubusercontent.com</code> ); andere teamavatars worden vanaf deze site aangeboden. De GitHub-verbinding kan normale technische verzoekgegevens, zoals uw IP-adres en user-agent of netwerkmetagegevens, vrijgeven aan GitHub. Dit wordt door MinePanel niet gebruikt voor analyse, reclame of profilering.</li><li> Als u een link naar GitHub, de gehoste web-app of een andere externe service volgt, verwerkt die service uw verzoek volgens zijn eigen beleid.</li></ul>"
+			},
+			{
+				"heading": "Waarom en op welke basis",
+				"html": "<p>Metagegevens van verzoeken worden door de hosting- en beveiligingsinfrastructuur gebruikt om de site te leveren, beschikbaar te houden en misbruik op te sporen. De levering van teamavatars ondersteunt de teamweergave, maar wordt door MinePanel niet gebruikt als analyse, reclame of profilering. De basis is het legitieme belang bij het exploiteren en beveiligen van de website (AVG artikel 6, lid 1, onder f)). Inhoudsverzoeken aan openbare GitHub-bronnen ondersteunen de weergave van de routekaart en bevatten niet opzettelijk bezoekersgegevens. Anonieme, geaggregeerde gebruiksstatistieken ondersteunen de bruikbaarheidsanalyse van de site op basis van dezelfde legitieme belangen; ze worden niet gebruikt voor reclame, profilering of geautomatiseerde besluitvorming.</p>"
+			},
+			{
+				"heading": "Cookies, opslag en tracking",
+				"html": "<p>Deze site maakt gebruik van een first-party voorkeurscookie en een <code>localStorage</code> item genaamd <code>minepanel_locale</code> om uw taalkeuze te onthouden. Het heeft geen advertenties, profilering, marketingpixels, contactformulieren, essentiële site-login of ingebedde widgets van derden. Er worden geen analysecookies geplaatst en er worden geen analysegegevens opgeslagen in <code>localStorage</code> of <code>sessionStorage</code> ; het analysescript leest alleen de standaard opt-out-vlag <code>umami.disabled</code> . Anonieme, cookieloze gebruiksstatistieken worden verwerkt door de zelfgehoste analyseservice van MinePanel: verzamelde paginaweergaven, klikposities, scrolldiepte en geanonimiseerde sessieherhalingen, waarbij invoervelden worden gemaskeerd en gevoelige gebieden worden uitgesloten van opname. Het maakt gebruik van lokaal gehoste lettertypen; Door GitHub gehoste teamavatars zijn de enige opzettelijke externe afbeeldingsuitzondering en worden geladen vanuit de avatarservice van GitHub. Platformbeveiliging en logboekregistratie van verzoeken kunnen nog steeds plaatsvinden op de infrastructuurlaag. Voor analyses wordt geen cookiebanner gebruikt: de analyses zijn anoniem, bevatten geen cookies en slaan geen persoonlijke gegevens op.</p>"
+			},
+			{
+				"heading": "Infrastructuur, overdrachten en retentie",
+				"html": "<p>De site draait op Cloudflare Pages/Workers. Openbare roadmap-inhoud wordt door de runtime van de site opgehaald uit de onbewerkte inhoudsservice van GitHub en aan de rand in de cache opgeslagen. Cloudflare en GitHub kunnen infrastructuurgegevens internationaal verwerken, ook buiten de EER, onder hun eigen voorwaarden en overdrachtsmechanismen. Analysegegevens worden alleen opgeslagen op de zelfgehoste analyse-infrastructuur van MinePanel: verzamelde statistieken worden bewaard totdat ze worden verwijderd, en geanonimiseerde opnames van sessieherhalingen worden automatisch na 30 dagen verwijderd. MinePanel-bijdragers houden geen bezoekersdatabase of advertentieprofiel bij. De exacte bewaartermijnen voor platformbeveiligingslogboeken worden bepaald door het beleid en de operationele vereisten van de relevante provider, niet door deze site.</p>"
+			},
+			{
+				"heading": "Jouw rechten",
+				"html": "<p>Afhankelijk van de toepasselijke wetgeving kunt u verzoeken om toegang tot, correctie of verwijdering van persoonlijke gegevens, beperking van de verwerking, bezwaar tegen verwerking op basis van legitieme belangen en gegevensportabiliteit, indien van toepassing. U kunt ook een klacht indienen bij de toezichthoudende autoriteit in het land waar u woont of werkt, of waar u denkt dat er een inbreuk heeft plaatsgevonden. Verzoeken moeten worden ingediend via het bovenstaande projectcontactkanaal; verzoeken met betrekking tot Cloudflare- of GitHub-gegevens moeten mogelijk rechtstreeks aan die providers worden gericht.</p>"
+			},
+			{
+				"heading": "Externe links en gerelateerde diensten",
+				"html": "<p>MinePanel linkt naar GitHub-opslagplaatsen en naar de gehoste MinePanel-webapp op <a href=\"https://app.minepanel.xyz\" target=\"_blank\" rel=\"noopener\">app.minepanel.xyz</a> . De webapp maakt rechtstreeks verbinding met door de operator geselecteerde, zelfgehoste backends en heeft een eigen verwerkingsmodel. Lees de kennisgeving van elke service voordat u deze gebruikt.</p>"
+			}
+		],
+		"updatedLabel": "Laatst bijgewerkt:",
+		"updatedIso": "2026-12-24"
+	}
+}

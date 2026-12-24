@@ -60,11 +60,141 @@
 
 .nav-resource {
 	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.nav-lang-mobile {
+	display: none;
+}
+
+.nav-lang-desktop {
+	display: block;
+	flex: none;
 }
 
 .nav-toggle,
 .nav-scrim {
 	display: none;
+}
+
+/* ─── LANGUAGE SWITCH ─── */
+.language-switch {
+	position: relative;
+	display: block;
+	flex: none;
+	color: var(--gray);
+	font: 400 11px/1.6 var(--pixel);
+	z-index: 5;
+}
+
+.language-trigger {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	min-height: 44px;
+	padding: 0 6px;
+	white-space: nowrap;
+	list-style: none;
+	cursor: pointer;
+	border: 1px solid transparent;
+	color: var(--gray);
+	user-select: none;
+}
+
+.language-trigger::-webkit-details-marker {
+	display: none;
+}
+
+.language-trigger span {
+	color: var(--yellow);
+}
+
+.language-trigger:hover,
+.language-switch[open] .language-trigger {
+	color: var(--green);
+	background: var(--surface);
+	border-color: var(--border2);
+}
+
+.language-trigger:focus-visible,
+.language-option:focus-visible {
+	outline: 2px solid var(--aqua);
+	outline-offset: 2px;
+}
+
+.language-switch[open] .language-chevron {
+	transform: rotate(180deg);
+}
+
+.language-options {
+	position: absolute;
+	top: calc(100% + 9px);
+	inset-inline-end: 0;
+	width: min(240px, calc(100vw - 24px));
+	max-height: min(420px, calc(100dvh - 110px));
+	overflow-y: auto;
+	padding: 6px;
+	display: grid;
+	gap: 8px;
+	background: var(--black);
+	border: 2px solid var(--border2);
+	border-top: 3px solid var(--green);
+	box-shadow: 4px 4px 0 var(--black);
+	box-sizing: border-box;
+}
+
+.language-switch:not([open]) .language-options {
+	display: none;
+}
+
+.language-group {
+	display: grid;
+	gap: 4px;
+}
+
+.language-group-label {
+	padding: 4px 10px 2px;
+	font: 400 9px/1.6 var(--pixel);
+	letter-spacing: 0.5px;
+	color: var(--gray);
+	text-transform: uppercase;
+}
+
+.language-option {
+	min-height: 44px;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 9px 10px;
+	border: 1px solid transparent;
+	background: transparent;
+	color: var(--yellow);
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+	box-sizing: border-box;
+}
+
+.language-option span {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.language-option:hover {
+	background: var(--raised);
+}
+
+.language-option[aria-current='true'] {
+	color: var(--green);
+	background: var(--wash);
+	border-color: var(--border2);
+	border-inline-start: 3px solid var(--green);
+	padding-inline-start: 8px;
 }
 
 .nav-item {
@@ -127,14 +257,14 @@
 	text-shadow: 0 0 8px var(--green-glow);
 }
 
-@media (max-width: 1150px) and (min-width: 961px) {
-	.nav-inner {
-		padding: 2px 32px 0;
-		gap: 24px;
-	}
-
-	.nav-sections {
-		gap: 16px;
+@media (min-width: 1151px) {
+	.nav-sections .nav-item {
+		white-space: normal;
+		min-width: 0;
+		text-align: center;
+		line-height: 1.3;
+		overflow-wrap: anywhere;
+		font-size: clamp(9px, 0.86vw, 11px);
 	}
 }
 
@@ -156,6 +286,7 @@
 	gap: 0;
 	width: 100%;
 	max-width: 980px;
+	min-width: 0;
 }
 
 .hero-content > .badge {
@@ -431,9 +562,11 @@
 
 .role-card {
 	height: 100%;
+	min-width: 0;
 	display: flex;
 	flex-direction: column;
 	gap: 20px;
+	overflow-wrap: anywhere;
 	padding: 32px;
 	background: var(--surface);
 	border: 3px solid var(--border);
@@ -693,7 +826,7 @@
 	flex: none;
 	width: 56px;
 	height: 56px;
-	border: 2px solid var(--border);
+	border-radius: 50%;
 	object-fit: cover;
 }
 
@@ -731,6 +864,7 @@
 .footer-description {
 	margin-top: 16px;
 	color: var(--gray);
+	overflow-wrap: anywhere;
 }
 
 .footer-top {
@@ -753,6 +887,8 @@
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 8px;
+	min-width: 0;
+	overflow-wrap: anywhere;
 }
 
 .footer-heading {
@@ -769,6 +905,50 @@
 	text-align: center;
 	font-size: 17px;
 	color: var(--gray);
+}
+
+/* ─── BACK TO TOP ─── */
+.back-to-top {
+	position: fixed;
+	inset-inline-end: 24px;
+	bottom: 24px;
+	z-index: 15;
+	width: 44px;
+	height: 44px;
+	display: grid;
+	place-items: center;
+	color: var(--green);
+	background: var(--surface);
+	border: 2px solid var(--border2);
+	box-shadow:
+		0 4px 0 var(--black),
+		inset 0 1px var(--inset-highlight);
+	cursor: pointer;
+	transition:
+		transform 0.15s,
+		background 0.15s,
+		border-color 0.15s,
+		color 0.15s;
+}
+
+.back-to-top[hidden] {
+	display: none;
+}
+
+.back-to-top:hover {
+	color: var(--yellow);
+	background: var(--raised);
+	border-color: var(--green);
+}
+
+.back-to-top:focus-visible {
+	outline: 2px solid var(--aqua);
+	outline-offset: 3px;
+}
+
+.back-to-top:active {
+	transform: translateY(2px);
+	box-shadow: 0 2px 0 var(--black);
 }
 
 /* ─── LEGAL PAGE ─── */
@@ -862,14 +1042,35 @@
 }
 
 /* ─── RESPONSIVE ─── */
-@media (max-width: 960px) {
+@media (max-width: 1150px) {
 	.site-nav {
 		height: 64px;
 	}
 
+	.hero {
+		min-height: calc(100svh - 64px);
+	}
+
 	.nav-inner {
 		padding: 2px 16px 0;
-		gap: 16px;
+		gap: 12px;
+	}
+
+	.nav-lang-desktop {
+		display: none;
+	}
+
+	.nav-lang-mobile {
+		display: block;
+		flex: none;
+		margin-inline-start: auto;
+		margin-inline-end: -8px;
+		position: relative;
+		z-index: 4;
+	}
+
+	.nav-resource {
+		display: block;
 	}
 
 	.nav-toggle {
@@ -971,12 +1172,14 @@
 
 	.nav-item {
 		white-space: normal;
+		overflow-wrap: anywhere;
 		min-height: 52px;
 		padding: 12px 14px;
 		border: 1px solid transparent;
 		justify-content: space-between;
 		font-size: 12px;
 		line-height: 1.55;
+		text-align: start;
 	}
 
 	.nav-item[data-kind='home'] {
@@ -1016,6 +1219,25 @@
 
 	.core-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 350px) {
+	.nav-inner {
+		gap: 8px;
+	}
+
+	.nav-lang-mobile {
+		margin-inline-end: 0;
+	}
+
+	.nav-lang-mobile .language-trigger {
+		gap: 4px;
+		padding-inline: 3px;
+	}
+
+	.nav-home .brand {
+		gap: 6px;
 	}
 }
 
@@ -1137,7 +1359,7 @@
 
 	.role-grid,
 	.selfhost-grid {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 22px;
 	}
 
@@ -1194,8 +1416,13 @@
 		padding: 32px 16px 20px;
 	}
 
+	.back-to-top {
+		inset-inline-end: 16px;
+		bottom: 16px;
+	}
+
 	.footer-grid {
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		gap: 24px;
 	}
 
@@ -1216,7 +1443,8 @@
 
 	.scroll-cue,
 	.team-member,
-	.nav-toggle {
+	.nav-toggle,
+	.back-to-top {
 		transition: none;
 	}
 }

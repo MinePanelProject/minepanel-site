@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { PageData } from './$types';
+	import BackToTop from '$lib/components/BackToTop.svelte';
 	import Features from '$lib/components/Features.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import Hero from '$lib/components/Hero.svelte';
@@ -14,14 +15,18 @@
 	const content = $derived(data.site.content);
 </script>
 
-<Nav />
+<Nav labels={content.nav} locale={data.locale} />
 <main id="main-content">
 	<Hero hero={content.hero} />
 	<TerrainDivider />
 	<Features section={content.features.section} items={content.features.items} />
 	<Roles section={content.roles.section} server={content.roles.server} cards={content.roles.cards} />
 	<SelfHost content={content.selfHost} />
-	<RoadmapExplorer section={content.roadmap.section} tracks={data.site.tracks} />
+	<RoadmapExplorer
+		section={content.roadmap.section}
+		tracks={data.site.tracks}
+		ui={content.roadmap.ui}
+	/>
 	<TerrainDivider />
 	<Team
 		section={content.team.section}
@@ -31,4 +36,5 @@
 		members={content.team.members}
 	/>
 </main>
-<Footer />
+<Footer footer={content.footer} />
+<BackToTop label={content.footer.backToTop} />

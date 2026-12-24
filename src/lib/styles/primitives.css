@@ -67,7 +67,7 @@
 	line-height: 1.55;
 	text-align: center;
 	text-decoration: none;
-	white-space: nowrap;
+	white-space: normal;
 }
 
 .btn svg {

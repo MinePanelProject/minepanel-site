@@ -1,6 +1,9 @@
 {
-	"name": "minepanel-site",
+	"name": "minepanel",
 	"compatibility_date": "2026-08-01",
 	"compatibility_flags": ["nodejs_als"],
+	"ai": {
+		"binding": "AI"
+	},
 	"pages_build_output_dir": ".svelte-kit/cloudflare"
 }

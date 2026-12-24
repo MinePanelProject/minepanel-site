@@ -1,0 +1,229 @@
+{
+	"metadata": {
+		"title": "MinePanel: 管理者とプレイヤーのためのセルフホスト型 Minecraft サーバー管理",
+		"seoDescription": "管理者とプレイヤーのための自己ホスト型 Minecraft サーバー管理。 Docker を使用して、バックエンド、データベース、Minecraft サーバーを独自のハードウェア上で実行します。"
+	},
+	"hero": {
+		"badge": "早期アクセス",
+		"heading": "パネル1枚。",
+		"headingAccent": "2 つの視点。",
+		"descriptor": "管理者とプレイヤーのための自己ホスト型 Minecraft サーバー管理。",
+		"copy": "実行しているサーバーを管理します。プレイするサーバーにアクセスします。すべては 1 つのパネルから、制御するインフラストラクチャによってサポートされます。",
+		"primaryAction": "MinePanel のデプロイ",
+		"secondaryAction": "ウェブアプリを開く",
+		"note": [
+			"安定版以前のリリース · 独自の Docker ホストが必要"
+		],
+		"scrollLabel": "コア機能まで下にスクロールします"
+	},
+	"features": {
+		"section": {
+			"kicker": "マインパネルの特徴",
+			"heading": "コア機能",
+			"description": "インフラストラクチャとバックエンドの基盤はすでに整っています。 Web アプリは早期アクセスであるため、すべてのバックエンド機能がまだパネルに公開されているわけではありません。"
+		},
+		"items": {
+			"deploy": {
+				"heading": "Compose を使用してデプロイする",
+				"description": "インスタンスを構成し、Docker Compose を使用して独自のハードウェア上でスタックを起動します。"
+			},
+			"docker": {
+				"heading": "Dockerネイティブ",
+				"description": "各 Minecraft サーバーは、独自のデータとライフサイクルを備えた独自の隔離されたコンテナーで実行されます。"
+			},
+			"network": {
+				"heading": "マルチバックエンド",
+				"description": "中央 API を使用せずに、同じ Web アプリから独立した MinePanel インストールに接続します。"
+			},
+			"roles": {
+				"heading": "役割と権限",
+				"description": "ADMIN、MOD、および USER の役割。各サーバーに対する詳細な権限とアクセス ポリシーが設定されます。"
+			},
+			"metrics": {
+				"heading": "ライブホストメトリクス",
+				"description": "バックエンドは、CPU、メモリ、ディスクの使用状況を WebSocket 経由で承認された管理者にストリーミングします。"
+			},
+			"security": {
+				"heading": "安全なアクセス",
+				"description": "アカウント セッション、オプションの TOTP 2FA および Google サインインに加え、レート制限と Docker ガードレール。"
+			}
+		}
+	},
+	"roles": {
+		"section": {
+			"kicker": "体験",
+			"heading": "同じサーバーです。さまざまなツール。",
+			"description": "同じ Minecraft サーバーでも、役割に応じて異なるワークスペースになります。"
+		},
+		"server": {
+			"name": "サバイバルSMP",
+			"caption": "1 つのサンプルサーバー、2 つの役割"
+		},
+		"cards": {
+			"admin": {
+				"title": "管理者とMOD向け",
+				"headline": "サーバーを実行します。",
+				"description": "フルコントロールを引き渡すことなく、サーバーを操作し、日常のタスクをモデレータに委任します。",
+				"availableBadge": "本日利用可能",
+				"availableLines": [
+					"サーバーの作成、起動、停止、再起動",
+					"基本的なサーバーとアクセスの制御"
+				],
+				"plannedBadge": "計画された体験",
+				"plannedLines": [
+					"コンソール、バックアップ、ファイル、スケジュールされたタスク",
+					"プレーヤー管理、プラグイン、プリセット"
+				]
+			},
+			"player": {
+				"title": "プレイヤー向け",
+				"headline": "あなたのゲーム、あなたの統計。",
+				"description": "プレイする Minecraft サーバーにアクセスし、各サーバーに関連付けられた個人的なエクスペリエンスを実現します。",
+				"availableBadge": "現在の早期アクセス",
+				"availableLines": [
+					"基本的なアカウントのアクセスとサインイン。"
+				],
+				"plannedBadge": "計画された体験",
+				"plannedLines": [
+					"サーバーごとの個人統計とプレイ時間",
+					"リンクされた Minecraft ID と通知"
+				]
+			}
+		}
+	},
+	"selfHost": {
+		"section": {
+			"kicker": "設計により自己ホスト型",
+			"heading": "あなたのハードウェア。あなたのルール。",
+			"description": "ホストされた Web アプリはバックエンドに直接接続します。サーバーのデータと資格情報は、管理するインフラストラクチャに残ります。"
+		},
+		"body": "バックエンド、PostgreSQL データベース、Minecraft コンテナーはハードウェア上で実行されます。 Caddy は、推奨される展開で HTTPS を処理します。",
+		"buttonLabel": "導入ガイド",
+		"diagram": {
+			"webLabel": "Webパネル",
+			"webUrl": "app.minepanel.xyz",
+			"linkLabel": "ダイレクトHTTPS / WebSocket",
+			"hardwareLabel": "あなたのハードウェア",
+			"hardwareName": "MinePanel バックエンド + データベース",
+			"containers": [
+				"サバイバルSMP",
+				"クリエイティブ"
+			],
+			"containerType": "Dockerコンテナ"
+		}
+	},
+	"roadmap": {
+		"section": {
+			"kicker": "オープンな環境で構築",
+			"heading": "ロードマップ",
+			"description": "プロジェクトを面ごとに追跡します。ロードマップを選択し、フェーズを展開してその進捗状況を確認します。"
+		},
+		"tabsAria": "プロジェクトのロードマップ",
+		"statusAria": "ロードマップステータスキー",
+		"statusDone": "完了",
+		"statusInProgress": "進行中",
+		"statusFuture": "未来",
+		"phasesCompleted": "完了したフェーズ",
+		"sourceOnGitHub": "GitHub のソース ↗",
+		"phaseCompletion": "フェーズの完了",
+		"percentComplete": "{progress}% 完了",
+		"phaseCount": "{count} フェーズ",
+		"phaseCountPlural": "{count} フェーズ",
+		"planned": "計画済み",
+		"unavailable": "利用不可",
+		"statusDoneBadge": "終わり",
+		"statusWipBadge": "進行中",
+		"statusPlannedBadge": "計画済み",
+		"statusFutureBadge": "未来",
+		"snapshot": "リポジトリのスナップショット",
+		"snapshotWithDate": "リポジトリのスナップショット · {date}",
+		"tracks": {
+			"backend": {
+				"label": "バックエンド",
+				"subtitle": "コアAPI",
+				"panelTitle": "バックエンド開発",
+				"panelSubtitle": "最初にバックエンド · コアオペレーションが進行中",
+				"emptyTitle": "[ ロードマップ データは利用できません ]",
+				"emptyCopy": "バックエンドのロードマップをロードできませんでした。ページを更新して再試行してください。"
+			},
+			"web": {
+				"label": "ウェブアプリ",
+				"subtitle": "PWA",
+				"panelTitle": "ウェブアプリ開発",
+				"panelSubtitle": "現在の基礎・フル経験予定",
+				"emptyTitle": "[ ロードマップ データは利用できません ]",
+				"emptyCopy": "Web アプリのロードマップを読み込めませんでした。ページを更新して再試行してください。"
+			},
+			"mobile": {
+				"label": "携帯",
+				"subtitle": "ネイティブアプリ",
+				"panelTitle": "モバイルアプリ開発",
+				"panelSubtitle": "ネイティブクライアントのロードマップ",
+				"emptyTitle": "モバイルアプリ・予定",
+				"emptyCopy": "管理者とプレーヤーのネイティブ エクスペリエンスは、Web アプリの後の同じバックエンド上に構築されます。詳細なパブリックモバイルロードマップはまだ公開されていません。"
+			}
+		}
+	},
+	"team": {
+		"section": {
+			"kicker": "オープンソース",
+			"heading": "自分の条件で構築しましょう。",
+			"description": "MinePanel は、MIT ライセンスに基づく無料のオープンソースです。コードを調べ、問題を報告し、プロジェクトに貢献します。"
+		},
+		"label": "チーム",
+		"buttonLabel": "GitHub で探索する"
+	},
+	"footer": {
+		"description": [
+			"自己ホスト型 Minecraft サーバー管理",
+			"管理者とプレイヤー向け。"
+		],
+		"projectHeading": "プロジェクト",
+		"legalHeading": "法律上の",
+		"backToTop": "トップに戻る",
+		"disclaimer": "Mojang Studios または Microsoft とは提携していません。 Minecraft は Mojang Synergies AB の商標です。",
+		"github": "GitHub",
+		"documentation": "ドキュメント",
+		"webApp": "ウェブアプリ",
+		"license": "MITライセンス",
+		"privacy": "プライバシー"
+	},
+	"privacy": {
+		"back": "← MinePanel に戻る",
+		"kicker": "プライバシー",
+		"title": "プライバシーに関する通知",
+		"lede": "この通知では、公開 MinePanel ウェブサイト <strong>minepanel.xyz</strong> について説明します。これは、リンクされたサービスまたは自己ホスト型 MinePanel インスタンスのプライバシー通知に代わるものではありません。",
+		"sections": [
+			{
+				"heading": "このサイトを運営している人",
+				"html": "<dl class=\"legal-contact\"><div><dt>コントローラー/オペレーター</dt><dd>MinePanel の寄稿者</dd></div><div><dt>プライバシーに関する連絡先</dt><dd>プロジェクト リポジトリは現在、プライバシー専用の電子メール アドレスを公開していません。利用可能なプロジェクト連絡先チャネルは、 <a href=\"https://github.com/MinePanelProject\" target=\"_blank\" rel=\"noopener\">MinePanelProject GitHub 組織</a>です。個人情報を公開号に投稿しないでください。</dd></div></dl>"
+			},
+			{
+				"heading": "このサイトが処理するもの",
+				"html": "<ul><li>あなたがサイトにアクセスすると、Cloudflareはホスティングおよびエッジインフラストラクチャとしての役割で、IPアドレス、ブラウザとデバイスのヘッダー、リクエストされたURL、タイムスタンプ、セキュリティ信号などのリクエストメタデータを処理する場合があります。</li><li>匿名化された使用統計は、MinePanel の自己ホスト型分析を通じて収集されます。ページ ビュー、クリック位置、スクロールの深さなどの集計データに加え、サイトの使用方法を理解して改善するためにのみ使用される匿名のセッション リプレイです。データはいかなる識別子にもリンクされていないため、お客様を特定したりプロファイリングしたりするために使用することはできません。分析スクリプトはブラウザーの追跡禁止設定を尊重し、入力フィールドはマスクされ、機密領域は記録から除外されます。</li><li>言語設定は、 <code>minepanel_locale</code>という名前のファーストパーティ Cookie と、同じ名前の<code>localStorage</code>エントリに保存されます。このサイトは、表示される言語を選択するためにのみこの情報を使用し、第三者と共有しません。</li><li>サイト サーバーは、パブリック GitHub の未加工コンテンツ エンドポイントからプロジェクト コンテンツとロードマップ JSON を取得します。これはサーバー側のフェッチです。ブラウザーはロードマップ データを取得するためにこれらのエンドポイントに接続しません。</li><li> GitHub でホストされているチーム アバターは、GitHub のアバター サービス ( <code>avatars.githubusercontent.com</code> ) からブラウザによって直接読み込まれます。他のチームのアバターはこのサイトから提供されます。 GitHub 接続では、IP アドレス、ユーザー エージェントまたはネットワーク メタデータなどの通常の技術リクエスト データが GitHub に開示される場合があります。これは、MinePanel によって分析、広告、プロファイリングとして使用されることはありません。</li><li> GitHub、ホストされた Web アプリ、または別の外部サービスへのリンクをたどると、そのサービスは独自のポリシーに基づいてリクエストを処理します。</li></ul>"
+			},
+			{
+				"heading": "なぜ、そしてどのような根拠に基づいて",
+				"html": "<p>リクエストのメタデータは、サイトの配信、可用性の維持、不正行為の検出のためにホスティングおよびセキュリティ インフラストラクチャによって使用されます。チーム アバター配信はチーム表示をサポートしますが、MinePanel では分析、広告、プロファイリングとして使用されません。その根拠は、Web サイトの運営と保護に対する正当な利益です (GDPR 第 6 条(1)(f))。パブリック GitHub ソースへのコンテンツ リクエストはロードマップ表示をサポートしており、訪問者データは意図的に含まれません。匿名で集約された使用統計は、同じ正当な利益に基づいたサイトのユーザビリティ分析をサポートします。これらは、広告、プロファイリング、自動化された意思決定には使用されません。</p>"
+			},
+			{
+				"heading": "Cookie、ストレージ、追跡",
+				"html": "<p>このサイトでは、ファーストパーティの設定 Cookie と、 <code>minepanel_locale</code>という名前の<code>localStorage</code>エントリを使用して、言語の選択を記憶します。広告、プロファイリング、マーケティング ピクセル、お問い合わせフォーム、必須のサイト ログイン、埋め込まれたサードパーティ ウィジェットはありません。分析 Cookie を設定せず、分析データを<code>localStorage</code>または<code>sessionStorage</code>に保存しません。分析スクリプトは、標準の<code>umami.disabled</code>オプトアウト フラグのみを読み取ります。匿名の Cookie を使用しない使用統計は、MinePanel の自己ホスト型分析サービスによって処理されます。集約されたページ ビュー、クリック位置、スクロール深度、および匿名化されたセッション リプレイが、入力フィールドがマスクされ、機密領域が記録から除外されます。ローカルでホストされているフォントを使用します。 GitHub でホストされるチーム アバターは、意図的なリモート画像の唯一の例外であり、GitHub のアバター サービスからロードされます。プラットフォームのセキュリティとリクエストのログ記録は引き続きインフラストラクチャ層で発生する可能性があります。分析には Cookie バナーは使用されません。分析は匿名で Cookie を使用せず、個人データは保存されません。</p>"
+			},
+			{
+				"heading": "インフラストラクチャ、転送、および保持",
+				"html": "<p>サイトはCloudflare Pages/Workersで実行されます。パブリック ロードマップ コンテンツは、サイト ランタイムによって GitHub の生のコンテンツ サービスから取得され、エッジでキャッシュされます。 CloudflareとGitHubは、独自の条件と転送メカニズムに基づいて、EEA外を含む国際的にインフラストラクチャデータを処理する場合があります。分析データは、MinePanel の自己ホスト型分析インフラストラクチャにのみ保存されます。集計統計は削除されるまで保持され、匿名化されたセッション リプレイ記録は 30 日後に自動的に削除されます。 MinePanel の寄稿者は、訪問者データベースや広告プロファイルを管理しません。プラットフォーム セキュリティ ログの正確な保存期間は、このサイトではなく、関連するプロバイダーのポリシーと運用要件によって制御されます。</p>"
+			},
+			{
+				"heading": "あなたの権利",
+				"html": "<p>適用法に従い、個人データへのアクセス、修正または削除、処理の制限、正当な利益に基づく処理への異議、および該当する場合にはデータのポータビリティを要求することができます。また、居住国、勤務先、または侵害が発生したと思われる国の監督当局に苦情を申し立てることもできます。リクエストは上記のプロジェクト連絡チャネルを通じて送信してください。 Cloudflare または GitHub データに関連するリクエストは、それらのプロバイダーに直接行う必要がある場合があります。</p>"
+			},
+			{
+				"heading": "外部リンクと関連サービス",
+				"html": "<p>MinePanel は、GitHub リポジトリと、ホストされている MinePanel Web アプリ<a href=\"https://app.minepanel.xyz\" target=\"_blank\" rel=\"noopener\">( app.minepanel.xyz</a> ) にリンクします。 Web アプリは、オペレーターが選択した自己ホスト型バックエンドに直接接続し、独自の処理モデルを備えています。ご利用前に各サービスの注意事項をご確認ください。</p>"
+			}
+		],
+		"updatedLabel": "最終更新日:",
+		"updatedIso": "2026-12-24"
+	}
+}

@@ -11,7 +11,7 @@
 		"build": "vite build",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"test": "playwright test",
-		"pages:preview": "wrangler pages dev .svelte-kit/cloudflare",
+		"pages:preview": "bun scripts/pages-preview.mjs",
 		"parity": "playwright test"
 	},
 	"devDependencies": {

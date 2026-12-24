@@ -1,19 +1,20 @@
 <script lang="ts">
+	import type { SiteContent } from '$lib/data/types';
 	import {
 		DEPLOYMENT_GUIDE_URL,
 		LICENSE_URL,
 		MINEPANEL_REPOSITORIES,
-		SITE_CONTENT,
 		WEB_APP_URL
 	} from '$lib/data/site-content';
 	import Brand from './Brand.svelte';
 
-	const { footer } = SITE_CONTENT;
-	const projectLinks = [
-		{ label: 'GitHub', href: MINEPANEL_REPOSITORIES.organization },
-		{ label: 'Documentation', href: DEPLOYMENT_GUIDE_URL },
-		{ label: 'Web app', href: WEB_APP_URL }
-	];
+	let { footer }: { footer: SiteContent['footer'] } = $props();
+
+	const projectLinks = $derived([
+		{ label: footer.github, href: MINEPANEL_REPOSITORIES.organization },
+		{ label: footer.documentation, href: DEPLOYMENT_GUIDE_URL },
+		{ label: footer.webApp, href: WEB_APP_URL }
+	]);
 </script>
 
 <footer class="site-footer">
@@ -49,8 +50,8 @@
 		</div>
 		<div class="footer-links">
 			<p class="footer-heading">{footer.legalHeading}</p>
-			<a class="text-link" href={LICENSE_URL} target="_blank" rel="noopener">MIT License</a>
-			<a class="text-link" href="/privacy">Privacy</a>
+			<a class="text-link" href={LICENSE_URL} target="_blank" rel="noopener">{footer.license}</a>
+			<a class="text-link" href="/privacy">{footer.privacy}</a>
 		</div>
 	</div>
 	<p class="footer-disclaimer">{footer.disclaimer}</p>

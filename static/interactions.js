@@ -1,6 +1,6 @@
 /* Framework-independent interaction module.
  * Loaded from app.html with `defer`. It only manipulates already-rendered
- * DOM state — it never fetches content or contains endpoint URLs.
+ * DOM state; it never fetches content or contains endpoint URLs.
  */
 (function () {
 	'use strict';
@@ -16,11 +16,13 @@
 
 		const narrow = window.matchMedia('(max-width: 960px)');
 		const inertTargets = [document.getElementById('main-content'), document.querySelector('.site-footer')].filter(Boolean);
+		const openLabel = nav.dataset.openLabel || 'Open navigation';
+		const closeLabel = nav.dataset.closeLabel || 'Close navigation';
 
 		function setOpen(open, returnFocus) {
 			nav.dataset.state = open ? 'open' : 'closed';
 			toggle.setAttribute('aria-expanded', String(open));
-			toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+			toggle.setAttribute('aria-label', open ? closeLabel : openLabel);
 			const inert = open && narrow.matches;
 			inertTargets.forEach((target) => {
 				target.inert = inert;
@@ -75,6 +77,76 @@
 		items.forEach((item) => item.addEventListener('click', () => setOpen(false, false)));
 		narrow.addEventListener('change', () => setOpen(false, false));
 		setOpen(false, false);
+	})();
+
+	/* ─── Locale preference ─── */
+	(function () {
+		const supported = (document.documentElement.dataset.locales || '').split(',').filter(Boolean);
+		Object.assign(window, {
+			minepanelSetLocale(locale) {
+				if (!supported.includes(locale)) return false;
+				try {
+					window.localStorage.setItem('minepanel_locale', locale);
+				} catch {
+					/* storage may be blocked; cookie below is the SSR source */
+				}
+				document.cookie = `minepanel_locale=${encodeURIComponent(locale)}; Path=/; Max-Age=31536000; SameSite=Lax`;
+				window.location.reload();
+				return true;
+			}
+		});
+
+		document.querySelectorAll('.language-switch').forEach((details) => {
+			details.addEventListener('toggle', () => {
+				if (!details.open) return;
+				document.querySelectorAll('.language-switch[open]').forEach((other) => {
+					if (other !== details) other.removeAttribute('open');
+				});
+			});
+		});
+
+		document.querySelectorAll('.language-option').forEach((option) => {
+			option.addEventListener('click', () => {
+				const locale = option.getAttribute('data-locale');
+				if (locale && typeof window.minepanelSetLocale === 'function') {
+					window.minepanelSetLocale(locale);
+				}
+			});
+		});
+
+		document.addEventListener('click', (event) => {
+			document.querySelectorAll('.language-switch[open]').forEach((details) => {
+				if (!details.contains(event.target)) details.removeAttribute('open');
+			});
+		});
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key !== 'Escape') return;
+			document.querySelectorAll('.language-switch[open]').forEach((details) => {
+				details.removeAttribute('open');
+				details.querySelector('summary')?.focus();
+			});
+		});
+	})();
+
+	/* ─── Back to top ─── */
+	(function () {
+		const button = document.querySelector('.back-to-top');
+		if (!button) return;
+		let frame = 0;
+		function update() {
+			frame = 0;
+			button.hidden = window.scrollY < 600;
+		}
+		function schedule() {
+			if (!frame) frame = window.requestAnimationFrame(update);
+		}
+		window.addEventListener('scroll', schedule, { passive: true });
+		update();
+		button.addEventListener('click', () => {
+			const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+		});
 	})();
 
 	/* ─── Roadmap tabs ─── */

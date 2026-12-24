@@ -34,7 +34,7 @@
 					{#each diagram.containers as name (name)}
 						<div class="container-preview">
 							<span>{name}</span>
-							<span class="container-preview-type">Docker container</span>
+							<span class="container-preview-type">{diagram.containerType}</span>
 						</div>
 					{/each}
 				</div>

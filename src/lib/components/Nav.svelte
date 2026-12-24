@@ -1,28 +1,43 @@
 <script lang="ts">
+	import type { NavCopy } from '$lib/data/types';
+	import type { Locale } from '$lib/i18n/locales';
 	import { MINEPANEL_REPOSITORIES } from '$lib/data/site-content';
 	import Brand from './Brand.svelte';
+	import LanguageSwitch from './LanguageSwitch.svelte';
 
-	const sections = [
-		{ section: 'about', label: 'Overview', kind: 'home' },
-		{ section: 'features', label: 'Features', kind: 'section' },
-		{ section: 'roles', label: 'Admins & Players', kind: 'section' },
-		{ section: 'selfhost', label: 'Self-hosting', kind: 'section' },
-		{ section: 'roadmap', label: 'Roadmap', kind: 'section' },
-		{ section: 'team', label: 'Team', kind: 'section' }
-	] as const;
+	let { labels, locale }: { labels: NavCopy; locale: Locale } = $props();
+
+	const sections = $derived([
+		{ section: 'about', label: labels.overview, kind: 'home' },
+		{ section: 'features', label: labels.features, kind: 'section' },
+		{ section: 'roles', label: labels.roles, kind: 'section' },
+		{ section: 'selfhost', label: labels.selfhost, kind: 'section' },
+		{ section: 'roadmap', label: labels.roadmap, kind: 'section' },
+		{ section: 'team', label: labels.team, kind: 'section' }
+	] as const);
 </script>
 
-<nav class="site-nav" aria-label="Main navigation" data-state="closed" data-current="about">
+<nav
+	class="site-nav"
+	aria-label={labels.ariaLabel}
+	data-state="closed"
+	data-current="about"
+	data-open-label={labels.openNavigation}
+	data-close-label={labels.closeNavigation}
+>
 	<div class="nav-inner">
 		<div class="nav-home">
 			<Brand href="#about" />
+		</div>
+		<div class="nav-lang-mobile">
+			<LanguageSwitch {locale} {labels} />
 		</div>
 		<button
 			type="button"
 			class="nav-toggle"
 			aria-controls="primary-menu"
 			aria-expanded="false"
-			aria-label="Open navigation"
+			aria-label={labels.openNavigation}
 		>
 			<svg
 				class="nav-menu-glyph"
@@ -51,7 +66,12 @@
 				/>
 			</svg>
 		</button>
-		<button type="button" tabindex="-1" class="nav-scrim" aria-label="Close navigation"></button>
+		<button
+			type="button"
+			tabindex="-1"
+			class="nav-scrim"
+			aria-label={labels.closeNavigation}
+		></button>
 		<div class="nav-panel" id="primary-menu">
 			<div class="nav-sections">
 				{#each sections as item (item.section)}
@@ -78,6 +98,9 @@
 				{/each}
 			</div>
 			<div class="nav-resource">
+				<div class="nav-lang-desktop">
+					<LanguageSwitch {locale} {labels} />
+				</div>
 				<a
 					class="nav-item"
 					href={MINEPANEL_REPOSITORIES.organization}
@@ -86,7 +109,7 @@
 					data-section="github"
 					data-kind="external"
 				>
-					<span class="nav-item-label">GitHub</span>
+					<span class="nav-item-label">{labels.github}</span>
 					<svg
 						class="nav-item-external"
 						width="14"

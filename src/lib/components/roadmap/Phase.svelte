@@ -1,7 +1,14 @@
 <script lang="ts">
-	import type { Phase as PhaseModel } from '$lib/data/types';
+	import type { Phase as PhaseModel, RoadmapUiCopy } from '$lib/data/types';
 
-	let { phase, index }: { phase: PhaseModel; index: number } = $props();
+	let {
+		phase,
+		index,
+		ui
+	}: { phase: PhaseModel; index: number; ui: RoadmapUiCopy } = $props();
+	const progressLabel = $derived(
+		phase.progressLabel ?? ui.percentComplete.replace('{progress}', String(phase.progress ?? 0))
+	);
 </script>
 
 <details class="phase" data-state={phase.status} open={!phase.collapsed}>
@@ -29,10 +36,10 @@
 		{#if phase.progress !== null}
 			<div class="progress">
 				<div class="progress-copy">
-					<span>{phase.progressLabel ?? `${phase.progress}% complete`}</span>
+					<span>{progressLabel}</span>
 					<strong>{phase.progress}%</strong>
 				</div>
-				<progress max="100" value={phase.progress} aria-label="Phase completion"
+				<progress max="100" value={phase.progress} aria-label={ui.phaseCompletion}
 					>{phase.progress}%</progress
 				>
 			</div>

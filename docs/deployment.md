@@ -9,7 +9,9 @@ This document describes how the SvelteKit codebase is deployed to **Cloudflare P
 CSR disabled, and prerendering enabled by default. The homepage opts out with
 `src/routes/+page.server.ts` (`prerender = false`) because it combines local typed presentation
 content with validated roadmap JSON fetched at request time and sends `no-cache, must-revalidate`,
-so a fresh deployment is visible immediately. The `/privacy` route uses the default prerender behavior.
+so a fresh deployment is visible immediately. The `/privacy` route also opts out (`prerender = false`)
+so its content can be rendered in the request locale; the sitemap and static assets remain
+prerendered/static.
 
 Static presentation content lives in `src/lib/data/site-content.ts` (hero, core features, admin/player
 roles, self-hosted architecture, roadmap labels, team, footer). Changes to that content require a
@@ -23,6 +25,7 @@ instance at `umami.okazakee.dev` (see `/privacy`).
 
 ## Cloudflare Pages settings
 
+- Cloudflare Pages project: `minepanel` (matches `name` in `wrangler.jsonc`)
 - Git root directory: `` (repository root)
 - Framework preset: `SvelteKit`
 - Build command: `bun run build`
@@ -31,7 +34,17 @@ instance at `umami.okazakee.dev` (see `/privacy`).
 - Production branch: `main`
 - Runtime compatibility flag: `nodejs_als` in `wrangler.jsonc`
 
-`wrangler.jsonc` contains no account IDs or secrets.
+- `wrangler.jsonc` contains no account IDs or secrets. It declares the Workers AI binding as `AI`
+  and the Pages project name `minepanel`.
+- Confirm Workers AI is enabled for the account and that the API token used for verification has
+  Workers AI permission; `@cf/google/gemma-4-26b-a4b-it` must be callable in production.
+- Roadmap translations are cached in Cloudflare Cache API by content hash (`locale`, track, SHA-256
+  of translatable phase fields); a roadmap diff produces a new cache key, and missing AI bindings or
+  failed translations fall back to the English source text.
+- Local previews and `bun run parity` use `scripts/pages-preview.mjs`, which copies the build output
+  to a temporary directory with a temporary config without the AI binding, so they do not need
+  Cloudflare credentials. Cache API entries are per data center, so each colo warms a translation
+  once per content hash.
 
 ## Deploy flow
 
@@ -60,10 +73,12 @@ and `DEVELOPMENT.md`.
 
 ## Verification
 
-- `https://minepanel.xyz/` renders the SvelteKit homepage.
-- `https://minepanel.xyz/privacy` renders the prerendered Privacy Notice.
+- `https://minepanel.xyz/` renders the SvelteKit homepage and selects the locale from the
+  `minepanel_locale` cookie, then the `Accept-Language` header, falling back to English; responses
+  set `Content-Language` and `Vary: Accept-Language, Cookie`.
+- `https://minepanel.xyz/privacy` renders the localized Privacy Notice at runtime.
 - `https://minepanel.xyz/robots.txt` permits normal indexing and points crawlers to the sitemap.
-- `https://minepanel.xyz/sitemap.xml` lists the public canonical pages.
+- `https://minepanel.xyz/sitemap.xml` lists the public canonical pages (`/` and `/privacy`).
 - `https://minepanel.xyz/llms.txt` provides a curated project and repository reference for AI systems.
 
 - `bun run check` validates the Svelte and TypeScript source.

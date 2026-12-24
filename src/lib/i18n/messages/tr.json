@@ -1,0 +1,229 @@
+{
+	"metadata": {
+		"title": "MinePanel: Yöneticiler ve Oyuncular için Kendi Kendine Barındırılan Minecraft Sunucu Yönetimi",
+		"seoDescription": "Yöneticiler ve oyuncular için kendi kendine barındırılan Minecraft sunucu yönetimi. Docker ile arka uç, veritabanı ve Minecraft sunucularını kendi donanımınızda çalıştırın."
+	},
+	"hero": {
+		"badge": "ERKEN ERİŞİM",
+		"heading": "Bir panel.",
+		"headingAccent": "İki perspektif.",
+		"descriptor": "Yöneticiler ve oyuncular için kendi kendine barındırılan Minecraft sunucu yönetimi.",
+		"copy": "Çalıştırdığınız sunucuları yönetin. Oynadığınız sunuculara erişin. Hepsi kontrol ettiğiniz altyapı tarafından desteklenen tek panelden.",
+		"primaryAction": "MinePanel'i dağıtın",
+		"secondaryAction": "Web Uygulamasını Aç",
+		"note": [
+			"Kararlılık öncesi sürüm · Kendi Docker ana makinenizi gerektirir"
+		],
+		"scrollLabel": "Temel özelliklere doğru aşağı kaydırın"
+	},
+	"features": {
+		"section": {
+			"kicker": "MINEPANEL NEDİR?",
+			"heading": "Temel Özellikler",
+			"description": "Altyapı ve arka uç temelleri halihazırda mevcuttur. Web uygulaması erken erişim olduğundan, panelde henüz tüm arka uç özellikleri gösterilmemiştir."
+		},
+		"items": {
+			"deploy": {
+				"heading": "Compose ile dağıtma",
+				"description": "Örneğinizi yapılandırın ve ardından Docker Compose ile yığını kendi donanımınızda başlatın."
+			},
+			"docker": {
+				"heading": "Docker'da yerel",
+				"description": "Her Minecraft sunucusu, kendi verileri ve yaşam döngüsüyle kendi yalıtılmış kapsayıcısında çalışır."
+			},
+			"network": {
+				"heading": "Çoklu arka uç",
+				"description": "Merkezi bir API olmadan aynı web uygulamasından bağımsız MinePanel kurulumlarına bağlanın."
+			},
+			"roles": {
+				"heading": "Roller ve izinler",
+				"description": "Her sunucuda ayrıntılı izinler ve erişim politikalarıyla YÖNETİCİ, MOD ve KULLANICI rolleri."
+			},
+			"metrics": {
+				"heading": "Canlı ana bilgisayar metrikleri",
+				"description": "Arka uç, CPU, bellek ve disk kullanımını WebSocket üzerinden yetkili yöneticilere aktarır."
+			},
+			"security": {
+				"heading": "Güvenli erişim",
+				"description": "Hesap oturumları, isteğe bağlı TOTP 2FA ve Google ile oturum açmanın yanı sıra hız sınırlama ve Docker korumaları."
+			}
+		}
+	},
+	"roles": {
+		"section": {
+			"kicker": "DENEYİM",
+			"heading": "Aynı sunucu. Farklı araçlar.",
+			"description": "Aynı Minecraft sunucusu, rolünüze bağlı olarak farklı bir çalışma alanıdır."
+		},
+		"server": {
+			"name": "Hayatta Kalma SMP'si",
+			"caption": "Bir örnek sunucu, iki rol"
+		},
+		"cards": {
+			"admin": {
+				"title": "YÖNETİCİLER VE MODLAR İÇİN",
+				"headline": "Sunucularınızı çalıştırın.",
+				"description": "Sunucunuzu çalıştırın ve tam kontrolü devretmeden günlük görevleri moderatörlere devredin.",
+				"availableBadge": "BUGÜN MEVCUTTUR",
+				"availableLines": [
+					"Sunucuları oluşturun, başlatın, durdurun ve yeniden başlatın",
+					"Temel sunucu ve erişim kontrolleri"
+				],
+				"plannedBadge": "PLANLANAN DENEYİM",
+				"plannedLines": [
+					"Konsol, yedeklemeler, dosyalar ve zamanlanmış görevler",
+					"Oynatıcı yönetimi, eklentiler ve ön ayarlar"
+				]
+			},
+			"player": {
+				"title": "OYUNCULAR İÇİN",
+				"headline": "Sizin oyununuz, sizin istatistikleriniz.",
+				"description": "Oynadığınız Minecraft sunucularına, her sunucuya bağlı kişisel bir deneyimle erişin.",
+				"availableBadge": "GÜNCEL ERKEN ERİŞİM",
+				"availableLines": [
+					"Temel hesap erişimi ve oturum açma."
+				],
+				"plannedBadge": "PLANLANAN DENEYİM",
+				"plannedLines": [
+					"Sunucu başına kişisel istatistikler ve oyun süresi",
+					"Bağlantılı Minecraft kimliği ve bildirimleri"
+				]
+			}
+		}
+	},
+	"selfHost": {
+		"section": {
+			"kicker": "TASARIM TARAFINDAN KENDİNE BARINDIRILAN",
+			"heading": "Donanımınız. Sizin kurallarınız.",
+			"description": "Barındırılan web uygulaması doğrudan arka ucunuza bağlanır. Sunucu verileriniz ve kimlik bilgileriniz kontrol ettiğiniz altyapıda kalır."
+		},
+		"body": "Arka uç, PostgreSQL veritabanı ve Minecraft kapsayıcıları donanımınızda çalışır. Caddy, önerilen dağıtımda HTTPS'yi yönetir.",
+		"buttonLabel": "Dağıtım kılavuzu",
+		"diagram": {
+			"webLabel": "Web paneli",
+			"webUrl": "app.minepanel.xyz",
+			"linkLabel": "Doğrudan HTTPS / WebSocket",
+			"hardwareLabel": "DONANIMINIZ",
+			"hardwareName": "MinePanel arka uç + veritabanı",
+			"containers": [
+				"Hayatta Kalma SMP'si",
+				"Yaratıcı"
+			],
+			"containerType": "Docker kapsayıcı"
+		}
+	},
+	"roadmap": {
+		"section": {
+			"kicker": "AÇIKTA YAPILMIŞTIR",
+			"heading": "Yol Haritası",
+			"description": "Projeyi yüzeye göre takip edin. Bir yol haritası seçin ve ilerlemesini keşfetmek için bir aşamayı genişletin."
+		},
+		"tabsAria": "Proje yol haritası",
+		"statusAria": "Yol haritası durum anahtarı",
+		"statusDone": "Tamamlanmış",
+		"statusInProgress": "Devam etmekte",
+		"statusFuture": "Gelecek",
+		"phasesCompleted": "tamamlanan aşamalar",
+		"sourceOnGitHub": "Kaynak GitHub'da ↗",
+		"phaseCompletion": "Aşama tamamlama",
+		"percentComplete": "{progress}% tamamlandı",
+		"phaseCount": "{count} FAZ",
+		"phaseCountPlural": "{count} FAZLAR",
+		"planned": "PLANLANMIŞ",
+		"unavailable": "MEVCUT DEĞİL",
+		"statusDoneBadge": "TAMAMLAMAK",
+		"statusWipBadge": "DEVAM ETMEKTE",
+		"statusPlannedBadge": "PLANLANMIŞ",
+		"statusFutureBadge": "GELECEK",
+		"snapshot": "Kod deposu anlık görüntüsü",
+		"snapshotWithDate": "Depo anlık görüntüsü · {date}",
+		"tracks": {
+			"backend": {
+				"label": "Arka uç",
+				"subtitle": "Çekirdek API",
+				"panelTitle": "Arka uç geliştirme",
+				"panelSubtitle": "Önce arka uç · Temel operasyonlar sürüyor",
+				"emptyTitle": "[ YOL HARİTASI VERİLERİ MEVCUT DEĞİL ]",
+				"emptyCopy": "Arka uç yol haritası yüklenemedi. Tekrar denemek için sayfayı yenileyin."
+			},
+			"web": {
+				"label": "Web uygulaması",
+				"subtitle": "PWA",
+				"panelTitle": "Web uygulaması geliştirme",
+				"panelSubtitle": "Mevcut temel · Tam deneyim planlandı",
+				"emptyTitle": "[ YOL HARİTASI VERİLERİ MEVCUT DEĞİL ]",
+				"emptyCopy": "Web uygulaması yol haritası yüklenemedi. Tekrar denemek için sayfayı yenileyin."
+			},
+			"mobile": {
+				"label": "Mobil",
+				"subtitle": "Yerel uygulama",
+				"panelTitle": "Mobil uygulama geliştirme",
+				"panelSubtitle": "Yerel istemci yol haritası",
+				"emptyTitle": "Mobil uygulama · Planlanan",
+				"emptyCopy": "Yöneticiler ve oyuncular için yerel bir deneyim, web uygulamasından sonra aynı arka uç üzerinde oluşturulacaktır. Ayrıntılı bir halka açık mobil yol haritası henüz yayınlanmadı."
+			}
+		}
+	},
+	"team": {
+		"section": {
+			"kicker": "AÇIK KAYNAK",
+			"heading": "Kendi koşullarınıza göre inşa edin.",
+			"description": "MinePanel, MIT lisansı altında ücretsiz ve açık kaynaktır. Kodu keşfedin, sorunları bildirin veya projeye katkıda bulunun."
+		},
+		"label": "TAKIM",
+		"buttonLabel": "GitHub'da keşfedin"
+	},
+	"footer": {
+		"description": [
+			"Kendi kendine barındırılan Minecraft sunucu yönetimi",
+			"Adminler ve oyuncular için."
+		],
+		"projectHeading": "PROJE",
+		"legalHeading": "YASAL",
+		"backToTop": "Başa dön",
+		"disclaimer": "Mojang Studios veya Microsoft'a bağlı değildir. Minecraft, Mojang Synergies AB'nin ticari markasıdır.",
+		"github": "GitHub",
+		"documentation": "Dokümantasyon",
+		"webApp": "Web uygulaması",
+		"license": "MIT Lisans",
+		"privacy": "Mahremiyet"
+	},
+	"privacy": {
+		"back": "← MinePanel'e geri dön",
+		"kicker": "MAHREMİYET",
+		"title": "Gizlilik Bildirimi",
+		"lede": "Bu bildirimde <strong>minepanel.xyz</strong> adresindeki genel MinePanel web sitesi açıklanmaktadır. Bağlantılı hizmetlerin veya kendi kendine barındırılan MinePanel örneğinin gizlilik bildirimlerinin yerine geçmez.",
+		"sections": [
+			{
+				"heading": "Bu siteyi kim işletiyor",
+				"html": "<dl class=\"legal-contact\"><div><dt>Kontrolör / operatör</dt><dd> MinePanel&#39;e katkıda bulunanlar</dd></div><div><dt> Gizlilik iletişim bilgileri</dt><dd> Proje veri havuzları şu anda özel bir gizlilik e-posta adresi yayınlamamaktadır. Mevcut proje iletişim kanalı <a href=\"https://github.com/MinePanelProject\" target=\"_blank\" rel=\"noopener\">MinePanelProject GitHub organizasyonudur</a> . Lütfen kişisel bilgilerinizi kamuya açık bir şekilde paylaşmayın.</dd></div></dl>"
+			},
+			{
+				"heading": "Bu site neyi işliyor?",
+				"html": "<ul><li>Siteyi ziyaret ettiğinizde Cloudflare, barındırma ve uç altyapısı rolü kapsamında IP adresiniz, tarayıcınız ve cihaz başlıklarınız, istenen URL&#39;niz, zaman damganız ve güvenlik sinyalleriniz gibi istek meta verilerini işleyebilir.</li><li> Anonimleştirilmiş kullanım istatistikleri, MinePanel&#39;in kendi kendine barındırılan analizleri aracılığıyla toplanır: sayfa görünümleri, tıklama konumları ve kaydırma derinliği gibi toplu veriler ve ayrıca yalnızca sitenin nasıl kullanıldığını anlamak ve siteyi geliştirmek için kullanılan anonim oturum tekrarları. Veriler herhangi bir tanımlayıcıya bağlı değildir ve kimliğinizi belirlemek veya profilinizi oluşturmak için kullanılamaz; analiz komut dosyası Do Not Track tarayıcı ayarını dikkate alır, giriş alanları maskelenir ve hassas alanlar kayıt dışı bırakılır.</li><li> Dil tercihiniz <code>minepanel_locale</code> adlı birinci taraf çerezde ve aynı ad altındaki <code>localStorage</code> girişinde saklanır. Site bunu yalnızca gösterilen dili seçmek için kullanır ve üçüncü taraflarla paylaşmaz.</li><li> Site sunucusu, proje içeriğini ve JSON yol haritasını genel GitHub ham içerik uç noktalarından alır. Bu, sunucu tarafı bir getirme işlemidir; tarayıcınız yol haritası verileri için bu uç noktalara bağlanmıyor.</li><li> GitHub&#39;da barındırılan takım avatarları doğrudan tarayıcınız tarafından GitHub&#39;un avatar hizmetinden ( <code>avatars.githubusercontent.com</code> ) yüklenir; diğer takım avatarları bu siteden sunulmaktadır. GitHub bağlantısı, IP adresiniz ve kullanıcı aracınız veya ağ meta verileriniz gibi normal teknik istek verilerini GitHub&#39;a açıklayabilir. Bu, MinePanel tarafından analiz, reklam veya profil oluşturma olarak kullanılmaz.</li><li> GitHub&#39;a, barındırılan web uygulamasına veya başka bir harici hizmete giden bir bağlantıyı takip ederseniz bu hizmet, isteğinizi kendi politikalarına göre işler.</li></ul>"
+			},
+			{
+				"heading": "Neden ve neye dayanarak",
+				"html": "<p>İstek meta verileri, siteyi sunmak, kullanılabilir durumda tutmak ve kötüye kullanımı tespit etmek için barındırma ve güvenlik altyapısı tarafından kullanılır. Takım avatarı dağıtımı, takım görüntüsünü destekler ancak MinePanel tarafından analiz, reklam veya profil oluşturma olarak kullanılmaz. Bunun temeli, web sitesinin işletilmesi ve güvenliğinin sağlanmasına ilişkin meşru menfaattir (GDPR Madde 6(1)(f)). Herkese açık GitHub kaynaklarına yapılan içerik istekleri, yol haritası görüntüsünü destekler ve kasıtlı olarak ziyaretçi verilerini içermez. Anonim, toplu kullanım istatistikleri, aynı meşru menfaat temelinde sitenin kullanılabilirlik analizini destekler; reklam, profil oluşturma veya otomatik karar verme amacıyla kullanılmazlar.</p>"
+			},
+			{
+				"heading": "Çerezler, depolama ve izleme",
+				"html": "<p>Bu site, dil seçiminizi hatırlamak için birinci taraf tercih çerezi ve <code>minepanel_locale</code> adlı <code>localStorage</code> girişini kullanır. Reklam, profil oluşturma, pazarlama pikselleri, iletişim formları, temel site girişi veya yerleşik üçüncü taraf widget&#39;ları yoktur. Analitik çerezleri ayarlamaz ve analiz verilerini <code>localStorage</code> veya <code>sessionStorage</code> saklamaz; analiz komut dosyası yalnızca standart <code>umami.disabled</code> devre dışı bırakma işaretini okur. Anonim, çerezsiz kullanım istatistikleri, MinePanel&#39;in kendi kendine barındırılan analiz hizmeti tarafından işlenir: toplu sayfa görünümleri, tıklama konumları, kaydırma derinliği ve anonimleştirilmiş oturum tekrarları, giriş alanları maskelenir ve hassas alanlar kayıttan çıkarılır. Yerel olarak barındırılan yazı tiplerini kullanır; GitHub&#39;da barındırılan ekip avatarları, kasıtlı uzak görüntü istisnalarının tekidir ve GitHub&#39;un avatar hizmetinden yüklenir. Altyapı katmanında platform güvenliği ve istek günlüğü tutulmaya devam edilebilir. Analitik için çerez başlığı kullanılmaz: analizler anonimdir, çerezsizdir ve hiçbir kişisel veri saklamaz.</p>"
+			},
+			{
+				"heading": "Altyapı, aktarımlar ve saklama",
+				"html": "<p>Site Cloudflare Sayfaları/İşçileri üzerinde çalışır. Genel yol haritası içeriği, site çalışma zamanı tarafından GitHub&#39;un ham içerik hizmetinden alınır ve uçta önbelleğe alınır. Cloudflare ve GitHub, altyapı verilerini AEA dışı da dahil olmak üzere uluslararası olarak kendi şartları ve aktarım mekanizmaları kapsamında işleyebilir. Analitik verileri yalnızca MinePanel&#39;in kendi kendine barındırılan analitik altyapısında depolanır: toplu istatistikler silinene kadar saklanır ve anonimleştirilmiş oturum tekrar kayıtları 30 gün sonra otomatik olarak silinir. MinePanel katılımcıları bir ziyaretçi veri tabanına veya reklam profiline sahip değildir. Platform güvenlik günlüklerinin kesin saklama süreleri, bu site tarafından değil, ilgili sağlayıcının politikaları ve operasyonel gereksinimleri tarafından kontrol edilir.</p>"
+			},
+			{
+				"heading": "Haklarınız",
+				"html": "<p>Yürürlükteki yasaya tabi olarak, kişisel verilere erişim, bunların düzeltilmesini veya silinmesini, işlemenin kısıtlanmasını, meşru menfaatlere dayalı olarak işlemeye itiraz edilmesini ve geçerli olduğu durumlarda veri taşınabilirliğini talep edebilirsiniz. Ayrıca yaşadığınız, çalıştığınız veya bir ihlalin gerçekleştiğine inandığınız ülkedeki denetim makamına da şikayette bulunabilirsiniz. Talepler yukarıdaki proje iletişim kanalı üzerinden iletilmelidir; Cloudflare veya GitHub verilerini içeren taleplerin doğrudan bu sağlayıcılara yapılması gerekebilir.</p>"
+			},
+			{
+				"heading": "Dış bağlantılar ve ilgili hizmetler",
+				"html": "<p>MinePanel, GitHub depolarına ve <a href=\"https://app.minepanel.xyz\" target=\"_blank\" rel=\"noopener\">app.minepanel.xyz</a> adresinde barındırılan MinePanel web uygulamasına bağlanır. Web uygulaması doğrudan operatör tarafından seçilen, şirket içinde barındırılan arka uçlara bağlanır ve kendi işleme modeline sahiptir. Kullanmadan önce her hizmetin bildirimini inceleyin.</p>"
+			}
+		],
+		"updatedLabel": "Son güncelleme:",
+		"updatedIso": "2026-12-24"
+	}
+}

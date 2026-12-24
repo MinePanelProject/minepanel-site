@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { RoadmapTrack } from '$lib/data/types';
 
-	let { tracks }: { tracks: RoadmapTrack[] } = $props();
+	let { tracks, ariaLabel }: { tracks: RoadmapTrack[]; ariaLabel: string } = $props();
 </script>
 
-<div class="roadmap-tabs" role="tablist" aria-label="Project roadmap">
+<div class="roadmap-tabs" role="tablist" aria-label={ariaLabel}>
 	{#each tracks as track, i (track.key)}
 		<button
 			type="button"

@@ -1,26 +1,31 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { SITE_CONTENT, SITE_URL } from '$lib/data/site-content';
-	import { STRUCTURED_DATA } from '$lib/data/structured-data';
+	import { SITE_URL } from '$lib/data/site-content';
+	import { buildStructuredData } from '$lib/data/structured-data';
+	import { getMessages } from '$lib/i18n/messages';
 	import '../lib/styles/tokens.css';
 	import '../lib/styles/global.css';
 	import '../lib/styles/primitives.css';
 	import '../lib/styles/roadmap.css';
 	import '../lib/styles/sections.css';
 
-	let { children } = $props();
+	let { children, data } = $props();
 	const isPrivacy = $derived(page.url.pathname === '/privacy');
-	const pageTitle = $derived(isPrivacy ? 'Privacy Notice - MinePanel' : SITE_CONTENT.metadata.title);
+	const messages = $derived(getMessages(data.locale));
+	const pageTitle = $derived(
+		isPrivacy ? `${messages.privacy.title} - MinePanel` : messages.metadata.title
+	);
 	const pageDescription = $derived(
-		isPrivacy
-			? 'Privacy notice for the MinePanel project website, including hosting, roadmap data, and third-party links.'
-			: SITE_CONTENT.metadata.seoDescription
+		isPrivacy ? messages.privacy.lede.replace(/<[^>]+>/g, '') : messages.metadata.seoDescription
 	);
 	const canonicalUrl = $derived(`${SITE_URL}${isPrivacy ? '/privacy' : '/'}`);
-	const structuredDataJson = JSON.stringify(STRUCTURED_DATA);
+	const structuredDataJson = $derived(
+		JSON.stringify(buildStructuredData(messages.metadata.seoDescription, data.locale))
+	);
 	// Keep the closing tag split so Svelte does not parse it as this component's script.
-	const structuredDataTag =
-		'<script type="application/ld+json">' + structuredDataJson + '</scr' + 'ipt>';
+	const structuredDataTag = $derived(
+		'<script type="application/ld+json">' + structuredDataJson + '</scr' + 'ipt>'
+	);
 </script>
 
 <svelte:head>
