@@ -1,209 +1,209 @@
 {
 	"metadata": {
-		"title": "MinePanel：供管理员和玩家使用的自托管 Minecraft 服务器管理",
-		"seoDescription": "供管理员和玩家使用的自托管 Minecraft 服务器管理。使用 Docker 在您自己的硬件上运行后端、数据库和 Minecraft 服务器。"
+		"title": "MinePanel：面向管理员和玩家的自托管 Minecraft 服务器管理",
+		"seoDescription": "面向管理员和玩家的自托管 Minecraft 服务器管理工具。通过 Docker 在你自己的硬件上运行后端、数据库和 Minecraft 服务器。"
 	},
 	"hero": {
 		"badge": "抢先体验",
 		"heading": "一个面板。",
-		"headingAccent": "两种观点。",
-		"descriptor": "供管理员和玩家使用的自托管 Minecraft 服务器管理。",
-		"copy": "管理您运行的服务器。访问您玩游戏的服务器。一切都来自一个面板，并由您控制的基础设施提供支持。",
+		"headingAccent": "两种视角。",
+		"descriptor": "面向管理员和玩家的自托管 Minecraft 服务器管理。",
+		"copy": "管理你运营的服务器，访问你游玩的服务器。一个面板搞定，基础设施由你掌控。",
 		"primaryAction": "部署 MinePanel",
-		"secondaryAction": "打开网络应用程序",
+		"secondaryAction": "打开 Web 应用",
 		"note": [
-			"预稳定版本 · 需要您自己的 Docker 主机"
+			"尚未发布稳定版 · 需要自备 Docker 主机"
 		],
 		"scrollLabel": "向下滚动至核心功能"
 	},
 	"features": {
 		"section": {
-			"kicker": "是什么让它成为 MINEPANEL",
-			"heading": "核心特点",
-			"description": "基础设施和后端基础已经就位。该网络应用程序是抢先访问的，因此面板中尚未公开所有后端功能。"
+			"kicker": "MINEPANEL 的特色",
+			"heading": "核心功能",
+			"description": "基础设施和后端基础功能已就绪。Web 应用仍处于抢先体验阶段，面板尚未开放全部后端功能。"
 		},
 		"items": {
 			"deploy": {
-				"heading": "使用 Compose 进行部署",
-				"description": "配置您的实例，然后使用 Docker Compose 在您自己的硬件上启动堆栈。"
+				"heading": "使用 Compose 部署",
+				"description": "配置你的实例，然后使用 Docker Compose 在自己的硬件上启动整套服务。"
 			},
 			"docker": {
 				"heading": "Docker 原生",
-				"description": "每个 Minecraft 服务器都在自己的隔离容器中运行，具有自己的数据和生命周期。"
+				"description": "每个 Minecraft 服务器都在独立的隔离容器中运行，拥有各自的数据和生命周期。"
 			},
 			"network": {
 				"heading": "多后端",
-				"description": "从同一 Web 应用程序连接到独立的 MinePanel 安装，无需中央 API。"
+				"description": "通过同一个 Web 应用连接多个独立部署的 MinePanel 实例，无需中央 API。"
 			},
 			"roles": {
 				"heading": "角色和权限",
-				"description": "ADMIN、MOD 和 USER 角色，在每台服务器上具有精细的权限和访问策略。"
+				"description": "提供 ADMIN、MOD 和 USER 三种角色，每个服务器拥有细粒度权限和访问策略。"
 			},
 			"metrics": {
-				"heading": "直播主机指标",
-				"description": "后端通过 WebSocket 将 CPU、内存和磁盘使用情况流传输给授权管理员。"
+				"heading": "实时主机监控",
+				"description": "后端通过 WebSocket 向有权限的管理员实时推送 CPU、内存及磁盘使用情况。"
 			},
 			"security": {
 				"heading": "安全访问",
-				"description": "帐户会话、可选的 TOTP 2FA 和 Google 登录，以及速率限制和 Docker 护栏。"
+				"description": "支持账户会话、可选的 TOTP 双重验证和 Google 登录，并提供请求限流以及 Docker 安全防护。"
 			}
 		}
 	},
 	"roles": {
 		"section": {
-			"kicker": "经验",
+			"kicker": "使用体验",
 			"heading": "同一服务器。不同的工具。",
-			"description": "根据您的角色，同一个 Minecraft 服务器是不同的工作区。"
+			"description": "同一个 Minecraft 服务器，不同角色拥有不同的工作空间。"
 		},
 		"server": {
-			"name": "生存SMP",
-			"caption": "一台示例服务器，两个角色"
+			"name": "Survival SMP",
+			"caption": "一个示例服务器，两种角色"
 		},
 		"cards": {
 			"admin": {
-				"title": "对于管理员和模组",
-				"headline": "运行您的服务器。",
-				"description": "操作您的服务器并将日常任务委托给版主，而无需移交完全控制权。",
-				"availableBadge": "今日上市",
+				"title": "面向管理员和协管员",
+				"headline": "管理你的服务器。",
+				"description": "管理服务器，将日常任务交给协助管理的人员，同时保留完整控制权。",
+				"availableBadge": "现已可用",
 				"availableLines": [
 					"创建、启动、停止和重新启动服务器",
-					"基本服务器和访问控制"
+					"基础服务器管理和访问控制"
 				],
-				"plannedBadge": "计划的体验",
+				"plannedBadge": "规划中的功能",
 				"plannedLines": [
 					"控制台、备份、文件和计划任务",
-					"播放器管理、插件和预设"
+					"玩家管理、插件和预设配置"
 				]
 			},
 			"player": {
-				"title": "对于玩家",
-				"headline": "你的比赛，你的统计数据。",
-				"description": "访问您所玩的 Minecraft 服务器，并获得与每个服务器相关的个人体验。",
-				"availableBadge": "目前抢先体验",
+				"title": "面向玩家",
+				"headline": "你的游戏，你的统计。",
+				"description": "访问你游玩的 Minecraft 服务器，每个服务器都有专属的个人体验。",
+				"availableBadge": "当前抢先体验",
 				"availableLines": [
-					"基本帐户访问和登录。"
+					"基础账户访问及登录"
 				],
-				"plannedBadge": "计划的体验",
+				"plannedBadge": "规划中的功能",
 				"plannedLines": [
 					"每个服务器的个人统计数据和游戏时间",
-					"链接的 Minecraft 身份和通知"
+					"关联 Minecraft 账户及通知"
 				]
 			}
 		}
 	},
 	"selfHost": {
 		"section": {
-			"kicker": "自托管设计",
+			"kicker": "专为自托管而设计",
 			"heading": "你的硬件。你的规则。",
-			"description": "托管的 Web 应用程序直接连接到您的后端。您的服务器数据和凭据保留在您控制的基础设施中。"
+			"description": "在线托管的 Web 应用直接连接你的后端。服务器数据和凭据始终保留在你掌控的基础设施上。"
 		},
-		"body": "后端、PostgreSQL 数据库和 Minecraft 容器在您的硬件上运行。 Caddy 在推荐的部署中处理 HTTPS。",
+		"body": "后端、PostgreSQL 数据库和 Minecraft 容器均在你的硬件上运行。推荐的部署方案由 Caddy 处理 HTTPS。",
 		"buttonLabel": "部署指南",
 		"diagram": {
-			"webLabel": "网页面板",
+			"webLabel": "Web 面板",
 			"webUrl": "app.minepanel.xyz",
-			"linkLabel": "直接 HTTPS / WebSocket",
-			"hardwareLabel": "您的硬件",
-			"hardwareName": "MinePanel后端+数据库",
+			"linkLabel": "HTTPS / WebSocket 直连",
+			"hardwareLabel": "你的硬件",
+			"hardwareName": "MinePanel 后端 + 数据库",
 			"containers": [
-				"生存SMP",
-				"有创造力的"
+				"Survival SMP",
+				"Creative"
 			],
-			"containerType": "Docker容器"
+			"containerType": "Docker 容器"
 		}
 	},
 	"roadmap": {
 		"section": {
-			"kicker": "开放式建造",
+			"kicker": "开放透明地开发",
 			"heading": "路线图",
-			"description": "按表面进行项目。选择路线图并展开一个阶段来探索其进展。"
+			"description": "按项目组件查看开发进度。选择一份路线图，展开阶段即可查看详情。"
 		},
 		"tabsAria": "项目路线图",
-		"statusAria": "路线图状态键",
-		"statusDone": "完全的",
+		"statusAria": "路线图状态图例",
+		"statusDone": "已完成",
 		"statusInProgress": "进行中",
-		"statusFuture": "未来",
-		"phasesCompleted": "阶段已完成",
-		"sourceOnGitHub": "来源在 GitHub ↗",
-		"phaseCompletion": "阶段完成",
-		"percentComplete": "{progress}% 完成",
-		"phaseCount": "{count} 阶段",
-		"phaseCountPlural": "{count} 阶段",
-		"planned": "计划",
+		"statusFuture": "待开展",
+		"phasesCompleted": "个阶段已完成",
+		"sourceOnGitHub": "GitHub 上的路线图 ↗",
+		"phaseCompletion": "阶段进度",
+		"percentComplete": "已完成 {progress}%",
+		"phaseCount": "{count} 个阶段",
+		"phaseCountPlural": "{count} 个阶段",
+		"planned": "计划中",
 		"unavailable": "不可用",
 		"statusDoneBadge": "完毕",
 		"statusWipBadge": "进行中",
-		"statusPlannedBadge": "计划",
-		"statusFutureBadge": "未来",
-		"snapshot": "存储库快照",
-		"snapshotWithDate": "存储库快照·{date}",
+		"statusPlannedBadge": "计划中",
+		"statusFutureBadge": "待开展",
+		"snapshot": "仓库快照",
+		"snapshotWithDate": "仓库快照 · {date}",
 		"tracks": {
 			"backend": {
 				"label": "后端",
-				"subtitle": "核心API",
+				"subtitle": "核心 API",
 				"panelTitle": "后端开发",
-				"panelSubtitle": "后端优先·核心运营正在进行中",
+				"panelSubtitle": "后端优先 · 核心功能开发中",
 				"emptyTitle": "[ 路线图数据不可用 ]",
 				"emptyCopy": "无法加载后端路线图。刷新页面重试。"
 			},
 			"web": {
-				"label": "网络应用程序",
+				"label": "Web 应用",
 				"subtitle": "PWA",
-				"panelTitle": "网络应用程序开发",
-				"panelSubtitle": "当前基础 · 计划的完整体验",
+				"panelTitle": "Web 应用开发",
+				"panelSubtitle": "基础已就绪 · 完整功能规划中",
 				"emptyTitle": "[ 路线图数据不可用 ]",
 				"emptyCopy": "无法加载 Web 应用程序路线图。刷新页面重试。"
 			},
 			"mobile": {
-				"label": "移动的",
-				"subtitle": "本机应用程序",
-				"panelTitle": "移动应用程序开发",
+				"label": "移动端",
+				"subtitle": "原生应用",
+				"panelTitle": "移动应用开发",
 				"panelSubtitle": "原生客户端路线图",
-				"emptyTitle": "移动应用·计划中",
-				"emptyCopy": "管理员和玩家的本机体验将在 Web 应用程序之后建立在同一后端上。详细的公共移动路线图尚未发布。"
+				"emptyTitle": "移动应用 · 计划中",
+				"emptyCopy": "Web 应用之后，将基于同一后端开发面向管理员和玩家的原生应用。目前尚未发布详细的移动端公开路线图。"
 			}
 		}
 	},
 	"team": {
 		"section": {
 			"kicker": "开源",
-			"heading": "根据您自己的条件进行构建。",
-			"description": "MinePanel 在 MIT 许可下免费且开源。探索代码、报告问题或为项目做出贡献。"
+			"heading": "按自己的方式构建。",
+			"description": "MinePanel 基于 MIT 许可证免费开源。欢迎查看代码、反馈问题或参与项目开发。"
 		},
 		"label": "团队",
-		"buttonLabel": "在 GitHub 上探索"
+		"buttonLabel": "在 GitHub 上查看"
 	},
 	"footer": {
 		"description": [
 			"自托管 Minecraft 服务器管理",
-			"对于管理员和玩家。"
+			"面向管理员和玩家。"
 		],
 		"projectHeading": "项目",
-		"legalHeading": "合法的",
+		"legalHeading": "法律信息",
 		"backToTop": "返回顶部",
-		"disclaimer": "不隶属于 Mojang Studios 或 Microsoft。 Minecraft 是 Mojang Synergies AB 的商标。",
+		"disclaimer": "MinePanel 与 Mojang Studios 或 Microsoft 无关。Minecraft 是 Mojang Synergies AB 的商标。",
 		"github": "GitHub",
 		"documentation": "文档",
-		"webApp": "网络应用程序",
+		"webApp": "Web 应用",
 		"license": "MIT 许可证",
 		"privacy": "隐私"
 	},
 	"privacy": {
-		"back": "← 返回MinePanel",
+		"back": "← 返回 MinePanel",
 		"kicker": "隐私",
 		"title": "隐私声明",
-		"lede": "本通知描述了公共 MinePanel 网站 <strong>minepanel.xyz</strong>。它不会取代链接服务或自托管 MinePanel 实例的隐私声明。",
+		"lede": "本隐私声明适用于 MinePanel 的公开网站 <strong>minepanel.xyz</strong>，不替代链接服务或自托管 MinePanel 实例各自的隐私声明。",
 		"sections": [
 			{
 				"heading": "谁运营该网站",
-				"html": "<dl class=\"legal-contact\"><div><dt>控制器/操作员</dt><dd>MinePanel 贡献者</dd></div><div><dt>隐私联系方式</dt><dd>项目存储库当前未发布专用的隐私电子邮件地址。可用的项目联系渠道是<a href=\"https://github.com/MinePanelProject\" target=\"_blank\" rel=\"noopener\">MinePanelProject GitHub 组织</a>。请不要在公共问题上发布个人信息。</dd></div></dl>"
+				"html": "<dl class=\"legal-contact\"><div><dt>数据控制者 / 网站运营者</dt><dd>MinePanel 贡献者</dd></div><div><dt>隐私事务联系方式</dt><dd>项目仓库目前未公布专门用于隐私事务的电子邮件地址。可通过以下项目联系渠道联系：<a href=\"https://github.com/MinePanelProject\" target=\"_blank\" rel=\"noopener\">GitHub 上的 MinePanelProject 组织</a>。请勿在公开 issue 中发布个人信息。</dd></div></dl>"
 			},
 			{
-				"heading": "该网站处理什么",
+				"heading": "本网站处理哪些数据",
 				"html": "<ul><li>当您访问该网站时，Cloudflare 可能会在其作为托管和边缘基础设施的角色中处理请求元数据，例如您的 IP 地址、浏览器和设备标头、请求的 URL、时间戳和安全信号。</li><li>匿名使用统计数据是通过 MinePanel 的自托管分析收集的：页面浏览量、点击位置和滚动深度等聚合数据，以及仅用于了解网站使用方式和改进网站的匿名会话重播。该数据不与任何标识符相关联，不能用于识别或分析您的身份；分析脚本遵循“不跟踪”浏览器设置，输入字段被屏蔽，敏感区域被排除在记录之外。</li><li>您的语言首选项存储在名为<code>minepanel_locale</code>的第一方cookie 中以及同名的<code>localStorage</code>条目中。该网站仅使用它来选择显示的语言，不会与第三方共享。</li><li>站点服务器从公共 GitHub 原始内容端点检索项目内容和路线图 JSON。这是服务器端获取；您的浏览器不会连接到这些端点以获取路线图数据。</li><li>托管在 GitHub 上的团队头像由浏览器直接从 GitHub 的头像服务 ( <code>avatars.githubusercontent.com</code> ) 加载；其他团队的头像均从此站点提供。 GitHub 连接可能会向 GitHub 披露正常的技术请求数据，例如您的 IP 地址和用户代理或网络元数据。 MinePanel 不会将其用作分析、广告或分析。</li><li>如果您点击指向 GitHub、托管 Web 应用程序或其他外部服务的链接，该服务将根据自己的策略处理您的请求。</li></ul>"
 			},
 			{
-				"heading": "为什么以及基于什么基础",
+				"heading": "处理目的及法律依据",
 				"html": "<p>托管和安全基础设施使用请求元数据来交付站点、保持站点可用并检测滥用情况。团队头像交付支持团队显示，但 MinePanel 不会将其用作分析、广告或分析。其依据是运营和保护网站的合法利益（GDPR 第 6(1)(f) 条）。对公共 GitHub 源的内容请求支持路线图显示，并且不故意包含访问者数据。匿名、汇总的使用统计数据支持在相同合法利益基础上对网站进行可用性分析；它们不用于广告、分析或自动决策。</p>"
 			},
 			{
@@ -211,7 +211,7 @@
 				"html": "<p>该网站使用第一方首选项 cookie 和名为<code>minepanel_locale</code> <code>localStorage</code>条目来记住您的语言选择。它没有广告、分析、营销像素、联系表格、基本网站登录或嵌入的第三方小部件。它不设置分析cookie，也不将分析数据存储在<code>localStorage</code>或<code>sessionStorage</code>中；分析脚本仅读取标准<code>umami.disabled</code>选择退出标志。匿名、无 cookie 的使用统计数据由 MinePanel 的自托管分析服务处理：聚合页面视图、点击位置、滚动深度和匿名会话重播，输入字段被屏蔽，敏感区域被排除在记录之外。它使用本地托管的字体； GitHub 托管的团队头像是唯一有意的远程图像异常，并从 GitHub 的头像服务加载。平台安全和请求日志记录可能仍然发生在基础设施层。 Cookie 横幅不用于分析：分析是匿名的、无 Cookie 的，并且不存储个人数据。</p>"
 			},
 			{
-				"heading": "基础设施、传输和保留",
+				"heading": "基础设施、数据传输和保留期限",
 				"html": "<p>该网站在 Cloudflare Pages/Workers 上运行。公共路线图内容由站点运行时从 GitHub 的原始内容服务检索并缓存在边缘。 Cloudflare 和 GitHub 可以根据自己的条款和传输机制在国际范围内（包括 EEA 之外）处理基础设施数据。分析数据仅存储在 MinePanel 的自托管分析基础设施上：聚合统计数据将保留直至删除，匿名会话重播记录将在 30 天后自动删除。 MinePanel 贡献者不维护访客数据库或广告资料。平台安全日志的确切保留期限由相关提供商的政策和操作要求控制，而不是由本网站控制。</p>"
 			},
 			{

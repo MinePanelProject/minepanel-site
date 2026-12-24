@@ -1,51 +1,51 @@
 {
 	"metadata": {
-		"title": "MinePanel: Manajemen Server Minecraft yang Dihosting Sendiri untuk Admin dan Pemain",
-		"seoDescription": "Manajemen server Minecraft yang dihosting sendiri untuk admin dan pemain. Jalankan server backend, database, dan Minecraft di perangkat keras Anda sendiri dengan Docker."
+		"title": "MinePanel: Pengelolaan Server Minecraft Self-Hosted untuk Admin dan Pemain",
+		"seoDescription": "Kelola server Minecraft secara self-hosted, untuk admin dan pemain. Jalankan backend, database, serta server Minecraft di perangkat keras Anda sendiri dengan Docker."
 	},
 	"hero": {
 		"badge": "AKSES AWAL",
 		"heading": "Satu panel.",
 		"headingAccent": "Dua perspektif.",
-		"descriptor": "Manajemen server Minecraft yang dihosting sendiri untuk admin dan pemain.",
-		"copy": "Kelola server yang Anda jalankan. Akses server tempat Anda bermain. Semuanya dari satu panel, didukung oleh infrastruktur yang Anda kendalikan.",
-		"primaryAction": "Terapkan MinePanel",
+		"descriptor": "Pengelolaan server Minecraft self-hosted untuk admin dan pemain.",
+		"copy": "Kelola server yang Anda jalankan dan akses server tempat Anda bermain. Semua dari satu panel, dengan infrastruktur di bawah kendali Anda.",
+		"primaryAction": "Instal MinePanel",
 		"secondaryAction": "Buka Aplikasi Web",
 		"note": [
-			"Rilis pra-stabil · Membutuhkan host Docker Anda sendiri"
+			"Belum rilis stabil · Memerlukan host Docker sendiri"
 		],
 		"scrollLabel": "Gulir ke bawah ke fitur inti"
 	},
 	"features": {
 		"section": {
-			"kicker": "APA YANG MEMBUATNYA MINEPANEL",
+			"kicker": "YANG MEMBEDAKAN MINEPANEL",
 			"heading": "Fitur Inti",
-			"description": "Infrastruktur dan fondasi backend sudah ada. Aplikasi web adalah akses awal, jadi belum semua kemampuan backend diekspos di panel."
+			"description": "Infrastruktur dan fondasi backend sudah tersedia. Aplikasi web masih dalam tahap akses awal, sehingga belum semua fitur backend tersedia di panel."
 		},
 		"items": {
 			"deploy": {
-				"heading": "Terapkan dengan Compose",
-				"description": "Konfigurasikan instans Anda, lalu luncurkan tumpukan pada perangkat keras Anda sendiri dengan Docker Compose."
+				"heading": "Deployment dengan Compose",
+				"description": "Konfigurasikan instans Anda, lalu jalankan seluruh layanan di perangkat keras sendiri dengan Docker Compose."
 			},
 			"docker": {
-				"heading": "Docker-asli",
-				"description": "Setiap server Minecraft berjalan dalam wadah terisolasinya sendiri, dengan data dan siklus hidupnya sendiri."
+				"heading": "Native Docker",
+				"description": "Setiap server Minecraft berjalan di dalam container terisolasi, dengan data dan siklus hidupnya masing-masing."
 			},
 			"network": {
 				"heading": "Multi-backend",
-				"description": "Hubungkan ke instalasi MinePanel independen dari aplikasi web yang sama, tanpa API pusat."
+				"description": "Terhubung ke instalasi MinePanel yang independen melalui aplikasi web yang sama, tanpa API pusat."
 			},
 			"roles": {
 				"heading": "Peran & izin",
 				"description": "Peran ADMIN, MOD, dan USER, dengan izin terperinci dan kebijakan akses di setiap server."
 			},
 			"metrics": {
-				"heading": "Metrik host langsung",
-				"description": "Backend mengalirkan penggunaan CPU, memori, dan disk ke admin resmi melalui WebSocket."
+				"heading": "Metrik host real-time",
+				"description": "Backend mengirimkan data penggunaan CPU, memori, dan disk secara langsung kepada admin yang berwenang melalui WebSocket."
 			},
 			"security": {
 				"heading": "Akses aman",
-				"description": "Sesi akun, TOTP 2FA opsional dan login Google, ditambah pembatasan tarif dan pagar pembatas Docker."
+				"description": "Sesi akun, autentikasi dua faktor TOTP opsional, login dengan Google, pembatasan laju permintaan, dan perlindungan Docker."
 			}
 		}
 	},
@@ -53,157 +53,157 @@
 		"section": {
 			"kicker": "PENGALAMAN",
 			"heading": "Server yang sama. Alat yang berbeda.",
-			"description": "Server Minecraft yang sama memiliki ruang kerja yang berbeda bergantung pada peran Anda."
+			"description": "Setiap peran memiliki ruang kerja tersendiri pada server Minecraft yang sama."
 		},
 		"server": {
-			"name": "SMP bertahan hidup",
+			"name": "Survival SMP",
 			"caption": "Satu server contoh, dua peran"
 		},
 		"cards": {
 			"admin": {
-				"title": "UNTUK ADMIN & MOD",
-				"headline": "Jalankan server Anda.",
+				"title": "UNTUK ADMIN & MODERATOR",
+				"headline": "Kelola server Anda.",
 				"description": "Operasikan server Anda dan delegasikan tugas sehari-hari kepada moderator tanpa menyerahkan kendali penuh.",
 				"availableBadge": "TERSEDIA HARI INI",
 				"availableLines": [
 					"Buat, mulai, hentikan, dan mulai ulang server",
-					"Server dasar dan kontrol akses"
+					"Pengelolaan dasar server dan kontrol akses"
 				],
-				"plannedBadge": "PENGALAMAN YANG DIRENCANAKAN",
+				"plannedBadge": "FITUR YANG DIRENCANAKAN",
 				"plannedLines": [
-					"Konsol, cadangan, file, dan tugas terjadwal",
+					"Konsol, backup, file, dan tugas terjadwal",
 					"Manajemen pemain, plugin dan preset"
 				]
 			},
 			"player": {
 				"title": "UNTUK PEMAIN",
 				"headline": "Game Anda, statistik Anda.",
-				"description": "Akses server Minecraft tempat Anda bermain, dengan pengalaman pribadi yang terikat pada setiap server.",
-				"availableBadge": "AKSES AWAL SAAT INI",
+				"description": "Akses server Minecraft tempat Anda bermain, dengan ruang personal untuk setiap server.",
+				"availableBadge": "DALAM AKSES AWAL",
 				"availableLines": [
-					"Akses akun dasar dan masuk."
+					"Akses akun dasar dan login"
 				],
-				"plannedBadge": "PENGALAMAN YANG DIRENCANAKAN",
+				"plannedBadge": "FITUR YANG DIRENCANAKAN",
 				"plannedLines": [
 					"Statistik pribadi dan waktu bermain per server",
-					"Identitas dan pemberitahuan Minecraft tertaut"
+					"Penautan akun Minecraft dan notifikasi"
 				]
 			}
 		}
 	},
 	"selfHost": {
 		"section": {
-			"kicker": "DILAKUKAN SENDIRI OLEH DESAIN",
+			"kicker": "DIRANCANG UNTUK SELF-HOSTING",
 			"heading": "Perangkat keras Anda. Aturan Anda.",
-			"description": "Aplikasi web yang dihosting terhubung langsung ke backend Anda. Data dan kredensial server Anda tetap berada di infrastruktur yang Anda kendalikan."
+			"description": "Aplikasi web yang dihosting online terhubung langsung ke backend Anda. Data server dan kredensial tetap berada di infrastruktur yang Anda kendalikan."
 		},
-		"body": "Backend, database PostgreSQL, dan container Minecraft berjalan di perangkat keras Anda. Caddy menangani HTTPS dalam penerapan yang disarankan.",
-		"buttonLabel": "Panduan penerapan",
+		"body": "Backend, database PostgreSQL, dan container Minecraft berjalan di perangkat keras Anda. Dalam konfigurasi yang disarankan, Caddy menangani HTTPS.",
+		"buttonLabel": "Panduan deployment",
 		"diagram": {
-			"webLabel": "panel web",
+			"webLabel": "Panel web",
 			"webUrl": "app.minepanel.xyz",
-			"linkLabel": "HTTPS/WebSocket langsung",
+			"linkLabel": "Koneksi langsung HTTPS / WebSocket",
 			"hardwareLabel": "PERANGKAT KERAS ANDA",
-			"hardwareName": "Backend + basis data MinePanel",
+			"hardwareName": "Backend MinePanel + database",
 			"containers": [
-				"SMP bertahan hidup",
-				"Kreatif"
+				"Survival SMP",
+				"Creative"
 			],
-			"containerType": "Docker wadah"
+			"containerType": "Container Docker"
 		}
 	},
 	"roadmap": {
 		"section": {
-			"kicker": "DIBANGUN DI TERBUKA",
-			"heading": "Peta jalan",
-			"description": "Ikuti proyek melalui permukaan. Pilih peta jalan dan perluas fase untuk mengeksplorasi kemajuannya."
+			"kicker": "DIKEMBANGKAN SECARA TERBUKA",
+			"heading": "Roadmap",
+			"description": "Ikuti perkembangan setiap komponen proyek. Pilih roadmap, lalu buka salah satu fase untuk melihat progresnya."
 		},
-		"tabsAria": "Peta jalan proyek",
-		"statusAria": "Kunci status peta jalan",
+		"tabsAria": "Roadmap proyek",
+		"statusAria": "Keterangan status roadmap",
 		"statusDone": "Selesai",
 		"statusInProgress": "Sedang berlangsung",
-		"statusFuture": "Masa depan",
+		"statusFuture": "Mendatang",
 		"phasesCompleted": "fase selesai",
-		"sourceOnGitHub": "Sumber di GitHub ↗",
-		"phaseCompletion": "Penyelesaian fase",
+		"sourceOnGitHub": "Roadmap di GitHub ↗",
+		"phaseCompletion": "Progres fase",
 		"percentComplete": "{progress}% selesai",
 		"phaseCount": "{count} FASE",
 		"phaseCountPlural": "{count} FASE",
-		"planned": "BERENCANA",
+		"planned": "DIRENCANAKAN",
 		"unavailable": "TIDAK TERSEDIA",
 		"statusDoneBadge": "SELESAI",
 		"statusWipBadge": "DALAM PROSES",
-		"statusPlannedBadge": "BERENCANA",
-		"statusFutureBadge": "MASA DEPAN",
-		"snapshot": "Cuplikan repositori",
-		"snapshotWithDate": "Cuplikan repositori · {date}",
+		"statusPlannedBadge": "DIRENCANAKAN",
+		"statusFutureBadge": "MENDATANG",
+		"snapshot": "Snapshot repositori",
+		"snapshotWithDate": "Snapshot repositori · {date}",
 		"tracks": {
 			"backend": {
-				"label": "Bagian belakang",
+				"label": "Backend",
 				"subtitle": "API Inti",
-				"panelTitle": "Pengembangan bagian belakang",
-				"panelSubtitle": "Backend pertama · Operasi inti sedang berlangsung",
-				"emptyTitle": "[ DATA PETA JALAN TIDAK TERSEDIA ]",
-				"emptyCopy": "Peta jalan backend tidak dapat dimuat. Segarkan halaman untuk mencoba lagi."
+				"panelTitle": "Pengembangan backend",
+				"panelSubtitle": "Prioritas backend · Fitur inti sedang dikembangkan",
+				"emptyTitle": "[ ROADMAP TIDAK TERSEDIA ]",
+				"emptyCopy": "Roadmap backend gagal dimuat. Muat ulang halaman untuk mencoba kembali."
 			},
 			"web": {
-				"label": "aplikasi web",
+				"label": "Aplikasi web",
 				"subtitle": "PWA",
 				"panelTitle": "Pengembangan aplikasi web",
-				"panelSubtitle": "Fondasi saat ini · Pengalaman penuh direncanakan",
-				"emptyTitle": "[ DATA PETA JALAN TIDAK TERSEDIA ]",
-				"emptyCopy": "Peta jalan aplikasi web tidak dapat dimuat. Segarkan halaman untuk mencoba lagi."
+				"panelSubtitle": "Fondasi tersedia · Fitur lengkap direncanakan",
+				"emptyTitle": "[ ROADMAP TIDAK TERSEDIA ]",
+				"emptyCopy": "Roadmap aplikasi web gagal dimuat. Muat ulang halaman untuk mencoba kembali."
 			},
 			"mobile": {
-				"label": "Seluler",
-				"subtitle": "Aplikasi asli",
-				"panelTitle": "Pengembangan aplikasi seluler",
-				"panelSubtitle": "Peta jalan klien asli",
-				"emptyTitle": "Aplikasi seluler · Direncanakan",
-				"emptyCopy": "Pengalaman asli untuk admin dan pemain akan dibangun di backend yang sama setelah aplikasi web. Peta jalan seluler publik yang terperinci belum dipublikasikan."
+				"label": "Mobile",
+				"subtitle": "Aplikasi native",
+				"panelTitle": "Pengembangan aplikasi mobile",
+				"panelSubtitle": "Roadmap klien native",
+				"emptyTitle": "Aplikasi mobile · Direncanakan",
+				"emptyCopy": "Setelah aplikasi web, direncanakan aplikasi native bagi admin dan pemain yang menggunakan backend yang sama. Roadmap publik untuk aplikasi mobile belum diterbitkan secara terperinci."
 			}
 		}
 	},
 	"team": {
 		"section": {
-			"kicker": "SUMBER TERBUKA",
-			"heading": "Bangun sesuai keinginan Anda sendiri.",
-			"description": "MinePanel gratis dan open source di bawah lisensi MIT. Jelajahi kode, laporkan masalah, atau berkontribusi pada proyek."
+			"kicker": "OPEN SOURCE",
+			"heading": "Bangun dengan cara Anda sendiri.",
+			"description": "MinePanel gratis dan open source dengan lisensi MIT. Lihat kode, laporkan masalah, atau berkontribusi pada proyek."
 		},
 		"label": "TIM",
-		"buttonLabel": "Jelajahi di GitHub"
+		"buttonLabel": "Lihat di GitHub"
 	},
 	"footer": {
 		"description": [
-			"Manajemen server Minecraft yang dihosting sendiri",
+			"Pengelolaan server Minecraft self-hosted",
 			"untuk admin dan pemain."
 		],
 		"projectHeading": "PROYEK",
-		"legalHeading": "LEGAL",
+		"legalHeading": "INFORMASI HUKUM",
 		"backToTop": "Kembali ke atas",
-		"disclaimer": "Tidak berafiliasi dengan Mojang Studios atau Microsoft. Minecraft adalah merek dagang dari Mojang Synergies AB.",
+		"disclaimer": "MinePanel tidak berafiliasi dengan Mojang Studios atau Microsoft. Minecraft adalah merek dagang Mojang Synergies AB.",
 		"github": "GitHub",
 		"documentation": "Dokumentasi",
-		"webApp": "aplikasi web",
+		"webApp": "Aplikasi web",
 		"license": "Lisensi MIT",
-		"privacy": "Pribadi"
+		"privacy": "Privasi"
 	},
 	"privacy": {
 		"back": "← Kembali ke MinePanel",
-		"kicker": "PRIBADI",
+		"kicker": "PRIVASI",
 		"title": "Pemberitahuan Privasi",
-		"lede": "Pemberitahuan ini menjelaskan situs web publik MinePanel di <strong>minepanel.xyz</strong>. Ini tidak menggantikan pemberitahuan privasi layanan tertaut atau mesin virtual MinePanel yang dihosting sendiri.",
+		"lede": "Pemberitahuan ini berlaku untuk situs web publik MinePanel di <strong>minepanel.xyz</strong>. Pemberitahuan ini tidak menggantikan pemberitahuan privasi layanan yang ditautkan atau instans MinePanel self-hosted.",
 		"sections": [
 			{
 				"heading": "Siapa yang mengoperasikan situs ini",
-				"html": "<dl class=\"legal-contact\"><div><dt>Pengendali/operator</dt><dd> Kontributor MinePanel</dd></div><div><dt> Kontak privasi</dt><dd> Repositori proyek saat ini tidak menerbitkan alamat email privasi khusus. Saluran kontak proyek yang tersedia adalah <a href=\"https://github.com/MinePanelProject\" target=\"_blank\" rel=\"noopener\">organisasi MinePanelProject GitHub</a> . Harap jangan memposting informasi pribadi di terbitan publik.</dd></div></dl>"
+				"html": "<dl class=\"legal-contact\"><div><dt>Pengendali data / pengelola situs</dt><dd>Kontributor MinePanel</dd></div><div><dt>Kontak terkait privasi</dt><dd>Repositori proyek saat ini belum mencantumkan alamat email khusus untuk pertanyaan privasi. Saluran kontak proyek yang tersedia adalah <a href=\"https://github.com/MinePanelProject\" target=\"_blank\" rel=\"noopener\">organisasi MinePanelProject di GitHub</a>. Jangan memposting informasi pribadi dalam issue publik.</dd></div></dl>"
 			},
 			{
-				"heading": "Apa yang diproses situs ini",
+				"heading": "Data yang diproses situs ini",
 				"html": "<ul><li>Saat Anda mengunjungi situs, Cloudflare dapat memproses metadata permintaan seperti alamat IP Anda, header browser dan perangkat, URL yang diminta, stempel waktu, dan sinyal keamanan dalam perannya sebagai hosting dan infrastruktur edge.</li><li> Statistik penggunaan yang dianonimkan dikumpulkan melalui analitik yang dihosting sendiri oleh MinePanel: data agregat seperti tampilan halaman, posisi klik, dan kedalaman gulir, ditambah pemutaran ulang sesi anonim yang hanya digunakan untuk memahami bagaimana situs digunakan dan memperbaikinya. Data tersebut tidak terkait dengan pengenal apa pun dan tidak dapat digunakan untuk mengidentifikasi atau membuat profil Anda; skrip analitik mengikuti pengaturan browser Jangan Lacak, bidang masukan ditutup-tutupi, dan area sensitif dikecualikan dari perekaman.</li><li> Preferensi bahasa Anda disimpan dalam cookie pihak pertama <code>minepanel_locale</code> dan dalam entri <code>localStorage</code> dengan nama yang sama. Situs ini menggunakannya hanya untuk memilih bahasa yang ditampilkan dan tidak membaginya dengan pihak ketiga.</li><li> Server situs mengambil konten proyek dan peta jalan JSON dari titik akhir konten mentah GitHub publik. Ini adalah pengambilan sisi server; browser Anda tidak terhubung ke titik akhir tersebut untuk data peta jalan.</li><li> Avatar tim yang dihosting di GitHub dimuat langsung oleh browser Anda dari layanan avatar GitHub ( <code>avatars.githubusercontent.com</code> ); avatar tim lainnya disajikan dari situs ini. Koneksi GitHub dapat mengungkapkan data permintaan teknis normal, seperti alamat IP dan agen pengguna atau metadata jaringan Anda, ke GitHub. Ini tidak digunakan oleh MinePanel sebagai analitik, periklanan, atau pembuatan profil.</li><li> Jika Anda mengikuti tautan ke GitHub, aplikasi web yang dihosting, atau layanan eksternal lainnya, layanan tersebut akan memproses permintaan Anda berdasarkan kebijakannya sendiri.</li></ul>"
 			},
 			{
-				"heading": "Mengapa dan atas dasar apa",
+				"heading": "Tujuan dan dasar hukum",
 				"html": "<p>Metadata permintaan digunakan oleh hosting dan infrastruktur keamanan untuk mengirimkan situs, menjaganya tetap tersedia, dan mendeteksi penyalahgunaan. Pengiriman avatar tim mendukung tampilan tim tetapi tidak digunakan oleh MinePanel sebagai analitik, periklanan, atau pembuatan profil. Dasarnya adalah kepentingan sah dalam mengoperasikan dan mengamankan situs web (Pasal 6(1)(f) GDPR). Permintaan konten ke sumber GitHub publik mendukung tampilan peta jalan dan tidak sengaja menyertakan data pengunjung. Statistik penggunaan gabungan dan anonim mendukung analisis kegunaan situs berdasarkan kepentingan sah yang sama; mereka tidak digunakan untuk periklanan, pembuatan profil, atau pengambilan keputusan otomatis.</p>"
 			},
 			{
@@ -211,7 +211,7 @@
 				"html": "<p>Situs ini menggunakan cookie preferensi pihak pertama dan entri <code>localStorage</code> <code>minepanel_locale</code> untuk mengingat pilihan bahasa Anda. Itu tidak memiliki iklan, pembuatan profil, piksel pemasaran, formulir kontak, login situs penting, atau widget pihak ketiga yang tertanam. Itu tidak mengatur cookie analitik dan tidak menyimpan data analitik di <code>localStorage</code> atau <code>sessionStorage</code> ; skrip analitik hanya membaca tanda penyisihan <code>umami.disabled</code> standar. Statistik penggunaan anonim dan tanpa cookie diproses oleh layanan analitik yang dihosting sendiri oleh MinePanel: tampilan halaman gabungan, posisi klik, kedalaman gulir, dan pemutaran ulang sesi anonim, dengan kolom masukan ditutup dan area sensitif dikecualikan dari pencatatan. Ia menggunakan font yang dihosting secara lokal; Avatar tim yang dihosting GitHub adalah satu-satunya pengecualian gambar jarak jauh yang disengaja dan dimuat dari layanan avatar GitHub. Keamanan platform dan pencatatan permintaan mungkin masih terjadi pada lapisan infrastruktur. Spanduk cookie tidak digunakan untuk analitik: analitik bersifat anonim, tanpa cookie, dan tidak menyimpan data pribadi.</p>"
 			},
 			{
-				"heading": "Infrastruktur, transfer, dan retensi",
+				"heading": "Infrastruktur, transfer, dan masa penyimpanan",
 				"html": "<p>Situs ini berjalan di Cloudflare Pages/Workers. Konten peta jalan publik diambil dari layanan konten mentah GitHub pada waktu proses situs dan disimpan dalam cache di edge. Cloudflare dan GitHub dapat memproses data infrastruktur secara internasional, termasuk di luar EEA, berdasarkan ketentuan dan mekanisme transfer mereka sendiri. Data analitik hanya disimpan di infrastruktur analitik yang dihosting sendiri oleh MinePanel: statistik agregat dipertahankan hingga dihapus, dan rekaman pemutaran ulang sesi yang dianonimkan secara otomatis dihapus setelah 30 hari. Kontributor MinePanel tidak memelihara database pengunjung atau profil iklan. Periode penyimpanan yang tepat untuk log keamanan platform dikendalikan oleh kebijakan penyedia terkait dan persyaratan operasional, bukan oleh situs ini.</p>"
 			},
 			{

@@ -1,31 +1,31 @@
 {
 	"metadata": {
-		"title": "MinePanel: Gestión de servidores de Minecraft autohospedados para administradores y jugadores",
-		"seoDescription": "Gestión de servidores Minecraft autohospedados para administradores y jugadores. Ejecute los servidores backend, de base de datos y de Minecraft en su propio hardware con Docker."
+		"title": "MinePanel: gestión autohospedada de servidores de Minecraft para administradores y jugadores",
+		"seoDescription": "Gestiona tus servidores de Minecraft con alojamiento propio, tanto para administradores como para jugadores. Ejecuta el backend, la base de datos y los servidores de Minecraft en tu propio hardware con Docker."
 	},
 	"hero": {
-		"badge": "ACCESO TEMPRANO",
+		"badge": "ACCESO ANTICIPADO",
 		"heading": "Un panel.",
 		"headingAccent": "Dos perspectivas.",
-		"descriptor": "Gestión de servidores Minecraft autohospedados para administradores y jugadores.",
-		"copy": "Administre los servidores que ejecuta. Accede a los servidores en los que juegas. Todo desde un solo panel, respaldado por la infraestructura que usted controla.",
-		"primaryAction": "Implementar MinePanel",
-		"secondaryAction": "Abrir aplicación web",
+		"descriptor": "Gestión autohospedada de servidores de Minecraft para administradores y jugadores.",
+		"copy": "Gestiona los servidores que administras y accede a aquellos en los que juegas. Todo desde un único panel, con la infraestructura bajo tu control.",
+		"primaryAction": "Instalar MinePanel",
+		"secondaryAction": "Abrir la app web",
 		"note": [
-			"Versión preestable · Requiere su propio host Docker"
+			"Versión aún no estable · Requiere un host Docker propio"
 		],
-		"scrollLabel": "Desplácese hacia abajo hasta las funciones principales"
+		"scrollLabel": "Ir a las funciones principales"
 	},
 	"features": {
 		"section": {
-			"kicker": "¿QUÉ LO HACE MINEPANEL?",
-			"heading": "Características principales",
-			"description": "La infraestructura y los cimientos del backend ya están establecidos. La aplicación web es de acceso temprano, por lo que aún no todas las capacidades de backend están expuestas en el panel."
+			"kicker": "LO QUE DISTINGUE A MINEPANEL",
+			"heading": "Funciones principales",
+			"description": "La infraestructura y las bases del backend ya están listas. La app web está en acceso anticipado, por lo que algunas funciones del backend aún no están disponibles en el panel."
 		},
 		"items": {
 			"deploy": {
-				"heading": "Implementar con Redactar",
-				"description": "Configure su instancia y luego inicie la pila en su propio hardware con Docker Compose."
+				"heading": "Despliegue con Compose",
+				"description": "Configura tu instancia y pon en marcha todos los servicios en tu propio hardware con Docker Compose."
 			},
 			"docker": {
 				"heading": "Nativo de Docker",
@@ -33,19 +33,19 @@
 			},
 			"network": {
 				"heading": "Multi-backend",
-				"description": "Conéctese a instalaciones independientes de MinePanel desde la misma aplicación web, sin una API central."
+				"description": "Conéctate a instalaciones independientes de MinePanel desde la misma app web, sin una API central."
 			},
 			"roles": {
 				"heading": "Roles y permisos",
-				"description": "Roles ADMIN, MOD y USUARIO, con permisos granulares y políticas de acceso en cada servidor."
+				"description": "Roles ADMIN, MOD y USER, con permisos granulares y políticas de acceso por servidor."
 			},
 			"metrics": {
-				"heading": "Métricas del anfitrión en vivo",
+				"heading": "Métricas del host en tiempo real",
 				"description": "El backend transmite el uso de CPU, memoria y disco a administradores autorizados a través de WebSocket."
 			},
 			"security": {
 				"heading": "Acceso seguro",
-				"description": "Sesiones de cuenta, TOTP 2FA opcional e inicio de sesión de Google, además de limitación de velocidad y barreras de seguridad de Docker."
+				"description": "Sesiones de usuario, autenticación de dos factores TOTP opcional e inicio de sesión con Google, además de límites de solicitudes y protecciones de Docker."
 			}
 		}
 	},
@@ -53,138 +53,138 @@
 		"section": {
 			"kicker": "LA EXPERIENCIA",
 			"heading": "Mismo servidor. Diferentes herramientas.",
-			"description": "El mismo servidor de Minecraft es un espacio de trabajo diferente según su función."
+			"description": "Cada rol dispone de sus propias herramientas en un mismo servidor de Minecraft."
 		},
 		"server": {
-			"name": "SMP de supervivencia",
+			"name": "Survival SMP",
 			"caption": "Un servidor de ejemplo, dos roles"
 		},
 		"cards": {
 			"admin": {
-				"title": "PARA ADMINISTRADORES Y MODS",
-				"headline": "Ejecute sus servidores.",
-				"description": "Opere su servidor y delegue tareas diarias a moderadores sin ceder el control total.",
+				"title": "PARA ADMINS Y MODERADORES",
+				"headline": "Gestiona tus servidores.",
+				"description": "Administra tu servidor y delega las tareas diarias a los moderadores sin ceder el control total.",
 				"availableBadge": "DISPONIBLE HOY",
 				"availableLines": [
 					"Crear, iniciar, detener y reiniciar servidores",
-					"Controles básicos de servidor y acceso."
+					"Controles básicos del servidor y los accesos"
 				],
-				"plannedBadge": "EXPERIENCIA PLANIFICADA",
+				"plannedBadge": "FUNCIONES PREVISTAS",
 				"plannedLines": [
 					"Consola, copias de seguridad, archivos y tareas programadas",
-					"Gestión de reproductores, complementos y ajustes preestablecidos."
+					"Gestión de jugadores, plugins y configuraciones predefinidas"
 				]
 			},
 			"player": {
 				"title": "PARA JUGADORES",
 				"headline": "Tu juego, tus estadísticas.",
-				"description": "Accede a los servidores de Minecraft en los que juegas, con una experiencia personal vinculada a cada servidor.",
-				"availableBadge": "ACCESO TEMPRANO ACTUAL",
+				"description": "Accede a los servidores de Minecraft en los que juegas, con un espacio personal vinculado a cada servidor.",
+				"availableBadge": "EN ACCESO ANTICIPADO",
 				"availableLines": [
-					"Acceso básico a la cuenta e inicio de sesión."
+					"Acceso básico a la cuenta e inicio de sesión"
 				],
-				"plannedBadge": "EXPERIENCIA PLANIFICADA",
+				"plannedBadge": "FUNCIONES PREVISTAS",
 				"plannedLines": [
-					"Estadísticas personales y tiempo de juego por servidor.",
-					"Identidad y notificaciones de Minecraft vinculadas"
+					"Estadísticas personales y tiempo de juego por servidor",
+					"Vinculación de la cuenta de Minecraft y notificaciones"
 				]
 			}
 		}
 	},
 	"selfHost": {
 		"section": {
-			"kicker": "AUTOHOSPEDADO POR DISEÑO",
+			"kicker": "DISEÑADO PARA AUTOHOSPEDARSE",
 			"heading": "Tu hardware. Tus reglas.",
-			"description": "La aplicación web alojada se conecta directamente a su backend. Los datos y las credenciales de su servidor permanecen en la infraestructura que usted controla."
+			"description": "La app web alojada en línea se conecta directamente a tu backend. Los datos de tus servidores y las credenciales se quedan en la infraestructura que controlas."
 		},
-		"body": "El backend, la base de datos PostgreSQL y los contenedores de Minecraft se ejecutan en su hardware. Caddy maneja HTTPS en la implementación recomendada.",
-		"buttonLabel": "Guía de implementación",
+		"body": "El backend, la base de datos PostgreSQL y los contenedores de Minecraft se ejecutan en tu hardware. Caddy gestiona HTTPS en la configuración recomendada.",
+		"buttonLabel": "Guía de despliegue",
 		"diagram": {
-			"webLabel": "panel web",
+			"webLabel": "Panel web",
 			"webUrl": "app.minepanel.xyz",
-			"linkLabel": "HTTPS directo/WebSocket",
-			"hardwareLabel": "TU EQUIPO",
-			"hardwareName": "MinePanel backend + base de datos",
+			"linkLabel": "HTTPS / WebSocket directo",
+			"hardwareLabel": "TU HARDWARE",
+			"hardwareName": "Backend de MinePanel + base de datos",
 			"containers": [
-				"SMP de supervivencia",
-				"Creativo"
+				"Survival SMP",
+				"Creative"
 			],
-			"containerType": "Docker contenedor"
+			"containerType": "Contenedor Docker"
 		}
 	},
 	"roadmap": {
 		"section": {
-			"kicker": "CONSTRUIDO AL AIRE LIBRE",
+			"kicker": "DESARROLLO ABIERTO",
 			"heading": "Hoja de ruta",
-			"description": "Seguir el proyecto por superficie. Seleccione una hoja de ruta y expanda una fase para explorar su progreso."
+			"description": "Sigue el desarrollo de cada componente del proyecto. Elige una hoja de ruta y despliega una fase para consultar su progreso."
 		},
 		"tabsAria": "Hoja de ruta del proyecto",
-		"statusAria": "Clave de estado de la hoja de ruta",
-		"statusDone": "Terminado",
+		"statusAria": "Leyenda de estados",
+		"statusDone": "Completado",
 		"statusInProgress": "En curso",
 		"statusFuture": "Futuro",
 		"phasesCompleted": "fases completadas",
-		"sourceOnGitHub": "Fuente en GitHub ↗",
-		"phaseCompletion": "Finalización de fase",
+		"sourceOnGitHub": "Hoja de ruta en GitHub ↗",
+		"phaseCompletion": "Progreso de la fase",
 		"percentComplete": "{progress}% completo",
 		"phaseCount": "{count} FASE",
 		"phaseCountPlural": "{count} FASES",
 		"planned": "PLANIFICADO",
 		"unavailable": "INDISPONIBLE",
-		"statusDoneBadge": "HECHO",
+		"statusDoneBadge": "COMPLETADO",
 		"statusWipBadge": "EN CURSO",
 		"statusPlannedBadge": "PLANIFICADO",
 		"statusFutureBadge": "FUTURO",
-		"snapshot": "Instantánea del repositorio",
-		"snapshotWithDate": "Instantánea del repositorio · {date}",
+		"snapshot": "Estado del repositorio",
+		"snapshotWithDate": "Estado del repositorio · {date}",
 		"tracks": {
 			"backend": {
-				"label": "backend",
+				"label": "Backend",
 				"subtitle": "API principal",
-				"panelTitle": "Desarrollo de back-end",
-				"panelSubtitle": "Backend primero · Operaciones principales en marcha",
-				"emptyTitle": "[DATOS DE LA HOJA DE RUTA NO DISPONIBLES]",
+				"panelTitle": "Desarrollo del backend",
+				"panelSubtitle": "Prioridad al backend · Funciones básicas en desarrollo",
+				"emptyTitle": "[ HOJA DE RUTA NO DISPONIBLE ]",
 				"emptyCopy": "No se pudo cargar la hoja de ruta del backend. Actualiza la página para intentarlo de nuevo."
 			},
 			"web": {
-				"label": "aplicación web",
+				"label": "App web",
 				"subtitle": "PWA",
-				"panelTitle": "desarrollo de aplicaciones web",
-				"panelSubtitle": "Fundación actual · Experiencia completa planificada",
-				"emptyTitle": "[DATOS DE LA HOJA DE RUTA NO DISPONIBLES]",
-				"emptyCopy": "No se pudo cargar la hoja de ruta de la aplicación web. Actualiza la página para intentarlo de nuevo."
+				"panelTitle": "Desarrollo de la app web",
+				"panelSubtitle": "Bases disponibles · Funcionalidad completa prevista",
+				"emptyTitle": "[ HOJA DE RUTA NO DISPONIBLE ]",
+				"emptyCopy": "No se pudo cargar la hoja de ruta de la app web. Actualiza la página para volver a intentarlo."
 			},
 			"mobile": {
 				"label": "Móvil",
-				"subtitle": "aplicación nativa",
-				"panelTitle": "Desarrollo de aplicaciones móviles",
+				"subtitle": "App nativa",
+				"panelTitle": "Desarrollo de la app móvil",
 				"panelSubtitle": "Hoja de ruta del cliente nativo",
-				"emptyTitle": "Aplicación móvil · Planificado",
-				"emptyCopy": "Se creará una experiencia nativa para administradores y jugadores en el mismo backend después de la aplicación web. Aún no se ha publicado una hoja de ruta pública detallada para la telefonía móvil."
+				"emptyTitle": "App móvil · Prevista",
+				"emptyCopy": "Después de la app web, se prevé una app nativa para administradores y jugadores basada en el mismo backend. Aún no se ha publicado una hoja de ruta detallada para esta app."
 			}
 		}
 	},
 	"team": {
 		"section": {
-			"kicker": "FUENTE ABIERTA",
-			"heading": "Construya según sus propios términos.",
-			"description": "MinePanel es gratuito y de código abierto bajo licencia MIT. Explore el código, informe problemas o contribuya al proyecto."
+			"kicker": "CÓDIGO ABIERTO",
+			"heading": "Construye a tu manera.",
+			"description": "MinePanel es gratuito y de código abierto bajo la licencia MIT. Explora el código, informa de problemas o contribuye al proyecto."
 		},
 		"label": "EL EQUIPO",
 		"buttonLabel": "Explorar en GitHub"
 	},
 	"footer": {
 		"description": [
-			"Gestión de servidores Minecraft autohospedados",
+			"Gestión autohospedada de servidores de Minecraft",
 			"para administradores y jugadores."
 		],
 		"projectHeading": "PROYECTO",
 		"legalHeading": "LEGAL",
 		"backToTop": "Volver arriba",
-		"disclaimer": "No afiliado a Mojang Studios ni a Microsoft. Minecraft es una marca registrada de Mojang Synergies AB.",
+		"disclaimer": "MinePanel no está afiliado a Mojang Studios ni a Microsoft. Minecraft es una marca de Mojang Synergies AB.",
 		"github": "GitHub",
 		"documentation": "Documentación",
-		"webApp": "aplicación web",
+		"webApp": "App web",
 		"license": "Licencia MIT",
 		"privacy": "Privacidad"
 	},
@@ -192,18 +192,18 @@
 		"back": "← Volver a MinePanel",
 		"kicker": "PRIVACIDAD",
 		"title": "Aviso de privacidad",
-		"lede": "Este aviso describe el sitio web público de MinePanel en <strong>minepanel.xyz</strong>. No reemplaza los avisos de privacidad de los servicios vinculados o de una instancia MinePanel autohospedada.",
+		"lede": "Este aviso se refiere al sitio web público de MinePanel, <strong>minepanel.xyz</strong>. No sustituye a los avisos de privacidad de los servicios enlazados ni de las instancias autohospedadas de MinePanel.",
 		"sections": [
 			{
 				"heading": "¿Quién opera este sitio?",
-				"html": "<dl class=\"legal-contact\"><div><dt>Controlador/operador</dt><dd> Colaboradores de MinePanel</dd></div><div><dt> Contacto de privacidad</dt><dd> Actualmente, los repositorios del proyecto no publican una dirección de correo electrónico de privacidad dedicada. El canal de contacto del proyecto disponible es la <a href=\"https://github.com/MinePanelProject\" target=\"_blank\" rel=\"noopener\">organización MinePanelProject GitHub</a> . No publique información personal en un tema público.</dd></div></dl>"
+				"html": "<dl class=\"legal-contact\"><div><dt>Responsable del tratamiento / operador</dt><dd>Colaboradores de MinePanel</dd></div><div><dt>Contacto de privacidad</dt><dd>Actualmente, los repositorios del proyecto no publican una dirección de correo electrónico específica para cuestiones de privacidad. El canal de contacto disponible es la <a href=\"https://github.com/MinePanelProject\" target=\"_blank\" rel=\"noopener\">organización MinePanelProject en GitHub</a>. No publiques datos personales en una issue pública.</dd></div></dl>"
 			},
 			{
-				"heading": "Qué procesa este sitio",
+				"heading": "Qué datos trata este sitio",
 				"html": "<ul><li>Cuando visita el sitio, Cloudflare puede procesar metadatos de solicitud, como su dirección IP, encabezados de navegador y dispositivo, URL solicitada, marca de tiempo y señales de seguridad en su función como alojamiento e infraestructura de borde.</li><li> Las estadísticas de uso anónimas se recopilan a través de los análisis autohospedados de MinePanel: datos agregados como visitas a páginas, posiciones de clics y profundidad de desplazamiento, además de repeticiones de sesiones anónimas que se utilizan únicamente para comprender cómo se utiliza el sitio y mejorarlo. Los datos no están vinculados a ningún identificador y no se pueden utilizar para identificarlo o perfilarlo; el script de análisis respeta la configuración del navegador No rastrear, los campos de entrada están enmascarados y las áreas sensibles se excluyen del registro.</li><li> Su preferencia de idioma se almacena en una cookie de origen llamada <code>minepanel_locale</code> y en una entrada <code>localStorage</code> con el mismo nombre. El sitio lo utiliza únicamente para seleccionar el idioma mostrado y no lo comparte con terceros.</li><li> El servidor del sitio recupera el contenido del proyecto y el JSON de la hoja de ruta de los puntos finales públicos de contenido sin formato de GitHub. Esta es una búsqueda del lado del servidor; su navegador no se conecta a esos puntos finales para obtener datos de la hoja de ruta.</li><li> Los avatares de equipo alojados en GitHub se cargan directamente desde su navegador desde el servicio de avatar de GitHub ( <code>avatars.githubusercontent.com</code> ); Otros avatares del equipo se sirven desde este sitio. La conexión de GitHub puede revelar datos de solicitud técnica normal, como su dirección IP y metadatos de red o agente de usuario, a GitHub. MinePanel no utiliza esto como análisis, publicidad o elaboración de perfiles.</li><li> Si sigue un enlace a GitHub, la aplicación web alojada u otro servicio externo, ese servicio procesa su solicitud según sus propias políticas.</li></ul>"
 			},
 			{
-				"heading": "Por qué y sobre qué base",
+				"heading": "Finalidades y base jurídica",
 				"html": "<p>La infraestructura de alojamiento y seguridad utiliza los metadatos de la solicitud para entregar el sitio, mantenerlo disponible y detectar abusos. La entrega del avatar del equipo admite la visualización del equipo, pero MinePanel no la utiliza como análisis, publicidad o creación de perfiles. La base es el interés legítimo en operar y proteger el sitio web (Artículo 6(1)(f) del RGPD). Las solicitudes de contenido a fuentes públicas de GitHub admiten la visualización de la hoja de ruta y no incluyen intencionalmente datos de visitantes. Las estadísticas de uso anónimas y agregadas respaldan el análisis de usabilidad del sitio bajo la misma base de interés legítimo; no se utilizan para publicidad, elaboración de perfiles o toma de decisiones automatizada.</p>"
 			},
 			{
@@ -211,7 +211,7 @@
 				"html": "<p>Este sitio utiliza una cookie de preferencia propia y una entrada <code>localStorage</code> llamada <code>minepanel_locale</code> para recordar su elección de idioma. No tiene publicidad, perfiles, píxeles de marketing, formularios de contacto, inicio de sesión esencial en el sitio ni widgets de terceros integrados. No establece cookies de análisis y no almacena datos de análisis en <code>localStorage</code> o <code>sessionStorage</code> ; el script de análisis solo lee el indicador de exclusión voluntaria estándar <code>umami.disabled</code> . El servicio de análisis autohospedado de MinePanel procesa estadísticas de uso anónimas y sin cookies: vistas de página agregadas, posiciones de clics, profundidad de desplazamiento y repeticiones de sesiones anónimas, con campos de entrada enmascarados y áreas sensibles excluidas del registro. Utiliza fuentes alojadas localmente; Los avatares de equipo alojados en GitHub son la única excepción intencional de imágenes remotas y se cargan desde el servicio de avatar de GitHub. La seguridad de la plataforma y el registro de solicitudes aún pueden ocurrir en la capa de infraestructura. No se utiliza un banner de cookies para análisis: los análisis son anónimos, no contienen cookies y no almacenan datos personales.</p>"
 			},
 			{
-				"heading": "Infraestructura, transferencias y retención",
+				"heading": "Infraestructura, transferencias y conservación de datos",
 				"html": "<p>El sitio se ejecuta en Cloudflare Pages/Workers. El tiempo de ejecución del sitio recupera el contenido de la hoja de ruta pública del servicio de contenido sin procesar de GitHub y lo almacena en caché en el borde. Cloudflare y GitHub pueden procesar datos de infraestructura a nivel internacional, incluso fuera del EEE, según sus propios términos y mecanismos de transferencia. Los datos analíticos se almacenan únicamente en la infraestructura de análisis autohospedada de MinePanel: las estadísticas agregadas se conservan hasta que se eliminan, y las grabaciones de repetición de sesiones anónimas se eliminan automáticamente después de 30 días. Los contribuyentes de MinePanel no mantienen una base de datos de visitantes ni un perfil publicitario. Los períodos de retención exactos para los registros de seguridad de la plataforma están controlados por las políticas y los requisitos operativos del proveedor correspondiente, no por este sitio.</p>"
 			},
 			{

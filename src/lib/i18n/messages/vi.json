@@ -1,209 +1,209 @@
 {
 	"metadata": {
-		"title": "MinePanel: Quản lý máy chủ Minecraft tự lưu trữ dành cho quản trị viên và người chơi",
-		"seoDescription": "Quản lý máy chủ Minecraft tự lưu trữ cho quản trị viên và người chơi. Chạy máy chủ phụ trợ, cơ sở dữ liệu và Minecraft trên phần cứng của riêng bạn bằng Docker."
+		"title": "MinePanel: Quản lý máy chủ Minecraft tự host cho quản trị viên và người chơi",
+		"seoDescription": "Quản lý máy chủ Minecraft tự host cho quản trị viên và người chơi. Chạy backend, cơ sở dữ liệu và máy chủ Minecraft trên phần cứng của bạn bằng Docker."
 	},
 	"hero": {
 		"badge": "TRUY CẬP SỚM",
 		"heading": "Một bảng điều khiển.",
-		"headingAccent": "Hai quan điểm.",
-		"descriptor": "Quản lý máy chủ Minecraft tự lưu trữ cho quản trị viên và người chơi.",
-		"copy": "Quản lý các máy chủ bạn chạy. Truy cập các máy chủ bạn chơi trên đó. Tất cả từ một bảng điều khiển, được hỗ trợ bởi cơ sở hạ tầng mà bạn kiểm soát.",
+		"headingAccent": "Hai góc nhìn.",
+		"descriptor": "Quản lý máy chủ Minecraft tự host cho quản trị viên và người chơi.",
+		"copy": "Quản lý các máy chủ bạn vận hành và truy cập các máy chủ bạn chơi. Tất cả trong một bảng điều khiển, trên hạ tầng do bạn kiểm soát.",
 		"primaryAction": "Triển khai MinePanel",
 		"secondaryAction": "Mở ứng dụng web",
 		"note": [
-			"Bản phát hành trước ổn định · Yêu cầu máy chủ Docker của riêng bạn"
+			"Chưa phát hành bản ổn định · Cần máy chủ Docker riêng"
 		],
 		"scrollLabel": "Cuộn xuống các tính năng cốt lõi"
 	},
 	"features": {
 		"section": {
-			"kicker": "Điều gì tạo nên Minepanel",
+			"kicker": "ĐIỂM KHÁC BIỆT CỦA MINEPANEL",
 			"heading": "Tính năng cốt lõi",
-			"description": "Cơ sở hạ tầng và nền tảng phụ trợ đã sẵn sàng. Ứng dụng web có quyền truy cập sớm nên không phải mọi khả năng phụ trợ đều được hiển thị trong bảng điều khiển."
+			"description": "Hạ tầng và nền tảng backend đã sẵn sàng. Ứng dụng web đang trong giai đoạn truy cập sớm nên một số tính năng backend chưa có trên bảng điều khiển."
 		},
 		"items": {
 			"deploy": {
 				"heading": "Triển khai bằng Compose",
-				"description": "Định cấu hình phiên bản của bạn, sau đó khởi chạy ngăn xếp trên phần cứng của riêng bạn bằng Docker Compose."
+				"description": "Cấu hình instance của bạn, sau đó khởi chạy toàn bộ dịch vụ trên phần cứng của mình bằng Docker Compose."
 			},
 			"docker": {
-				"heading": "Docker gốc",
-				"description": "Mỗi máy chủ Minecraft chạy trong vùng chứa riêng biệt, với dữ liệu và vòng đời riêng."
+				"heading": "Tích hợp Docker",
+				"description": "Mỗi máy chủ Minecraft chạy trong một container độc lập, với dữ liệu và vòng đời riêng."
 			},
 			"network": {
-				"heading": "Đa phụ trợ",
+				"heading": "Đa backend",
 				"description": "Kết nối với các bản cài đặt MinePanel độc lập từ cùng một ứng dụng web mà không cần API trung tâm."
 			},
 			"roles": {
 				"heading": "Vai trò và quyền",
-				"description": "Vai trò QUẢN TRỊ, MOD và NGƯỜI DÙNG, với các quyền và chính sách truy cập chi tiết trên mỗi máy chủ."
+				"description": "Các vai trò ADMIN, MOD và USER, với quyền chi tiết và chính sách truy cập riêng trên từng máy chủ."
 			},
 			"metrics": {
-				"heading": "Số liệu của máy chủ trực tiếp",
-				"description": "Phần phụ trợ truyền việc sử dụng CPU, bộ nhớ và ổ đĩa tới quản trị viên được ủy quyền qua WebSocket."
+				"heading": "Giám sát host theo thời gian thực",
+				"description": "Backend truyền dữ liệu sử dụng CPU, bộ nhớ và ổ đĩa cho quản trị viên có quyền qua WebSocket theo thời gian thực."
 			},
 			"security": {
 				"heading": "Truy cập an toàn",
-				"description": "Phiên tài khoản, đăng nhập TOTP 2FA và Google tùy chọn, cùng với giới hạn tỷ lệ và rào chắn Docker."
+				"description": "Phiên đăng nhập, xác thực hai yếu tố TOTP tùy chọn và đăng nhập bằng Google, cùng với giới hạn số lượng yêu cầu và cơ chế bảo vệ Docker."
 			}
 		}
 	},
 	"roles": {
 		"section": {
-			"kicker": "KINH NGHIỆM",
-			"heading": "Cùng một máy chủ. Các công cụ khác nhau.",
-			"description": "Cùng một máy chủ Minecraft nhưng có một không gian làm việc khác nhau tùy thuộc vào vai trò của bạn."
+			"kicker": "TRẢI NGHIỆM",
+			"heading": "Cùng máy chủ. Khác công cụ.",
+			"description": "Trên cùng một máy chủ Minecraft, mỗi vai trò có một không gian làm việc riêng."
 		},
 		"server": {
-			"name": "SMP sinh tồn",
+			"name": "Survival SMP",
 			"caption": "Một máy chủ mẫu, hai vai trò"
 		},
 		"cards": {
 			"admin": {
-				"title": "DÀNH CHO QUẢN TRỊ & MOD",
-				"headline": "Chạy máy chủ của bạn.",
-				"description": "Vận hành máy chủ của bạn và ủy thác các công việc hàng ngày cho người kiểm duyệt mà không trao toàn quyền kiểm soát.",
-				"availableBadge": "CÓ SẴN HÔM NAY",
+				"title": "DÀNH CHO ADMIN VÀ MOD",
+				"headline": "Quản lý máy chủ của bạn.",
+				"description": "Vận hành máy chủ và giao các công việc hằng ngày cho mod mà không phải từ bỏ toàn quyền kiểm soát.",
+				"availableBadge": "ĐÃ CÓ SẴN",
 				"availableLines": [
 					"Tạo, khởi động, dừng và khởi động lại máy chủ",
-					"Kiểm soát truy cập và máy chủ cơ bản"
+					"Quản lý máy chủ và kiểm soát truy cập cơ bản"
 				],
-				"plannedBadge": "KINH NGHIỆM KẾ HOẠCH",
+				"plannedBadge": "TÍNH NĂNG DỰ KIẾN",
 				"plannedLines": [
-					"Bảng điều khiển, sao lưu, tập tin và tác vụ theo lịch trình",
-					"Quản lý trình phát, plugin và cài đặt trước"
+					"Console, bản sao lưu, tệp và tác vụ theo lịch",
+					"Quản lý người chơi, plugin và cấu hình mẫu"
 				]
 			},
 			"player": {
 				"title": "DÀNH CHO NGƯỜI CHƠI",
-				"headline": "Trò chơi của bạn, số liệu thống kê của bạn.",
-				"description": "Truy cập vào máy chủ Minecraft mà bạn chơi trên đó, với trải nghiệm cá nhân gắn liền với từng máy chủ.",
-				"availableBadge": "TRUY CẬP SỚM HIỆN TẠI",
+				"headline": "Trò chơi của bạn, thống kê của bạn.",
+				"description": "Truy cập các máy chủ Minecraft bạn chơi, với trải nghiệm cá nhân dành riêng cho từng máy chủ.",
+				"availableBadge": "ĐANG TRUY CẬP SỚM",
 				"availableLines": [
-					"Truy cập và đăng nhập tài khoản cơ bản."
+					"Truy cập tài khoản và đăng nhập cơ bản"
 				],
-				"plannedBadge": "KINH NGHIỆM KẾ HOẠCH",
+				"plannedBadge": "TÍNH NĂNG DỰ KIẾN",
 				"plannedLines": [
 					"Số liệu thống kê cá nhân và thời gian chơi trên mỗi máy chủ",
-					"Danh tính và thông báo Minecraft được liên kết"
+					"Liên kết tài khoản Minecraft và thông báo"
 				]
 			}
 		}
 	},
 	"selfHost": {
 		"section": {
-			"kicker": "TỰ LƯU TRỮ THEO THIẾT KẾ",
+			"kicker": "THIẾT KẾ CHO SELF-HOSTING",
 			"heading": "Phần cứng của bạn. Quy tắc của bạn.",
-			"description": "Ứng dụng web được lưu trữ kết nối trực tiếp với chương trình phụ trợ của bạn. Dữ liệu máy chủ và thông tin đăng nhập của bạn vẫn được lưu giữ trên cơ sở hạ tầng mà bạn kiểm soát."
+			"description": "Ứng dụng web được host trực tuyến kết nối trực tiếp với backend của bạn. Dữ liệu máy chủ và thông tin xác thực vẫn nằm trên hạ tầng do bạn kiểm soát."
 		},
-		"body": "Phần phụ trợ, cơ sở dữ liệu PostgreSQL và vùng chứa Minecraft chạy trên phần cứng của bạn. Caddy xử lý HTTPS trong quá trình triển khai được đề xuất.",
+		"body": "Backend, cơ sở dữ liệu PostgreSQL và các container Minecraft chạy trên phần cứng của bạn. Trong cấu hình triển khai được đề xuất, Caddy xử lý HTTPS.",
 		"buttonLabel": "Hướng dẫn triển khai",
 		"diagram": {
 			"webLabel": "Bảng điều khiển web",
 			"webUrl": "app.minepanel.xyz",
 			"linkLabel": "HTTPS / WebSocket trực tiếp",
 			"hardwareLabel": "PHẦN CỨNG CỦA BẠN",
-			"hardwareName": "Cơ sở dữ liệu + phụ trợ MinePanel",
+			"hardwareName": "Backend MinePanel + cơ sở dữ liệu",
 			"containers": [
-				"SMP sinh tồn",
-				"Sáng tạo"
+				"Survival SMP",
+				"Creative"
 			],
-			"containerType": "Vùng chứa Docker"
+			"containerType": "Container Docker"
 		}
 	},
 	"roadmap": {
 		"section": {
-			"kicker": "ĐƯỢC XÂY DỰNG TRONG MỞ",
+			"kicker": "PHÁT TRIỂN CÔNG KHAI",
 			"heading": "Lộ trình",
-			"description": "Thực hiện theo dự án bằng bề mặt. Chọn lộ trình và mở rộng một giai đoạn để khám phá tiến trình của nó."
+			"description": "Theo dõi quá trình phát triển của từng thành phần dự án. Chọn lộ trình và mở một giai đoạn để xem tiến độ."
 		},
 		"tabsAria": "Lộ trình dự án",
-		"statusAria": "Phím trạng thái lộ trình",
+		"statusAria": "Chú giải trạng thái",
 		"statusDone": "Hoàn thành",
-		"statusInProgress": "Đang tiến hành",
+		"statusInProgress": "Đang thực hiện",
 		"statusFuture": "Tương lai",
 		"phasesCompleted": "giai đoạn hoàn thành",
-		"sourceOnGitHub": "Nguồn trên GitHub ↗",
-		"phaseCompletion": "Hoàn thành giai đoạn",
+		"sourceOnGitHub": "Lộ trình trên GitHub ↗",
+		"phaseCompletion": "Tiến độ giai đoạn",
 		"percentComplete": "{progress}% hoàn thành",
 		"phaseCount": "{count} GIAI ĐOẠN",
 		"phaseCountPlural": "{count} GIAI ĐOẠN",
-		"planned": "KẾ HOẠCH",
-		"unavailable": "KHÔNG CÓ SẴN",
-		"statusDoneBadge": "XONG",
-		"statusWipBadge": "ĐANG TIẾN HÀNH",
-		"statusPlannedBadge": "KẾ HOẠCH",
+		"planned": "DỰ KIẾN",
+		"unavailable": "KHÔNG KHẢ DỤNG",
+		"statusDoneBadge": "HOÀN THÀNH",
+		"statusWipBadge": "ĐANG THỰC HIỆN",
+		"statusPlannedBadge": "DỰ KIẾN",
 		"statusFutureBadge": "TƯƠNG LAI",
-		"snapshot": "Ảnh chụp nhanh kho lưu trữ",
-		"snapshotWithDate": "Ảnh chụp nhanh kho lưu trữ · {date}",
+		"snapshot": "Trạng thái repo",
+		"snapshotWithDate": "Trạng thái repo · {date}",
 		"tracks": {
 			"backend": {
-				"label": "Phần phụ trợ",
+				"label": "Backend",
 				"subtitle": "API cốt lõi",
-				"panelTitle": "Phát triển phụ trợ",
-				"panelSubtitle": "Phần phụ trợ trước · Đang tiến hành các hoạt động cốt lõi",
+				"panelTitle": "Phát triển backend",
+				"panelSubtitle": "Ưu tiên backend · Đang phát triển các tính năng chính",
 				"emptyTitle": "[ KHÔNG CÓ DỮ LIỆU LỘ TRÌNH ]",
-				"emptyCopy": "Không thể tải lộ trình phụ trợ. Hãy làm mới trang để thử lại."
+				"emptyCopy": "Không thể tải lộ trình backend. Làm mới trang để thử lại."
 			},
 			"web": {
 				"label": "Ứng dụng web",
 				"subtitle": "PWA",
 				"panelTitle": "Phát triển ứng dụng web",
-				"panelSubtitle": "Nền tảng hiện tại · Kinh nghiệm đầy đủ theo kế hoạch",
+				"panelSubtitle": "Nền tảng đã có · Tính năng đầy đủ đang được lên kế hoạch",
 				"emptyTitle": "[ KHÔNG CÓ DỮ LIỆU LỘ TRÌNH ]",
 				"emptyCopy": "Không thể tải lộ trình ứng dụng web. Hãy làm mới trang để thử lại."
 			},
 			"mobile": {
-				"label": "Điện thoại di động",
-				"subtitle": "Ứng dụng gốc",
+				"label": "Di động",
+				"subtitle": "Ứng dụng native",
 				"panelTitle": "Phát triển ứng dụng di động",
-				"panelSubtitle": "Lộ trình của khách hàng bản địa",
-				"emptyTitle": "Ứng dụng di động · Đã lên kế hoạch",
-				"emptyCopy": "Trải nghiệm gốc dành cho quản trị viên và người chơi sẽ được xây dựng trên cùng một chương trình phụ trợ sau ứng dụng web. Lộ trình di động công cộng chi tiết vẫn chưa được công bố."
+				"panelSubtitle": "Lộ trình ứng dụng native",
+				"emptyTitle": "Ứng dụng di động · Dự kiến",
+				"emptyCopy": "Sau ứng dụng web, dự án dự kiến phát triển ứng dụng native cho quản trị viên và người chơi trên cùng backend. Lộ trình chi tiết cho ứng dụng di động chưa được công bố."
 			}
 		}
 	},
 	"team": {
 		"section": {
-			"kicker": "NGUỒN MỞ",
-			"heading": "Xây dựng theo các điều kiện của riêng bạn.",
-			"description": "MinePanel là nguồn mở và miễn phí theo giấy phép MIT. Khám phá mã, báo cáo vấn đề hoặc đóng góp cho dự án."
+			"kicker": "MÃ NGUỒN MỞ",
+			"heading": "Xây dựng theo cách của bạn.",
+			"description": "MinePanel miễn phí và có mã nguồn mở theo giấy phép MIT. Xem mã nguồn, báo cáo sự cố hoặc đóng góp cho dự án."
 		},
-		"label": "ĐỘI",
-		"buttonLabel": "Khám phá trên GitHub"
+		"label": "ĐỘI NGŨ",
+		"buttonLabel": "Xem trên GitHub"
 	},
 	"footer": {
 		"description": [
-			"Quản lý máy chủ Minecraft tự lưu trữ",
+			"Quản lý máy chủ Minecraft tự host",
 			"dành cho quản trị viên và người chơi."
 		],
 		"projectHeading": "DỰ ÁN",
-		"legalHeading": "HỢP PHÁP",
+		"legalHeading": "PHÁP LÝ",
 		"backToTop": "Quay lại đầu trang",
-		"disclaimer": "Không liên kết với Mojang Studios hoặc Microsoft. Minecraft là thương hiệu của Mojang Synergies AB.",
+		"disclaimer": "MinePanel không liên kết với Mojang Studios hay Microsoft. Minecraft là nhãn hiệu của Mojang Synergies AB.",
 		"github": "GitHub",
 		"documentation": "Tài liệu",
 		"webApp": "Ứng dụng web",
 		"license": "Giấy phép MIT",
-		"privacy": "Sự riêng tư"
+		"privacy": "Quyền riêng tư"
 	},
 	"privacy": {
 		"back": "← Quay lại MinePanel",
-		"kicker": "SỰ RIÊNG TƯ",
+		"kicker": "QUYỀN RIÊNG TƯ",
 		"title": "Thông báo về quyền riêng tư",
-		"lede": "Thông báo này mô tả trang web MinePanel công khai tại <strong>minepanel.xyz</strong>. Nó không thay thế các thông báo về quyền riêng tư của các dịch vụ được liên kết hoặc của phiên bản MinePanel tự lưu trữ.",
+		"lede": "Thông báo này áp dụng cho trang web công khai của MinePanel tại <strong>minepanel.xyz</strong>. Thông báo không thay thế thông báo về quyền riêng tư của các dịch vụ được liên kết hoặc các instance MinePanel tự host.",
 		"sections": [
 			{
 				"heading": "Ai điều hành trang web này",
-				"html": "<dl class=\"legal-contact\"><div><dt>Bộ điều khiển/điều hành</dt><dd> Những người đóng góp cho MinePanel</dd></div><div><dt> Liên hệ bảo mật</dt><dd> Các kho dự án hiện không xuất bản địa chỉ email riêng tư chuyên dụng. Kênh liên hệ dự án có sẵn là <a href=\"https://github.com/MinePanelProject\" target=\"_blank\" rel=\"noopener\">tổ chức MinePanelProject GitHub</a> . Vui lòng không đăng thông tin cá nhân trong một vấn đề công khai.</dd></div></dl>"
+				"html": "<dl class=\"legal-contact\"><div><dt>Bên kiểm soát dữ liệu / đơn vị vận hành</dt><dd>Những người đóng góp cho MinePanel</dd></div><div><dt>Liên hệ về quyền riêng tư</dt><dd>Các kho mã của dự án hiện chưa công bố địa chỉ email riêng dành cho các vấn đề về quyền riêng tư. Kênh liên hệ hiện có là <a href=\"https://github.com/MinePanelProject\" target=\"_blank\" rel=\"noopener\">tổ chức MinePanelProject trên GitHub</a>. Vui lòng không đăng thông tin cá nhân trong các issue công khai.</dd></div></dl>"
 			},
 			{
-				"heading": "Trang web này xử lý những gì",
+				"heading": "Trang web xử lý những dữ liệu nào",
 				"html": "<ul><li>Khi bạn truy cập trang web, Cloudflare có thể xử lý siêu dữ liệu yêu cầu như địa chỉ IP, tiêu đề trình duyệt và thiết bị, URL được yêu cầu, dấu thời gian và tín hiệu bảo mật trong vai trò là cơ sở hạ tầng lưu trữ và biên.</li><li> Số liệu thống kê sử dụng ẩn danh được thu thập thông qua phân tích tự lưu trữ của MinePanel: dữ liệu tổng hợp như lượt xem trang, vị trí nhấp chuột và độ sâu cuộn, cộng với các lần phát lại phiên ẩn danh chỉ được sử dụng để hiểu cách trang web được sử dụng và cải thiện nó. Dữ liệu không được liên kết với bất kỳ số nhận dạng nào và không thể được sử dụng để nhận dạng hoặc lập hồ sơ về bạn; tập lệnh phân tích tuân theo cài đặt trình duyệt Không theo dõi, các trường nhập bị che và các khu vực nhạy cảm bị loại trừ khỏi quá trình ghi.</li><li> Tùy chọn ngôn ngữ của bạn được lưu trữ trong cookie của bên thứ nhất có tên là <code>minepanel_locale</code> và trong mục nhập <code>localStorage</code> có cùng tên. Trang web chỉ sử dụng nó để chọn ngôn ngữ hiển thị và không chia sẻ nó với bên thứ ba.</li><li> Máy chủ trang web truy xuất nội dung dự án và JSON lộ trình từ các điểm cuối nội dung thô công khai của GitHub. Đây là quá trình tìm nạp phía máy chủ; trình duyệt của bạn không kết nối với các điểm cuối đó để lấy dữ liệu lộ trình.</li><li> Hình đại diện của nhóm được lưu trữ trên GitHub được trình duyệt của bạn tải trực tiếp từ dịch vụ hình đại diện của GitHub ( <code>avatars.githubusercontent.com</code> ); avatar của các đội khác được phục vụ từ trang này. Kết nối GitHub có thể tiết lộ dữ liệu yêu cầu kỹ thuật thông thường, chẳng hạn như địa chỉ IP và siêu dữ liệu mạng hoặc tác nhân người dùng của bạn, cho GitHub. Điều này không được MinePanel sử dụng làm phân tích, quảng cáo hoặc lập hồ sơ.</li><li> Nếu bạn nhấp vào liên kết đến GitHub, ứng dụng web được lưu trữ hoặc dịch vụ bên ngoài khác, dịch vụ đó sẽ xử lý yêu cầu của bạn theo chính sách riêng của dịch vụ đó.</li></ul>"
 			},
 			{
-				"heading": "Tại sao và trên cơ sở nào",
+				"heading": "Mục đích và cơ sở pháp lý",
 				"html": "<p>Siêu dữ liệu yêu cầu được cơ sở hạ tầng lưu trữ và bảo mật sử dụng để phân phối trang web, duy trì trang web và phát hiện hành vi lạm dụng. Việc phân phối hình đại diện của nhóm hỗ trợ hiển thị nhóm nhưng không được MinePanel sử dụng làm phân tích, quảng cáo hoặc lập hồ sơ. Cơ sở là lợi ích hợp pháp trong việc vận hành và bảo mật trang web (Điều 6(1)(f) của GDPR). Yêu cầu nội dung tới các nguồn GitHub công khai hỗ trợ hiển thị lộ trình và không cố ý bao gồm dữ liệu của khách truy cập. Số liệu thống kê sử dụng tổng hợp, ẩn danh hỗ trợ phân tích khả năng sử dụng của trang web trên cùng cơ sở lợi ích hợp pháp; chúng không được sử dụng để quảng cáo, lập hồ sơ hoặc ra quyết định tự động.</p>"
 			},
 			{
@@ -211,8 +211,8 @@
 				"html": "<p>Trang web này sử dụng cookie tùy chọn của bên thứ nhất và mục nhập <code>localStorage</code> có tên là <code>minepanel_locale</code> để ghi nhớ lựa chọn ngôn ngữ của bạn. Nó không có quảng cáo, lập hồ sơ, pixel tiếp thị, biểu mẫu liên hệ, thông tin đăng nhập trang web cần thiết hoặc các tiện ích nhúng của bên thứ ba. Nó không đặt cookie phân tích và không lưu trữ dữ liệu phân tích trong <code>localStorage</code> hoặc <code>sessionStorage</code> ; tập lệnh phân tích chỉ đọc cờ chọn không tham gia <code>umami.disabled</code> tiêu chuẩn. Số liệu thống kê sử dụng ẩn danh, không có cookie được xử lý bởi dịch vụ phân tích tự lưu trữ của MinePanel: tổng hợp số lượt xem trang, vị trí nhấp chuột, độ sâu cuộn và phát lại phiên ẩn danh, với các trường nhập được che và các khu vực nhạy cảm bị loại trừ khỏi quá trình ghi. Nó sử dụng phông chữ được lưu trữ cục bộ; Hình đại diện của nhóm được lưu trữ trên GitHub là ngoại lệ hình ảnh từ xa có chủ ý duy nhất và được tải từ dịch vụ hình đại diện của GitHub. Bảo mật nền tảng và ghi nhật ký yêu cầu vẫn có thể xảy ra ở lớp cơ sở hạ tầng. Biểu ngữ cookie không được sử dụng để phân tích: các phân tích này ẩn danh, không có cookie và không lưu trữ dữ liệu cá nhân.</p>"
 			},
 			{
-				"heading": "Cơ sở hạ tầng, chuyển giao và duy trì",
-				"html": "<p>Trang web chạy trên Trang/Công nhân Cloudflare. Nội dung lộ trình công khai được truy xuất từ ​​dịch vụ nội dung thô của GitHub theo thời gian chạy của trang và được lưu vào bộ nhớ đệm ở biên. Cloudflare và GitHub có thể xử lý dữ liệu cơ sở hạ tầng trên phạm vi quốc tế, kể cả bên ngoài EEA, theo các điều khoản và cơ chế chuyển giao riêng của họ. Dữ liệu phân tích chỉ được lưu trữ trên cơ sở hạ tầng phân tích tự lưu trữ của MinePanel: số liệu thống kê tổng hợp được giữ lại cho đến khi bị xóa và các bản ghi phát lại phiên ẩn danh sẽ tự động bị xóa sau 30 ngày. Những người đóng góp cho MinePanel không duy trì cơ sở dữ liệu khách truy cập hoặc hồ sơ quảng cáo. Khoảng thời gian lưu giữ chính xác cho nhật ký bảo mật nền tảng được kiểm soát bởi chính sách và yêu cầu hoạt động của nhà cung cấp có liên quan chứ không phải bởi trang web này.</p>"
+				"heading": "Hạ tầng, chuyển dữ liệu và thời hạn lưu giữ",
+				"html": "<p>Trang web chạy trên Cloudflare Pages/Workers. Nội dung lộ trình công khai được truy xuất từ ​​dịch vụ nội dung thô của GitHub theo thời gian chạy của trang và được lưu vào bộ nhớ đệm ở biên. Cloudflare và GitHub có thể xử lý dữ liệu cơ sở hạ tầng trên phạm vi quốc tế, kể cả bên ngoài EEA, theo các điều khoản và cơ chế chuyển giao riêng của họ. Dữ liệu phân tích chỉ được lưu trữ trên cơ sở hạ tầng phân tích tự lưu trữ của MinePanel: số liệu thống kê tổng hợp được giữ lại cho đến khi bị xóa và các bản ghi phát lại phiên ẩn danh sẽ tự động bị xóa sau 30 ngày. Những người đóng góp cho MinePanel không duy trì cơ sở dữ liệu khách truy cập hoặc hồ sơ quảng cáo. Khoảng thời gian lưu giữ chính xác cho nhật ký bảo mật nền tảng được kiểm soát bởi chính sách và yêu cầu hoạt động của nhà cung cấp có liên quan chứ không phải bởi trang web này.</p>"
 			},
 			{
 				"heading": "Quyền của bạn",
