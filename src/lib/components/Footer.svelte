@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { SiteContent } from '$lib/data/types';
+	import { localizedPath, type Locale } from '$lib/i18n/locales';
 	import {
 		DEPLOYMENT_GUIDE_URL,
 		LICENSE_URL,
@@ -8,7 +9,7 @@
 	} from '$lib/data/site-content';
 	import Brand from './Brand.svelte';
 
-	let { footer }: { footer: SiteContent['footer'] } = $props();
+	let { footer, locale }: { footer: SiteContent['footer']; locale: Locale } = $props();
 
 	const projectLinks = $derived([
 		{ label: footer.github, href: MINEPANEL_REPOSITORIES.organization },
@@ -51,7 +52,7 @@
 		<div class="footer-links">
 			<p class="footer-heading">{footer.legalHeading}</p>
 			<a class="text-link" href={LICENSE_URL} target="_blank" rel="noopener">{footer.license}</a>
-			<a class="text-link" href="/privacy">{footer.privacy}</a>
+			<a class="text-link" href={localizedPath(locale, '/privacy')}>{footer.privacy}</a>
 		</div>
 	</div>
 	<p class="footer-disclaimer">{footer.disclaimer}</p>

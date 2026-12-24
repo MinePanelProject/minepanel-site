@@ -28,6 +28,40 @@ export const DEFAULT_LOCALE: Locale = 'en';
 export const LOCALE_COOKIE = 'minepanel_locale';
 export const LOCALE_CODES = Object.keys(LOCALE_INFO) as Locale[];
 
+export const OG_LOCALE: Record<Locale, string> = {
+	en: 'en_US',
+	zh: 'zh_CN',
+	hi: 'hi_IN',
+	es: 'es_ES',
+	ar: 'ar_SA',
+	bn: 'bn_BD',
+	pt: 'pt_BR',
+	ru: 'ru_RU',
+	ja: 'ja_JP',
+	de: 'de_DE',
+	fr: 'fr_FR',
+	id: 'id_ID',
+	tr: 'tr_TR',
+	ko: 'ko_KR',
+	vi: 'vi_VN',
+	it: 'it_IT',
+	pl: 'pl_PL',
+	fa: 'fa_IR',
+	ur: 'ur_PK',
+	nl: 'nl_NL'
+};
+
+export function localizedPath(locale: Locale, pathname: string): string {
+	const base = pathname === '/' ? '/' : pathname.startsWith('/') ? pathname : `/${pathname}`;
+	if (locale === DEFAULT_LOCALE) return base;
+	return base === '/' ? `/${locale}` : `/${locale}${base}`;
+}
+
+export function localeFromPathname(pathname: string): Locale | null {
+	const segment = pathname.split('/')[1];
+	return isLocale(segment) ? segment : null;
+}
+
 export interface LanguageGroup {
 	key: 'europe' | 'asia';
 	codes: readonly Locale[];

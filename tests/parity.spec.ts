@@ -36,7 +36,9 @@ async function ready(page: Page, path = '/') {
 		});
 	});
 	await page.goto(`${CAND}${path}`, { waitUntil: 'networkidle' });
-	await page.waitForSelector(path === '/' ? '#features' : '.legal-page', { timeout: 30000 });
+	await page.waitForSelector(path.endsWith('/privacy') ? '.legal-page' : '#features', {
+		timeout: 30000
+	});
 	await page.evaluate(() => document.fonts.ready);
 	await page.evaluate(() => {
 		document.querySelectorAll('img').forEach((image) => {
@@ -320,12 +322,14 @@ test.describe('homepage redesign', () => {
 				expect.objectContaining({
 					'@id': 'https://minepanel.xyz/#website',
 					'@type': 'WebSite',
-					url: 'https://minepanel.xyz/'
+					url: 'https://minepanel.xyz/',
+					inLanguage: 'en'
 				}),
 				expect.objectContaining({
 					'@id': 'https://minepanel.xyz/#software',
 					'@type': 'SoftwareApplication',
-					url: 'https://minepanel.xyz/'
+					url: 'https://minepanel.xyz/',
+					inLanguage: 'en'
 				})
 			])
 		);
@@ -343,19 +347,42 @@ test.describe('homepage redesign', () => {
 		const sitemapBody = await sitemap.text();
 		const sitemapDocument = await page.evaluate((xml) => {
 			const document = new DOMParser().parseFromString(xml, 'application/xml');
+			const xhtml = 'http://www.w3.org/1999/xhtml';
 			return {
 				root: document.documentElement.localName,
 				parseError: document.querySelector('parsererror')?.textContent ?? '',
-				locs: [...document.querySelectorAll('loc')].map((loc) => loc.textContent)
+				urls: [...document.querySelectorAll('url')].map((url) => ({
+					loc: url.querySelector('loc')?.textContent ?? '',
+					alternates: [...url.getElementsByTagNameNS(xhtml, 'link')].map((link) => ({
+						hreflang: link.getAttribute('hreflang'),
+						href: link.getAttribute('href')
+					}))
+				}))
 			};
 		}, sitemapBody);
+		const expectedLocales = [
+			...LOCALE_CODES.map((code) =>
+				code === 'en' ? 'https://minepanel.xyz/' : `https://minepanel.xyz/${code}`
+			),
+			...LOCALE_CODES.map((code) =>
+				code === 'en' ? 'https://minepanel.xyz/privacy' : `https://minepanel.xyz/${code}/privacy`
+			)
+		];
 		expect(sitemapDocument.root).toBe('urlset');
 		expect(sitemapDocument.parseError).toBe('');
-		expect(sitemapDocument.locs).toEqual([
-			'https://minepanel.xyz/',
-			'https://minepanel.xyz/privacy'
-		]);
-		expect(new Set(sitemapDocument.locs).size).toBe(sitemapDocument.locs.length);
+		expect(sitemapDocument.urls.map((url) => url.loc)).toEqual(expectedLocales);
+		expect(new Set(sitemapDocument.urls.map((url) => url.loc)).size).toBe(expectedLocales.length);
+		for (const url of sitemapDocument.urls) {
+			expect(url.alternates.map((alternate) => alternate.hreflang), url.loc).toEqual([
+				...LOCALE_CODES,
+				'x-default'
+			]);
+			const isPrivacy = url.loc.endsWith('/privacy');
+			expect(
+				url.alternates.find((alternate) => alternate.hreflang === 'x-default')?.href,
+				url.loc
+			).toBe(isPrivacy ? 'https://minepanel.xyz/privacy' : 'https://minepanel.xyz/');
+		}
 		expect(sitemapBody).not.toContain('app.minepanel.xyz');
 		expect(sitemapBody).not.toContain('github.com');
 	});
@@ -520,6 +547,7 @@ test.describe('localization', () => {
 		expect(esHtml).toContain('<html lang="es" dir="ltr"');
 		expect(esHtml).toContain(es.hero.heading);
 		expect(esHtml).toContain(es.metadata.title);
+		expect(esHtml).toContain('<link rel="canonical" href="https://minepanel.xyz/es"');
 
 		const arabic = await request.get(`${CAND}/`, {
 			headers: { 'accept-language': 'ar-EG,ar;q=0.9' }
@@ -549,6 +577,71 @@ test.describe('localization', () => {
 		const deHtml = await privacy.text();
 		expect(deHtml).toContain('<html lang="de" dir="ltr"');
 		expect(deHtml).toContain(de.privacy.title);
+		expect(deHtml).toContain('<link rel="canonical" href="https://minepanel.xyz/de/privacy"');
+	});
+
+	test('localized routes expose canonical URLs, hreflang alternates, and localized links', async ({
+		page,
+		request
+	}) => {
+		await ready(page, '/it');
+		await expect(page.locator('html')).toHaveAttribute('lang', 'it');
+		await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+			'href',
+			'https://minepanel.xyz/it'
+		);
+		await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'it_IT');
+		const alternates = await page.locator('link[rel="alternate"][hreflang]').evaluateAll((links) =>
+			links.map((link) => ({
+				hreflang: link.getAttribute('hreflang'),
+				href: link.getAttribute('href')
+			}))
+		);
+		expect(alternates).toHaveLength(LOCALE_CODES.length + 1);
+		expect(alternates).toContainEqual({
+			hreflang: 'en',
+			href: 'https://minepanel.xyz/'
+		});
+		expect(alternates).toContainEqual({
+			hreflang: 'it',
+			href: 'https://minepanel.xyz/it'
+		});
+		expect(alternates).toContainEqual({
+			hreflang: 'x-default',
+			href: 'https://minepanel.xyz/'
+		});
+		await expect(page.locator('.site-footer a[href="/it/privacy"]')).toBeVisible();
+
+		await ready(page, '/it/privacy');
+		await expect(page.locator('html')).toHaveAttribute('lang', 'it');
+		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+			'href',
+			'https://minepanel.xyz/it/privacy'
+		);
+		await expect(page.locator('.legal-back')).toHaveAttribute('href', '/it');
+		const privacyAlternates = await page
+			.locator('link[rel="alternate"][hreflang]')
+			.evaluateAll((links) =>
+				links.map((link) => ({
+					hreflang: link.getAttribute('hreflang'),
+					href: link.getAttribute('href')
+				}))
+			);
+		expect(privacyAlternates).toContainEqual({
+			hreflang: 'en',
+			href: 'https://minepanel.xyz/privacy'
+		});
+		expect(privacyAlternates).toContainEqual({
+			hreflang: 'x-default',
+			href: 'https://minepanel.xyz/privacy'
+		});
+
+		const defaultPrefix = await request.get(`${CAND}/en`, { maxRedirects: 0 });
+		expect(defaultPrefix.status()).toBe(308);
+		expect(defaultPrefix.headers()['location']).toBe('/');
+		const invalidLocale = await request.get(`${CAND}/xx`);
+		expect(invalidLocale.status()).toBe(404);
 	});
 
 	test('language switch lists all locales and persists the choice', async ({ page }) => {
@@ -573,6 +666,11 @@ test.describe('localization', () => {
 		await page.locator('.nav-lang-desktop .language-option[data-locale="fr"]').click();
 		await page.waitForFunction(() => document.documentElement.lang === 'fr');
 		await page.waitForLoadState('networkidle');
+		await expect(page).toHaveURL(`${CAND}/fr`);
+		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+			'href',
+			'https://minepanel.xyz/fr'
+		);
 		const fr = getMessages('fr');
 		await expect(page.locator('.hero-heading')).toContainText(fr.hero.heading);
 		await expect(page.locator('.nav-lang-desktop .language-trigger')).toContainText('FR');

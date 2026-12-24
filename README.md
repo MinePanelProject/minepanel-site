@@ -29,9 +29,10 @@ src/
     +layout.ts         # shared SSR/prerender/CSR flags
     +layout.server.ts  # request locale for layouts and pages
     +layout.svelte     # metadata, canonical URLs, and global styles
-    +page.server.ts    # runtime homepage roadmap loader and revalidation headers
-    +page.svelte       # homepage section composition
-    privacy/            # runtime-localized Privacy Notice route
+    [[locale=locale]]/  # optional localized route prefix; omitted for English
+      +page.server.ts   # runtime homepage roadmap loader and revalidation headers
+      +page.svelte      # homepage section composition
+      privacy/          # runtime-localized Privacy Notice route
     sitemap.xml/       # generated sitemap
   lib/
     components/        # Nav, LanguageSwitch, Hero, Brand, Button, Badge,
@@ -82,13 +83,20 @@ Presentation copy, metadata, roadmap UI labels, and the privacy notice live in
 Hindi, Spanish, Arabic, Bengali, Portuguese, Russian, Japanese, German, French, Indonesian, Turkish,
 Korean, Vietnamese, Italian, Polish, Persian, Urdu, and Dutch. Arabic, Persian, and Urdu render RTL.
 
+English pages live at `/` and `/privacy`; every other locale has an explicit path prefix such as
+`/it` and `/it/privacy`. `/en` redirects to the unprefixed English URL. On unprefixed URLs,
 `src/hooks.server.ts` resolves the request locale from the `minepanel_locale` cookie, then the
-`Accept-Language` header (the browser/OS language), falling back to English. It sets the document
-`lang` and `dir`, `Content-Language`, and `Vary: Accept-Language, Cookie`. The navbar includes a
-native-language selector (desktop before GitHub, mobile before the menu button). Selecting a locale
-calls `window.minepanelSetLocale(locale)`, which stores the choice in `localStorage` and the
-`minepanel_locale` cookie before reloading. Navbar labels and team roles intentionally remain in
-English in every locale.
+`Accept-Language` header (the browser/OS language), falling back to English; an explicit path
+locale always wins. It sets the document `lang` and `dir`, `Content-Language`, and
+`Vary: Accept-Language, Cookie`. The navbar includes a native-language selector (desktop before
+GitHub, mobile before the menu button). Selecting a locale calls
+`window.minepanelSetLocale(locale)`, which stores the choice in `localStorage` and the
+`minepanel_locale` cookie, then navigates to the localized path. Navbar labels and team roles
+intentionally remain in English in every locale.
+
+Every localized page emits a self-canonical URL, `hreflang` alternate links for all 20 locales plus
+`x-default`, a localized `og:locale`, and localized JSON-LD `inLanguage`. The prerendered sitemap
+lists the 40 canonical homepage and privacy URLs with matching `xhtml:link` alternates.
 
 Roadmap phase content is translated server-side through a content-hash cache: the canonical
 `roadmap.json` files remain untouched in their owning repositories for API, AI, and translation
@@ -101,7 +109,7 @@ they run without Cloudflare credentials.
 
 ## Privacy and browser dependencies
 
-The site has no advertising, profiling, marketing tracking, contact form, or analytics cookies. It stores a first-party preference cookie and `localStorage` entry named `minepanel_locale` to remember the selected language; the analytics script only reads the standard `umami.disabled` opt-out flag. Anonymous, cookieless usage statistics (aggregate page views, click positions, scroll depth) and masked, anonymized session replays are processed by a self-hosted Umami instance; this is the only analytics the site uses, input fields are masked, and sensitive areas are excluded from recording. The project fonts are served from `static/fonts/` under the SIL Open Font License, so normal homepage loads do not request Google Fonts. Team avatars for members with a GitHub profile are dynamically loaded from GitHub's avatar service (`avatars.githubusercontent.com`); the other team avatar is served from this site. The analytics scripts load from `umami.okazakee.dev`. See [`src/routes/privacy/+page.svelte`](./src/routes/privacy/+page.svelte) for the full notice.
+The site has no advertising, profiling, marketing tracking, contact form, or analytics cookies. It stores a first-party preference cookie and `localStorage` entry named `minepanel_locale` to remember the selected language; the analytics script only reads the standard `umami.disabled` opt-out flag. Anonymous, cookieless usage statistics (aggregate page views, click positions, scroll depth) and masked, anonymized session replays are processed by a self-hosted Umami instance; this is the only analytics the site uses, input fields are masked, and sensitive areas are excluded from recording. The project fonts are served from `static/fonts/` under the SIL Open Font License, so normal homepage loads do not request Google Fonts. Team avatars for members with a GitHub profile are dynamically loaded from GitHub's avatar service (`avatars.githubusercontent.com`); the other team avatar is served from this site. The analytics scripts load from `umami.okazakee.dev`. See [`src/routes/[[locale=locale]]/privacy/+page.svelte`](./src/routes/%5B%5Blocale=locale%5D%5D/privacy/+page.svelte) for the full notice.
 
 ## Deployment
 

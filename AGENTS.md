@@ -19,8 +19,9 @@ Read these before changing anything:
 
 ```text
 src/hooks.server.ts  locale resolution, html lang/dir, Content-Language, Vary
-src/routes/        +layout.{ts,svelte}, +layout.server.ts, +page.server.ts, +page.svelte,
-                     privacy/, sitemap.xml/
+src/params/        locale route matcher for the optional [[locale=locale]] prefix
+src/routes/        +layout.{ts,svelte}, +layout.server.ts, [[locale=locale]]/+page.*,
+                     [[locale=locale]]/privacy/, sitemap.xml/
 src/lib/components/  Nav, Hero, Brand, Button, Badge, SectionHeading, TerrainDivider, Features,
                      Roles, RoleCard, SelfHost, Team, Footer, roadmap/
 src/lib/data/        site-content.ts (local typed copy), types.ts, endpoints.ts, validate.ts,
@@ -38,13 +39,18 @@ docs/                deployment notes
   time, in the Cloudflare runtime, never from the browser. A roadmap update must never require a site
   deployment, and this repository must never restate implementation status in its own copy.
 * **Localization is keyed in `src/lib/i18n/messages/*.json`.** Keep all 20 locale files in sync with
-  `en.json`. The request locale comes from the `minepanel_locale` cookie, then `Accept-Language`,
-  then English. UI copy, metadata, and the privacy notice are translated; navbar labels and team
-  roles intentionally remain in English. Remote roadmap phase
-  content is translated only through the content-hash cache in
+  `en.json`. English pages live at `/` and `/privacy`; other locales use `/<locale>` and
+  `/<locale>/privacy`, while `/en` redirects to the unprefixed URL. The request locale comes from
+  the path when present, then the `minepanel_locale` cookie, then `Accept-Language`, then English.
+  UI copy, metadata, and the privacy notice are translated; navbar labels and team roles
+  intentionally remain in English. Keep self-canonical URLs, `hreflang` alternates (including
+  `x-default`), structured-data `inLanguage`, `og:locale`, and sitemap alternates in lockstep.
+  `/sitemap.xml` must list all localized homepage and privacy URLs with `xhtml:link` alternates.
+  Remote roadmap phase content is translated only through the content-hash cache in
   `src/lib/i18n/roadmap-translation.ts`; never edit or replace the authoritative English
   `roadmap.json` files in the owning repositories. The navbar language switch calls
-  `window.minepanelSetLocale(locale)`, which stores the choice in `localStorage` and the cookie.
+  `window.minepanelSetLocale(locale)`, which stores the choice in `localStorage` and the cookie
+  and navigates to the localized path.
 * **A `roadmap.json` is the published projection of the owning repository's `ROADMAP.md`.** When copy
   in this repository describes what is shipped, verify it against the owning repository's `SPEC.md`
   and code, never against the roadmap's presence alone, since a roadmap records intent, not current

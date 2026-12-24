@@ -1,9 +1,11 @@
 <script lang="ts">
+	import { localizedPath } from '$lib/i18n/locales';
 	import { getMessages } from '$lib/i18n/messages';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 	const privacy = $derived(getMessages(data.locale).privacy);
+	const homeHref = $derived(localizedPath(data.locale, '/'));
 	const formattedDate = $derived(
 		new Intl.DateTimeFormat(data.locale, {
 			day: 'numeric',
@@ -15,7 +17,7 @@
 </script>
 
 <main class="legal-page">
-	<a class="legal-back" href="/">{privacy.back}</a>
+	<a class="legal-back" href={homeHref}>{privacy.back}</a>
 	<p class="section-kicker">{privacy.kicker}</p>
 	<h1 class="section-title">{privacy.title}</h1>
 	<p class="legal-lede">{@html privacy.lede}</p>

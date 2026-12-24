@@ -73,12 +73,16 @@ and `DEVELOPMENT.md`.
 
 ## Verification
 
-- `https://minepanel.xyz/` renders the SvelteKit homepage and selects the locale from the
-  `minepanel_locale` cookie, then the `Accept-Language` header, falling back to English; responses
-  set `Content-Language` and `Vary: Accept-Language, Cookie`.
-- `https://minepanel.xyz/privacy` renders the localized Privacy Notice at runtime.
+- `https://minepanel.xyz/` and `https://minepanel.xyz/<locale>` render the localized homepage;
+  `https://minepanel.xyz/privacy` and `https://minepanel.xyz/<locale>/privacy` render the Privacy
+  Notice at runtime. English is unprefixed, `/en` redirects to `/`, and the unprefixed routes fall
+  back to `minepanel_locale`, then `Accept-Language`, then English; responses set
+  `Content-Language` and `Vary: Accept-Language, Cookie`.
+- Every page emits a self-canonical URL and `hreflang` alternates for all 20 locales plus
+  `x-default`; localized metadata includes `og:locale` and structured-data `inLanguage`.
 - `https://minepanel.xyz/robots.txt` permits normal indexing and points crawlers to the sitemap.
-- `https://minepanel.xyz/sitemap.xml` lists the public canonical pages (`/` and `/privacy`).
+- `https://minepanel.xyz/sitemap.xml` lists all 40 localized homepage and privacy URLs with
+  `xhtml:link` alternates and `x-default`.
 - `https://minepanel.xyz/llms.txt` provides a curated project and repository reference for AI systems.
 
 - `bun run check` validates the Svelte and TypeScript source.

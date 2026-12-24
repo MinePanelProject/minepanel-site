@@ -23,6 +23,7 @@ export function buildStructuredData(description: string, locale: Locale): Graph 
 				applicationCategory: 'DeveloperApplication',
 				applicationSubCategory: 'Minecraft server management',
 				operatingSystem: 'Linux',
+				inLanguage: locale,
 				isAccessibleForFree: true,
 				license: 'https://opensource.org/license/mit/'
 			}

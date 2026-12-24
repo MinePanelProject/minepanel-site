@@ -91,7 +91,12 @@
 					/* storage may be blocked; cookie below is the SSR source */
 				}
 				document.cookie = `minepanel_locale=${encodeURIComponent(locale)}; Path=/; Max-Age=31536000; SameSite=Lax`;
-				window.location.reload();
+				const segments = window.location.pathname.split('/').filter(Boolean);
+				const current = supported.includes(segments[0]) ? segments[0] : 'en';
+				const rest = current === 'en' ? segments : segments.slice(1);
+				const base = rest.length ? `/${rest.join('/')}` : '';
+				const target = locale === 'en' ? base || '/' : `/${locale}${base}`;
+				window.location.assign(`${target}${window.location.search}${window.location.hash}`);
 				return true;
 			}
 		});

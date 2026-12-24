@@ -36,5 +36,5 @@
 		members={content.team.members}
 	/>
 </main>
-<Footer footer={content.footer} />
+<Footer footer={content.footer} locale={data.locale} />
 <BackToTop label={content.footer.backToTop} />
