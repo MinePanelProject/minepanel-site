@@ -179,7 +179,7 @@ async function translateChunkWithAi(
 	source: PhaseFragment[]
 ): Promise<PhaseFragment[] | null> {
 	const { promise: timeout, resolve: expire } = Promise.withResolvers<null>();
-	const timer = setTimeout(() => expire(null), 25000);
+	const timer = setTimeout(() => expire(null), 30000);
 	const run = ai.run(TRANSLATION_MODEL, {
 		messages: [
 			{
