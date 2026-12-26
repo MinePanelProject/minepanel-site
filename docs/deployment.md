@@ -71,6 +71,46 @@ Canonical engineering documents (not consumed by the site, but the sources for a
 documentation) live in each implementation repository as `SPEC.md`, `ARCHITECTURE.md`, `ROADMAP.md`
 and `DEVELOPMENT.md`.
 
+## Continuous integration
+
+`.github/workflows/ci.yml` classifies changed paths before running gates:
+
+| Changed paths | Jobs |
+|---------------|------|
+| Documentation only (`README.md`, `AGENTS.md`, `LICENSE`, `docs/**`, `.github/FUNDING.yml`, `.vscode/**`) | `docs` — `bun run check:docs` (relative Markdown links, repository paths quoted in the docs, documented `package.json` scripts) |
+| Anything else | `build` — pinned Bun `1.3.14` and Node from `.node-version`, `bun install --frozen-lockfile`, `bun run check`, `bun run build`, Cloudflare Pages output assertions (`.svelte-kit/cloudflare`), `bun run check:docs` |
+
+Manual runs (`workflow_dispatch`) run every job, including `parity`. Pull-request runs cancel
+superseded runs of the same ref; pushes to `main` serialize. The Bun install cache is cached by
+`bun.lock` hash; the `gate` job is the always-run aggregate status.
+
+`bun run parity` (Playwright) is **owner-gated**, not part of the default PR/push path: it renders
+the built Cloudflare worker through `wrangler pages dev` (a workerd-capable host) and the homepage
+loader fetches live roadmap JSON from `raw.githubusercontent.com` plus GitHub-hosted avatars at
+request time, so it cannot run deterministically offline or without network access. Run it locally
+on a host with network access and Chromium installed (`bunx playwright install chromium`), or
+dispatch the workflow manually from the Actions tab. Offline gates in CI (`check`, `build`) stay
+mandatory and are never skipped silently.
+
+## Local pre-push gate
+
+`.githooks/pre-push` (tracked, executable) runs `scripts/pre-push.mjs`. Install the shared dispatcher
+with `bun run hooks:install`; verify with `bun run hooks:check`. It lives in the repository common
+hooks directory, is shared by every linked worktree, resolves the active worktree at push time and
+never modifies `core.hooksPath` (local or global). One existing legacy `pre-push` hook is preserved
+as `pre-push.pre-minepanel-legacy` and chained. Never bypass it with `--no-verify`.
+
+The hook validates the outgoing OID(s) from git's pre-push input in a temporary detached worktree:
+documentation-only changes run `check:docs`; everything else (new branches, tags, multiple refs,
+unknown base) runs `bun install --frozen-lockfile`, `check:docs`, `check` and then `build` with
+Cloudflare Pages output assertions. The build runs the Cloudflare adapter through `workerd`; on a
+host where `workerd` cannot start (for example an arm64 Raspberry Pi kernel that rejects the bundled
+tcmalloc mapping) the hook probes `workerd --version`, records an explicit `check-only: build
+unsupported on this host` coverage note and never reports that as a build pass — the CI `build` job
+remains authoritative for the Cloudflare Pages output. Successful runs are cached per commit under
+`${XDG_CACHE_HOME:-~/.cache}/minepanel-pre-push/site-<repo-key>/`; failures are never cached.
+`parity` is not run by the hook (see above) — it stays a manual, network-dependent gate.
+
 ## Verification
 
 - `https://minepanel.xyz/` and `https://minepanel.xyz/<locale>` render the localized homepage;

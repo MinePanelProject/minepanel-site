@@ -12,7 +12,10 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"test": "playwright test",
 		"pages:preview": "bun scripts/pages-preview.mjs",
-		"parity": "playwright test"
+		"parity": "playwright test",
+		"check:docs": "node scripts/check-docs.mjs",
+		"hooks:install": "node scripts/install-git-hooks.mjs --install",
+		"hooks:check": "node scripts/install-git-hooks.mjs --check"
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.62.1",
