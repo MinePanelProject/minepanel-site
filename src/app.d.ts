@@ -1,12 +1,21 @@
-// See https://svelte.dev/docs/kit/types#app.d.ts
-// for information about these interfaces
+import type { Locale } from '$lib/i18n/locales';
+import type { AiBinding } from '$lib/i18n/roadmap-translation';
+
 declare global {
+	interface Window {
+		minepanelSetLocale(locale: string): boolean;
+	}
+
 	namespace App {
-		// interface Error {}
-		// interface Locals {}
-		// interface PageData {}
-		// interface PageState {}
-		// interface Platform {}
+		interface Locals {
+			locale: Locale;
+		}
+
+		interface Platform {
+			env: {
+				AI?: AiBinding;
+			};
+		}
 	}
 }
 

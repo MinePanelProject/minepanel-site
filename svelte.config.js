@@ -8,12 +8,13 @@ const config = {
 	kit: {
 		adapter: adapter({
 			config: 'wrangler.jsonc',
+			platformProxy: { remoteBindings: false },
 			routes: {
 				// All routes match the function (include: ['/*']); `<all>`
 				// excludes build artifacts, static files, and prerendered routes
-				// at build time. The landing page is served at runtime
-				// (`prerender = false`, 12h edge cache), so the function
-				// re-fetches site data automatically — no manual redeploys.
+				// at build time. The homepage and privacy notice are rendered at runtime
+				// (`prerender = false`), so the function resolves locale and roadmap data
+				// per request; no manual redeploys are needed.
 				include: ['/*'],
 				exclude: ['<all>']
 			}

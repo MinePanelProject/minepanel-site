@@ -1,4 +1,15 @@
-import type { Feature, SiteContent, SiteTeamMember, StackEntry, TeamMember } from './types';
+import { getMessages } from '$lib/i18n/messages';
+import type { Locale } from '$lib/i18n/locales';
+import type {
+	Feature,
+	FeatureKind,
+	NavCopy,
+	RoleCardContent,
+	RoadmapKey,
+	SiteContent,
+	SiteTeamMember,
+	TeamMember
+} from './types';
 
 const teamSource = [
 	{
@@ -20,116 +31,164 @@ const teamSource = [
 	}
 ] satisfies SiteTeamMember[];
 
-const team = teamSource.map(
-	(member): TeamMember => ({
-		...member,
-		avatarSrc: member.avatar ?? `https://avatars.githubusercontent.com/u/${member.githubId}?v=4&size=128`
-	})
-);
+const FEATURE_KINDS: FeatureKind[] = ['deploy', 'docker', 'network', 'roles', 'metrics', 'security'];
+
 export const SITE_URL = 'https://minepanel.xyz';
+export const WEB_APP_URL = 'https://app.minepanel.xyz';
 
 export const MINEPANEL_REPOSITORIES = {
 	organization: 'https://github.com/MinePanelProject',
 	backend: 'https://github.com/MinePanelProject/minepanel-backend',
-	dashboard: 'https://github.com/MinePanelProject/minepanel-pwa',
+	webApp: 'https://github.com/MinePanelProject/minepanel-pwa',
 	site: 'https://github.com/MinePanelProject/minepanel-site'
 } as const;
 
-export const SITE_CONTENT = {
-	metadata: {
-		title: 'MinePanel - Self-Hosted Minecraft Server Manager',
-		tagline: 'Self-hosted Minecraft server management, the right way.',
-		description:
-			'A single <code>docker compose up</code> brings up the entire stack on your own machine. No required hosted control plane, no cloud lock-in. Full control.',
-		seoDescription:
-			'Self-hosted Minecraft server management panel. Run the backend, database, and Minecraft servers on your own hardware with Docker.',
-		heroDescription: {
-			before: 'A single ',
-			command: 'docker compose up',
-			after: ' brings up the stack on your own machine. No cloud lock-in. Full control.'
-		}
-	},
-	githubHref: MINEPANEL_REPOSITORIES.organization,
-	features: [
-		{
-			icon: '⚡',
-			title: 'One-Command Deploy',
-			description:
-				'The full stack - backend, database and MC servers - runs on your hardware with a single command. No required hosted control plane, no cloud lock-in.',
-			coming: false,
-			accent: null
+export const DEPLOY_HREF = `${MINEPANEL_REPOSITORIES.backend}#quick-deploy`;
+export const DEPLOYMENT_GUIDE_URL = `${MINEPANEL_REPOSITORIES.backend}/blob/master/docs/deployment.md`;
+export const LICENSE_URL = `${MINEPANEL_REPOSITORIES.site}/blob/main/LICENSE`;
+
+const NAV_COPY: NavCopy = {
+	ariaLabel: 'Main navigation',
+	overview: 'Overview',
+	features: 'Features',
+	roles: 'Admins & Players',
+	selfhost: 'Self-hosting',
+	roadmap: 'Roadmap',
+	team: 'Team',
+	github: 'GitHub',
+	openNavigation: 'Open navigation',
+	closeNavigation: 'Close navigation',
+	selectLanguage: 'Select language',
+	availableLanguages: 'Available languages',
+	continentEurope: 'Europe',
+	continentAsia: 'Asia'
+};
+
+const ROADMAP_SOURCE_URLS: Record<RoadmapKey, string> = {
+	backend: `${MINEPANEL_REPOSITORIES.backend}/blob/master/roadmap.json`,
+	web: `${MINEPANEL_REPOSITORIES.webApp}/blob/master/roadmap.json`,
+	mobile: `${MINEPANEL_REPOSITORIES.organization}/minepanel-mobile/blob/master/roadmap.json`
+};
+
+function buildSiteContent(locale: Locale): SiteContent {
+	const messages = getMessages(locale);
+	const team: TeamMember[] = teamSource.map((member) => ({
+		...member,
+		avatarSrc: member.avatar ?? `https://avatars.githubusercontent.com/u/${member.githubId}?v=4&size=128`
+	}));
+
+	const features: Feature[] = FEATURE_KINDS.map((kind) => ({
+		kind,
+		heading: messages.features.items[kind].heading,
+		description: messages.features.items[kind].description
+	}));
+
+	const roleCard = (role: 'admin' | 'player', availableState: 'live' | 'neutral'): RoleCardContent => {
+		const copy = messages.roles.cards[role];
+		return {
+			role,
+			title: copy.title,
+			headline: copy.headline,
+			description: copy.description,
+			available: {
+				badge: { label: copy.availableBadge, state: availableState },
+				lines: [...copy.availableLines]
+			},
+			planned: {
+				badge: { label: copy.plannedBadge, state: 'planned' },
+				lines: [...copy.plannedLines]
+			}
+		};
+	};
+
+	const tracks = (['backend', 'web', 'mobile'] as const).reduce(
+		(acc, key) => {
+			acc[key] = {
+				...messages.roadmap.tracks[key],
+				sourceUrl: ROADMAP_SOURCE_URLS[key]
+			};
+			return acc;
 		},
-		{
-			icon: '🐳',
-			title: 'Docker-Native',
-			description:
-				'Each Minecraft server runs in its own isolated container, controlled through a local Docker socket (rootful by default; rootless via DOCKER_SOCKET).',
-			coming: false,
-			accent: null
+		{} as SiteContent['roadmap']['tracks']
+	);
+
+	return {
+		metadata: { ...messages.metadata },
+		nav: NAV_COPY,
+		hero: {
+			badge: { label: messages.hero.badge, state: 'planned' },
+			heading: messages.hero.heading,
+			headingAccent: messages.hero.headingAccent,
+			descriptor: messages.hero.descriptor,
+			copy: messages.hero.copy,
+			primaryAction: { label: messages.hero.primaryAction, href: DEPLOY_HREF },
+			secondaryAction: { label: messages.hero.secondaryAction, href: WEB_APP_URL },
+			note: [...messages.hero.note],
+			scrollLabel: messages.hero.scrollLabel
 		},
-		{
-			icon: '🔗',
-			title: 'Multi-Backend',
-			description:
-				'The hosted PWA discovers independent self-hosted backends. Cross-origin auth uses HttpOnly CHIPS Partitioned cookies coordinated with Web Locks on supported browsers; PKCE remains only a possible future compatibility option.',
-			coming: false,
-			accent: null
+		features: {
+			section: { ...messages.features.section },
+			items: features
 		},
-		{
-			icon: '🛡️',
-			title: 'Role System',
-			description:
-				'Three roles: ADMIN, MOD, USER. MODs get granular per-server permissions without full admin access - built-in PBAC.',
-			coming: false,
-			accent: null
+		roles: {
+			section: { ...messages.roles.section },
+			server: { ...messages.roles.server },
+			cards: [roleCard('admin', 'live'), roleCard('player', 'neutral')]
 		},
-		{
-			icon: '📡',
-			title: 'Real-Time Events',
-			description:
-				'Host metrics (CPU, RAM, disk) pushed to admins via WebSocket. Live per-server stats, console logs, and player events land in later phases.',
-			coming: false,
-			accent: null
+		selfHost: {
+			section: { ...messages.selfHost.section },
+			body: messages.selfHost.body,
+			buttonLabel: messages.selfHost.buttonLabel,
+			buttonHref: DEPLOYMENT_GUIDE_URL,
+			diagram: {
+				...messages.selfHost.diagram,
+				containers: [...messages.selfHost.diagram.containers]
+			}
 		},
-		{
-			icon: '🔒',
-			title: 'Security First',
-			description:
-				'JWT via HttpOnly cookies, rate limiting, Helmet security headers, input validation, and Docker socket guardrails.',
-			coming: false,
-			accent: null
+		roadmap: {
+			section: { ...messages.roadmap.section },
+			tracks,
+			ui: {
+				tabsAria: messages.roadmap.tabsAria,
+				statusAria: messages.roadmap.statusAria,
+				statusDone: messages.roadmap.statusDone,
+				statusInProgress: messages.roadmap.statusInProgress,
+				statusFuture: messages.roadmap.statusFuture,
+				phasesCompleted: messages.roadmap.phasesCompleted,
+				sourceOnGitHub: messages.roadmap.sourceOnGitHub,
+				phaseCompletion: messages.roadmap.phaseCompletion,
+				percentComplete: messages.roadmap.percentComplete,
+				phaseCount: messages.roadmap.phaseCount,
+				phaseCountPlural: messages.roadmap.phaseCountPlural,
+				planned: messages.roadmap.planned,
+				unavailable: messages.roadmap.unavailable,
+				statusDoneBadge: messages.roadmap.statusDoneBadge,
+				statusWipBadge: messages.roadmap.statusWipBadge,
+				statusPlannedBadge: messages.roadmap.statusPlannedBadge,
+				statusFutureBadge: messages.roadmap.statusFutureBadge,
+				snapshot: messages.roadmap.snapshot,
+				snapshotWithDate: messages.roadmap.snapshotWithDate
+			}
 		},
-		{
-			icon: '📱',
-			title: 'Mobile App',
-			description:
-				'KMP app for iOS and Android. Not just for admins - players get their own portal: server status, access requests, push notifications, and profile.',
-			coming: true,
-			accent: 'aqua'
+		team: {
+			section: { ...messages.team.section },
+			label: messages.team.label,
+			buttonLabel: messages.team.buttonLabel,
+			buttonHref: MINEPANEL_REPOSITORIES.organization,
+			members: team
 		},
-		{
-			icon: '👤',
-			title: 'Player Portal',
-			description:
-				'Unlike other MC panels, MinePanel is built for players too. Server discovery and access requests already exist; the richer player portal - Minecraft profile, playtime, and notifications - arrives in later phases.',
-			coming: true,
-			accent: 'yellow'
-		}
-	] satisfies Feature[],
-	stack: [
-		{ label: 'TypeScript 5', type: 'lang' },
-		{ label: 'NestJS v11', type: 'lang' },
-		{ label: 'Bun 1.3', type: 'lang' },
-		{ label: 'PostgreSQL 16', type: 'db' },
-		{ label: 'Drizzle ORM', type: 'db' },
-		{ label: 'Docker / Dockerode', type: 'infra' },
-		{ label: 'Caddy (auto-HTTPS)', type: 'infra' },
-		{ label: 'JWT · HttpOnly Cookies', type: 'auth' },
-		{ label: '2FA · TOTP', type: 'auth' },
-		{ label: 'Socket.IO (WebSocket)', type: 'lang' },
-		{ label: 'Helmet · Throttler', type: 'auth' },
-		{ label: 'RCON via docker exec (rcon-cli)', type: 'infra' },
-		{ label: 'GitHub Actions CI/CD', type: 'infra' }
-	] satisfies StackEntry[],
-	team
-} satisfies SiteContent;
+		footer: { ...messages.footer }
+	};
+}
+
+export const SITE_CONTENT = buildSiteContent('en');
+
+const CONTENT_CACHE: Partial<Record<Locale, SiteContent>> = { en: SITE_CONTENT };
+
+export function getSiteContent(locale: Locale): SiteContent {
+	const cached = CONTENT_CACHE[locale];
+	if (cached) return cached;
+	const content = buildSiteContent(locale);
+	CONTENT_CACHE[locale] = content;
+	return content;
+}
