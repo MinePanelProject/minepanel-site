@@ -25,7 +25,9 @@ const OID_PATTERN = /^[0-9a-f]{40}([0-9a-f]{24})?$/;
 const ZERO_OID = /^0+$/;
 const COMMAND_TIMEOUT_MS = 900_000;
 const LOCK_WAIT_MS = 15_000;
-const LOCK_STALE_MS = 15 * 60_000;
+// Only an unreadable/corrupt lock (no usable pid) older than this window is
+// reclaimed; a live pid is never stolen however long it has been running.
+const LOCK_CORRUPT_STALE_MS = 15 * 60_000;
 
 // Documentation-only paths. Everything else (src/, static/, tests/, package.json,
 // bun.lock, playwright/wrangler/svelte configuration, workflows) runs the full gate.
@@ -90,15 +92,22 @@ const runStep = (command, args, cwd) => {
   return { ok: true, elapsed, output: '' };
 };
 
-const hashFiles = (root, relativeFiles) => {
+const gitBlob = (root, oid, relative) => {
+  const result = spawnSync('git', ['cat-file', 'blob', `${oid}:${relative}`], {
+    cwd: root,
+    maxBuffer: 16 * 1024 * 1024,
+  });
+  return result.status === 0 ? result.stdout : null;
+};
+
+// Hook/checker files are hashed from the pushed OID tree (git objects), not
+// from the working tree, so the cache key describes the tree being validated.
+export const hashFilesAtOid = (root, oid, relativeFiles) => {
   const hash = crypto.createHash('sha256');
   for (const relative of relativeFiles) {
     hash.update(relative);
-    try {
-      hash.update(fs.readFileSync(path.join(root, relative)));
-    } catch {
-      hash.update('missing');
-    }
+    const blob = gitBlob(root, oid, relative);
+    hash.update(blob === null ? 'missing' : blob);
   }
   return hash.digest('hex');
 };
@@ -108,7 +117,7 @@ const toolFingerprint = () => {
   return [os.platform(), os.arch(), process.versions.node, bun.status === 0 ? bun.stdout.trim() : 'bun-missing'].join('|');
 };
 
-const HASHED_FILES = [
+export const HASHED_FILES = [
   '.githooks/pre-push',
   'scripts/pre-push.mjs',
   'scripts/install-git-hooks.mjs',
@@ -116,11 +125,11 @@ const HASHED_FILES = [
   'package.json',
 ];
 
-const cacheKey = (root, entry, scope) =>
+export const cacheKey = (root, entry, scope) =>
   crypto
     .createHash('sha256')
     .update(JSON.stringify({ schema: SCHEMA, version: VALIDATION_VERSION, tier: entry.tier, oid: entry.oid, scope }))
-    .update(hashFiles(root, HASHED_FILES))
+    .update(hashFilesAtOid(root, entry.oid, HASHED_FILES))
     .update(toolFingerprint())
     .digest('hex')
     .slice(0, 32);
@@ -143,36 +152,62 @@ const writeCache = (file, payload) => {
   fs.renameSync(tmp, file);
 };
 
-const acquireLock = (cacheRoot) => {
+const isPidAlive = (pid) => {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    // EPERM means the process exists but belongs to another user.
+    return error instanceof Error && error.code === 'EPERM';
+  }
+};
+
+// A held lock is only reclaimed when its pid is no longer alive. A live pid is
+// respected however long it has been running (no time-based steal), so two
+// validations never run concurrently on a slow host. A corrupt/unreadable lock
+// without a usable pid is reclaimed only after LOCK_CORRUPT_STALE_MS.
+export const acquireLock = (cacheRoot, options = {}) => {
+  const waitMs = options.waitMs ?? LOCK_WAIT_MS;
+  const corruptStaleMs = options.corruptStaleMs ?? LOCK_CORRUPT_STALE_MS;
+  const now = options.now ?? (() => Date.now());
   const lockFile = path.join(cacheRoot, 'lock.json');
   fs.mkdirSync(cacheRoot, { recursive: true });
-  const deadline = Date.now() + LOCK_WAIT_MS;
+  const deadline = now() + waitMs;
   for (;;) {
     try {
       const fd = fs.openSync(lockFile, 'wx', 0o600);
-      fs.writeSync(fd, JSON.stringify({ pid: process.pid, startedAt: new Date().toISOString() }));
+      fs.writeSync(fd, JSON.stringify({ pid: process.pid, startedAt: new Date(now()).toISOString() }));
       fs.closeSync(fd);
       return lockFile;
     } catch {
+      let holderPid = null;
+      let stale = false;
+      let stat = null;
       try {
-        const stat = fs.statSync(lockFile);
+        stat = fs.statSync(lockFile);
+      } catch {
+        // lock disappeared between attempts: retry acquisition immediately
+        continue;
+      }
+      try {
         const held = JSON.parse(fs.readFileSync(lockFile, 'utf8'));
-        const alive = typeof held.pid === 'number' && (() => {
-          try {
-            process.kill(held.pid, 0);
-            return true;
-          } catch {
-            return false;
-          }
-        })();
-        if (!alive || Date.now() - stat.mtimeMs > LOCK_STALE_MS) {
-          fs.rmSync(lockFile, { force: true });
-          continue;
+        if (typeof held.pid === 'number' && Number.isInteger(held.pid)) {
+          holderPid = held.pid;
+          stale = !isPidAlive(holderPid);
+        } else {
+          stale = now() - stat.mtimeMs > corruptStaleMs;
         }
       } catch {
-        // lock disappeared or is unreadable: retry acquisition
+        stale = now() - stat.mtimeMs > corruptStaleMs;
       }
-      if (Date.now() > deadline) throw new Error(`another pre-push validation holds ${lockFile}`);
+      if (stale) {
+        fs.rmSync(lockFile, { force: true });
+        continue;
+      }
+      if (now() > deadline) {
+        const holder = holderPid === null ? '' : ` (pid ${holderPid})`;
+        throw new Error(`another pre-push validation holds ${lockFile}${holder}; wait for it to finish`);
+      }
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250);
     }
   }
@@ -180,6 +215,19 @@ const acquireLock = (cacheRoot) => {
 
 const releaseLock = (lockFile) => {
   if (lockFile) fs.rmSync(lockFile, { force: true });
+};
+
+// Files the pushed tree must contain for the hook to validate it at all; a
+// branch that predates the local-gates contract fails closed instead of
+// silently skipping validation.
+const assertTargetTree = (root, oid, tier) => {
+  const required = ['.githooks/pre-push', 'scripts/check-docs.mjs'];
+  if (tier !== 'docs') required.push('scripts/pre-push.mjs', 'package.json');
+  for (const relative of required) {
+    if (git(root, ['cat-file', '-e', `${oid}:${relative}`]).status !== 0) {
+      throw new Error(`target commit ${oid} lacks ${relative}; branch predates the local pre-push contract, merge or rebase onto the default branch`);
+    }
+  }
 };
 
 const FULL_STEPS = (docsScript) => [
@@ -216,15 +264,39 @@ const workerdBinary = (root) => {
 
 // The SvelteKit build runs the Cloudflare adapter through workerd. Some hosts
 // (for example an arm64 Raspberry Pi kernel whose address space the bundled
-// tcmalloc cannot map) cannot start workerd at all. That is an environment
-// limitation, never a pass: build coverage is reported as unsupported and the
-// CI `build` job remains authoritative.
+// tcmalloc cannot map) cannot start workerd at all. Only that explicit abort
+// signature is a host limitation and may be recorded as check-only coverage;
+// a missing binary after install, a timeout or any other crash is a probe
+// error and fails the validation instead of downgrading to check-only.
+export const WORKERD_UNSUPPORTED_PATTERNS = [
+  /MmapAligned\(\) failed/,
+  /Out of memory trying to allocate internal tcmalloc data/,
+];
+
+export const classifyWorkerdProbe = ({ error = null, status = null, signal = null, stdout = '', stderr = '' } = {}) => {
+  if (error) {
+    return { kind: 'error', detail: `workerd --version failed to run: ${error.message}` };
+  }
+  if (status === 0) return { kind: 'ok', detail: 'workerd runs on this host' };
+  const output = `${stderr}\n${stdout}`;
+  if ((status === 134 || signal === 'SIGABRT') && WORKERD_UNSUPPORTED_PATTERNS.some((pattern) => pattern.test(output))) {
+    return {
+      kind: 'unsupported',
+      detail: 'workerd --version aborted with the tcmalloc address-space mapping failure (host limitation)',
+    };
+  }
+  return { kind: 'error', detail: `workerd --version exited ${status ?? signal ?? 'unknown'}` };
+};
+
 const probeWorkerd = (root) => {
   const binary = workerdBinary(root);
-  if (binary === null) return { ok: false, detail: 'workerd binary not found after install' };
-  const result = spawnSync(binary, ['--version'], { encoding: 'utf8', timeout: 30_000 });
-  if (result.status === 0) return { ok: true, detail: 'workerd runs on this host' };
-  return { ok: false, detail: `workerd --version exited ${result.status ?? result.signal ?? 'unknown'}` };
+  if (binary === null) return { kind: 'error', detail: 'workerd binary not found after install' };
+  const result = spawnSync(binary, ['--version'], {
+    encoding: 'utf8',
+    timeout: 30_000,
+    maxBuffer: 4 * 1024 * 1024,
+  });
+  return classifyWorkerdProbe(result);
 };
 
 const DOCS_STEPS = (docsScript) => [['check:docs', process.execPath, [docsScript]]];
@@ -305,15 +377,16 @@ const main = () => {
       if (readCache(cacheFile, { ...check, key })) {
         const cachedCoverage = (() => {
           try {
-            return JSON.parse(fs.readFileSync(cacheFile, 'utf8')).coverage ?? 'full';
+            return JSON.parse(fs.readFileSync(cacheFile, 'utf8')).coverage ?? 'unlabelled';
           } catch {
-            return 'full';
+            return 'unlabelled';
           }
         })();
         log(`${check.ref} ${check.oid.slice(0, 12)} ${check.tier} gate: cache hit (${cachedCoverage})`);
         continue;
       }
       log(`${check.ref} ${check.oid.slice(0, 12)} ${check.tier} gate (${check.reason})`);
+      assertTargetTree(root, check.oid, check.tier);
       const tmp = path.join(cacheRoot, 'tmp', `${check.oid.slice(0, 12)}-${crypto.randomBytes(4).toString('hex')}`);
       tempDirs.push(tmp);
       const added = git(root, ['worktree', 'add', '--detach', tmp, check.oid]);
@@ -322,9 +395,13 @@ const main = () => {
         return;
       }
       fs.mkdirSync(path.join(cacheRoot, 'cache', check.tier), { recursive: true });
-      const docsScript = path.join(root, 'scripts', 'check-docs.mjs');
+      // Run the pushed tree's own documentation checker against the pushed tree.
+      const docsScript = path.join(tmp, 'scripts', 'check-docs.mjs');
       let ok = true;
-      let coverage = 'full';
+      // Coverage labels the checks actually run: docs-only is "docs" (never
+      // "full"); full tier is "full" when build ran, or an explicit check-only
+      // note for the documented workerd host limitation.
+      let coverage = check.tier === 'docs' ? 'docs' : 'full';
       if (check.tier === 'docs') {
         ok = runSteps(tmp, DOCS_STEPS(docsScript));
       } else {
@@ -332,12 +409,15 @@ const main = () => {
         ok = runSteps(tmp, FULL_STEPS(docsScript));
         if (ok) {
           const probe = probeWorkerd(tmp);
-          if (probe.ok) {
+          if (probe.kind === 'ok') {
             ok = runSteps(tmp, BUILD_STEPS);
-          } else {
+          } else if (probe.kind === 'unsupported') {
             coverage = `check-only: build unsupported on this host (${probe.detail}); CI build job is authoritative`;
             log(`build UNSUPPORTED: ${probe.detail}`);
             log('coverage gap recorded, not a build pass: the CI `build` job is authoritative for the Cloudflare Pages output');
+          } else {
+            log(`build probe FAILED: ${probe.detail}`);
+            ok = false;
           }
         }
       }

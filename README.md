@@ -16,9 +16,10 @@ bun install            # install dependencies
 bun run dev            # Vite dev server with HMR
 bun run check          # svelte-check type checks
 bun run build          # build the Cloudflare Pages output
-bun run pages:preview  # serve the build locally (wrangler pages dev)
+bun run pages:preview  # serve the build locally (scripts/pages-preview.mjs, wrangler pages dev)
 bun run parity         # Playwright behavior and accessibility suite (live roadmap URLs + wrangler)
 bun run check:docs     # documentation link/path/script integrity check
+bun run test:scripts   # node --test suites for the local gate scripts
 bun run hooks:install  # install the shared local pre-push hook (once per clone)
 bun run hooks:check    # verify the installed local pre-push hook
 ```
@@ -61,7 +62,7 @@ core-feature cards, admin/player role cards, the self-hosted architecture diagra
 presentation labels, team data, GitHub links, and avatar assets. Static copy changes require a
 minepanel-site deployment.
 
-`src/routes/+page.server.ts` calls `loadSiteData()` at runtime. The loader fetches and validates only
+`src/routes/[[locale=locale]]/+page.server.ts` calls `loadSiteData()` at runtime. The loader fetches and validates only
 roadmap JSON from each implementation repository:
 
 - [`roadmap.json`](https://github.com/MinePanelProject/minepanel-backend/blob/master/roadmap.json) from `minepanel-backend`

@@ -7,7 +7,7 @@ This document describes how the SvelteKit codebase is deployed to **Cloudflare P
 
 `adapter-cloudflare` emits static assets plus a Pages Worker. The root layout keeps SSR enabled,
 CSR disabled, and prerendering enabled by default. The homepage opts out with
-`src/routes/+page.server.ts` (`prerender = false`) because it combines local typed presentation
+`src/routes/[[locale=locale]]/+page.server.ts` (`prerender = false`) because it combines local typed presentation
 content with validated roadmap JSON fetched at request time and sends `no-cache, must-revalidate`,
 so a fresh deployment is visible immediately. The `/privacy` route also opts out (`prerender = false`)
 so its content can be rendered in the request locale; the sitemap and static assets remain
@@ -77,12 +77,15 @@ and `DEVELOPMENT.md`.
 
 | Changed paths | Jobs |
 |---------------|------|
-| Documentation only (`README.md`, `AGENTS.md`, `LICENSE`, `docs/**`, `.github/FUNDING.yml`, `.vscode/**`) | `docs` — `bun run check:docs` (relative Markdown links, repository paths quoted in the docs, documented `package.json` scripts) |
-| Anything else | `build` — pinned Bun `1.3.14` and Node from `.node-version`, `bun install --frozen-lockfile`, `bun run check`, `bun run build`, Cloudflare Pages output assertions (`.svelte-kit/cloudflare`), `bun run check:docs` |
+| Documentation only (`README.md`, `AGENTS.md`, `LICENSE`, `docs/**`, `.github/FUNDING.yml`, `.vscode/**`) | `docs` — `bun run check:docs` (inline, reference-style, angle-bracket and root-absolute Markdown links, repository paths quoted in the docs including `path:line`, documented `package.json` scripts) and `bun run test:scripts` |
+| Anything else | `build` — pinned Bun `1.3.14` and Node from `.node-version`, `bun install --frozen-lockfile`, `bun run check`, `bun run build`, Cloudflare Pages output assertions (`.svelte-kit/cloudflare`), `bun run check:docs`, `bun run test:scripts` |
 
-Manual runs (`workflow_dispatch`) run every job, including `parity`. Pull-request runs cancel
-superseded runs of the same ref; pushes to `main` serialize. The Bun install cache is cached by
-`bun.lock` hash; the `gate` job is the always-run aggregate status.
+An empty diff or an unclassifiable event (missing base, unknown object, diff failure) falls back
+conservatively to the full gate: the classifier never emits `code=false docs=false`, and the `gate`
+job rejects any run where no gate was selected (`code` and `docs` both false), a selected job that
+did not succeed, and an unselected job that was not `skipped`. `workflow_dispatch` runs both gates.
+Pull-request runs cancel superseded runs of the same ref; pushes to `main` serialize. The Bun
+install cache is cached by `bun.lock` hash; the `gate` job is the always-run aggregate status.
 
 `bun run parity` (Playwright) is **owner-gated**, not part of the default PR/push path: it renders
 the built Cloudflare worker through `wrangler pages dev` (a workerd-capable host) and the homepage
@@ -101,15 +104,24 @@ never modifies `core.hooksPath` (local or global). One existing legacy `pre-push
 as `pre-push.pre-minepanel-legacy` and chained. Never bypass it with `--no-verify`.
 
 The hook validates the outgoing OID(s) from git's pre-push input in a temporary detached worktree:
-documentation-only changes run `check:docs`; everything else (new branches, tags, multiple refs,
-unknown base) runs `bun install --frozen-lockfile`, `check:docs`, `check` and then `build` with
-Cloudflare Pages output assertions. The build runs the Cloudflare adapter through `workerd`; on a
-host where `workerd` cannot start (for example an arm64 Raspberry Pi kernel that rejects the bundled
-tcmalloc mapping) the hook probes `workerd --version`, records an explicit `check-only: build
-unsupported on this host` coverage note and never reports that as a build pass — the CI `build` job
-remains authoritative for the Cloudflare Pages output. Successful runs are cached per commit under
-`${XDG_CACHE_HOME:-~/.cache}/minepanel-pre-push/site-<repo-key>/`; failures are never cached.
-`parity` is not run by the hook (see above) — it stays a manual, network-dependent gate.
+documentation-only changes run the pushed tree's own `check:docs` and record coverage `docs`;
+everything else (new branches, tags, multiple refs, unknown base) runs `bun install --frozen-lockfile`,
+`check:docs`, `check`, then probes `workerd --version` and runs `build` with Cloudflare Pages output
+assertions (coverage `full`). The build runs the Cloudflare adapter through `workerd`; only the
+explicit arm64 tcmalloc abort signature (`MmapAligned() failed` / `Out of memory trying to allocate
+internal tcmalloc data`, SIGABRT/134) is recorded as `check-only: build unsupported on this host`
+coverage. A missing `workerd` binary after install, a probe timeout or any other crash fails the
+validation and is never cached. The CI `build` job remains authoritative for the Cloudflare Pages
+output. A target tree that lacks the tracked hook or `scripts/check-docs.mjs` fails closed instead of
+skipping validation.
+
+The per-repository lock is only reclaimed when its recorded pid is no longer alive (a live pid is
+respected however long it runs); a corrupt lock without a usable pid is reclaimed after 15 minutes.
+Successful runs are cached per commit under
+`${XDG_CACHE_HOME:-~/.cache}/minepanel-pre-push/site-<repo-key>/`; the key covers the OID, the
+changed paths, the hook and checker files read from the pushed OID tree (not the working tree) and
+the local Node/Bun versions. Failures are never cached. `parity` is not run by the hook (see above)
+— it stays a manual, network-dependent gate.
 
 ## Verification
 
@@ -127,6 +139,8 @@ remains authoritative for the Cloudflare Pages output. Successful runs are cache
 
 - `bun run check` validates the Svelte and TypeScript source.
 - `bun run build` produces `.svelte-kit/cloudflare`.
+- `bun run check:docs` validates documentation links (inline, reference-style, angle-bracket and root-absolute routes), quoted repository paths and documented scripts.
+- `bun run test:scripts` runs the `node --test` suites for the local gate scripts.
 - `bun run parity` runs the Playwright behavior, accessibility, responsive, asset, and data-layer suite.
 
 The homepage advertises `/llms.txt` with the standard `describedby` link relation as an additive, consumer-dependent discovery hint; it is not required for search indexing.
