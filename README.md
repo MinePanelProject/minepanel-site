@@ -17,7 +17,8 @@ bun run dev            # Vite dev server with HMR
 bun run check          # svelte-check type checks
 bun run build          # build the Cloudflare Pages output
 bun run pages:preview  # serve the build locally (scripts/pages-preview.mjs, wrangler pages dev)
-bun run parity         # Playwright behavior and accessibility suite (live roadmap URLs + wrangler)
+bun run parity         # Playwright behavior/accessibility suite (committed roadmap fixtures + wrangler preview)
+bun run check:upstream # live HTTP 200 + envelope check of the three upstream roadmap URLs (scheduled)
 bun run check:docs     # documentation link/path/script integrity check
 bun run test:scripts   # node --test suites for the local gate scripts
 bun run hooks:install  # install the shared local pre-push hook (once per clone)

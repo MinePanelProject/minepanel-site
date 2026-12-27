@@ -15,6 +15,7 @@
 		"parity": "playwright test",
 		"check:docs": "node scripts/check-docs.mjs",
 		"test:scripts": "node --test scripts/*.test.mjs",
+		"check:upstream": "bun scripts/check-upstream-roadmaps.mjs",
 		"hooks:install": "node scripts/install-git-hooks.mjs --install",
 		"hooks:check": "node scripts/install-git-hooks.mjs --check"
 	},

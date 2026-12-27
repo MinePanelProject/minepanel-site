@@ -88,12 +88,17 @@ Pull-request runs cancel superseded runs of the same ref; pushes to `main` seria
 install cache is cached by `bun.lock` hash; the `gate` job is the always-run aggregate status.
 
 `bun run parity` (Playwright) is **owner-gated**, not part of the default PR/push path: it renders
-the built Cloudflare worker through `wrangler pages dev` (a workerd-capable host) and the homepage
-loader fetches live roadmap JSON from `raw.githubusercontent.com` plus GitHub-hosted avatars at
-request time, so it cannot run deterministically offline or without network access. Run it locally
-on a host with network access and Chromium installed (`bunx playwright install chromium`), or
-dispatch the workflow manually from the Actions tab. Offline gates in CI (`check`, `build`) stay
-mandatory and are never skipped silently.
+the built Cloudflare worker through `wrangler pages dev` (a workerd-capable host). For deterministic
+runs, `scripts/pages-preview.mjs` serves committed snapshots from `tests/fixtures/roadmaps/` on a
+loopback HTTP server and passes the base URL to the worker as `ROADMAP_BASE_URL`; the worker still
+runs its normal fetch/validation path (the absent mobile snapshot returns 404, preserving the
+planned state), and Playwright stubs `avatars.githubusercontent.com` bytes and the Umami origin
+while keeping the request assertions. Production leaves `ROADMAP_BASE_URL` unset, so it fetches the
+live `raw.githubusercontent.com` default. The scheduled `.github/workflows/upstream-roadmaps.yml`
+workflow runs `bun run check:upstream` against the real URLs (200 + `parseTrackEnvelope`; mobile 404
+reported as expected) without gating PRs or main pushes. Run parity locally with Chromium installed
+(`bunx playwright install chromium`), or dispatch the workflow manually from the Actions tab.
+Offline gates in CI (`check`, `build`) stay mandatory and are never skipped silently.
 
 ## Local pre-push gate
 

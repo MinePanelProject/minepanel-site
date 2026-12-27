@@ -14,6 +14,8 @@ declare global {
 		interface Platform {
 			env: {
 				AI?: AiBinding;
+				/** Optional base URL for roadmap fetches; defaults to raw.githubusercontent.com */
+				ROADMAP_BASE_URL?: string;
 			};
 		}
 	}

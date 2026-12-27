@@ -1,0 +1,169 @@
+{
+	"updatedAt": "2026-09-02",
+	"phases": [
+		{
+			"id": "1",
+			"label": "Phase 1",
+			"name": "Dashboard Shell",
+			"status": "completed",
+			"description": "The live discovery shell at app.minepanel.xyz: a static, installable React PWA that connects the browser directly to operator-selected self-hosted backends.",
+			"progress": 100,
+			"progressLabel": "100% complete",
+			"items": [
+				{
+					"text": "Deploy to app.minepanel.xyz via Cloudflare Pages",
+					"done": true
+				},
+				{
+					"text": "Multi-backend instance registry (IndexedDB, local metadata only)",
+					"done": true
+				},
+				{
+					"text": "Strict origin validation (public HTTPS DNS only; rejects IPs, localhost, .local)",
+					"done": true
+				},
+				{
+					"text": "Backend probe via public GET /api/info (name & version)",
+					"done": true
+				},
+				{
+					"text": "Installable PWA with same-origin app-shell caching",
+					"done": true
+				},
+				{
+					"text": "Security headers, strict CSP and SPA fallback on Cloudflare Pages",
+					"done": true
+				},
+				{
+					"text": "Unit tests for origin validation, instance registry and backend client",
+					"done": true
+				}
+			]
+		},
+		{
+			"id": "1.5",
+			"label": "Phase 1.5",
+			"name": "Hosted Authentication",
+			"status": "completed",
+			"description": "The supported protocol-1 hosted-auth contract is complete: CHIPS partitioned HttpOnly cookies + Web Locks for hosted sessions, with local auth, Google auth, TOTP, account security, and first-admin setup. CHIPS/Web Locks are not universal across browsers.",
+			"progress": 100,
+			"progressLabel": "100% complete",
+			"items": [
+				{
+					"text": "Capability discovery from /api/info",
+					"done": true
+				},
+				{
+					"text": "Local login, registration, and PENDING-account handling",
+					"done": true
+				},
+				{
+					"text": "Session restore with single-flight refresh and cross-tab/session termination",
+					"done": true
+				},
+				{
+					"text": "TOTP challenge, enrollment, backup codes, and disable",
+					"done": true
+				},
+				{
+					"text": "Google OAuth login and authenticated account linking",
+					"done": true
+				},
+				{
+					"text": "Password change and session management",
+					"done": true
+				},
+				{
+					"text": "First-admin setup",
+					"done": true
+				}
+			]
+		},
+		{
+			"id": "2",
+			"label": "Phase 2",
+			"name": "Dashboard Management",
+			"status": "completed",
+			"description": "Authenticated server management surface: lifecycle controls, access control, admin user management, MOD permission grants, and ADMIN host metrics over cookie-authenticated WebSocket telemetry.",
+			"progress": 100,
+			"progressLabel": "100% complete",
+			"items": [
+				{
+					"text": "Server list and lifecycle controls (create, start, stop, restart, delete)",
+					"done": true
+				},
+				{
+					"text": "Host metrics (CPU, RAM, disk) via cookie-authenticated WebSocket",
+					"done": true
+				},
+				{
+					"text": "Role-aware interface (ADMIN / MOD / USER, per-server permissions)",
+					"done": true
+				},
+				{
+					"text": "Access requests and approval flows (OPEN / REQUEST / PRIVATE) with requestable-server discovery",
+					"done": true
+				},
+				{
+					"text": "Admin user management and approval flows",
+					"done": true
+				},
+				{
+					"text": "MOD permission grants (global and per-server)",
+					"done": true
+				}
+			]
+		},
+		{
+			"id": "3",
+			"label": "Phase 3",
+			"name": "Operations",
+			"status": "future",
+			"description": "Player management, real-time console, backups, scheduled tasks, notifications, file manager, and plugin/mod management as the backend Phase 3 API lands.",
+			"progress": 0,
+			"progressLabel": null,
+			"items": [
+				{
+					"text": "Real-time console and server event stream",
+					"done": false
+				},
+				{
+					"text": "Backups and scheduled tasks",
+					"done": false
+				},
+				{
+					"text": "Notifications",
+					"done": false
+				},
+				{
+					"text": "File manager",
+					"done": false
+				},
+				{
+					"text": "Player management",
+					"done": false
+				},
+				{
+					"text": "Plugin and mod management",
+					"done": false
+				}
+			]
+		},
+		{
+			"id": "future-identity-authentication",
+			"label": "Future Identity / Authentication",
+			"name": "Optional Follow-ons",
+			"description": "Optional identity integrations that remain outside the completed hosted-authentication scope.",
+			"status": "future",
+			"progress": 0,
+			"progressLabel": null,
+			"items": [
+				{
+					"text": "[Optional] GitHub OAuth identity integration",
+					"done": false
+				}
+			]
+		}
+	],
+	"scope": "scope: MinePanel hosted dashboard (minepanel-pwa). This file is the PWA roadmap; it does not redefine the global backend project roadmap."
+}
