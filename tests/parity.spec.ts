@@ -531,8 +531,11 @@ test.describe('localization', () => {
 			]);
 		}
 		const italian = getMessages('it');
-		expect(italian.hero.copy).toContain('Gestisci i tuoi server.');
+		expect(italian.hero.copy).toContain(
+			'Gestisci i server che amministri e accedi a quelli su cui giochi.'
+		);
 		expect(italian.hero.copy).not.toContain('che gestisci');
+		expect(italian.roles.cards.admin.headline).toBe('Gestisci i tuoi server.');
 	});
 
 	test('server resolves locale from browser language, cookie, and RTL', async ({ request }) => {
