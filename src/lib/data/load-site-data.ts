@@ -3,7 +3,7 @@ import {
 	translateRoadmapEnvelope,
 	type RoadmapTranslationRuntime
 } from '$lib/i18n/roadmap-translation';
-import { BACKEND_ROADMAP_URL, MOBILE_ROADMAP_URL, WEB_APP_ROADMAP_URL } from './endpoints';
+import { ROADMAP_BASE_URL, roadmapUrls } from './endpoints';
 import { buildSiteData } from './validate';
 import type { SiteData } from './types';
 
@@ -53,18 +53,32 @@ async function fetchJson(url: string): Promise<unknown | null> {
 	}
 }
 
+type SiteRuntime = Omit<RoadmapTranslationRuntime, 'env'> & {
+	env?: NonNullable<RoadmapTranslationRuntime['env']> & { ROADMAP_BASE_URL?: string };
+};
+
+function resolveRoadmapUrls(runtime?: SiteRuntime) {
+	const configured = runtime?.env?.ROADMAP_BASE_URL;
+	const base =
+		typeof configured === 'string' && configured.trim() !== ''
+			? configured.trim()
+			: ROADMAP_BASE_URL;
+	return roadmapUrls(base);
+}
+
 /**
  * Fetch and normalize all site content at request time in the Cloudflare runtime.
  * Every endpoint is independent: a failure only degrades its own section.
  */
 export async function loadSiteData(
 	locale: Locale = 'en',
-	runtime?: RoadmapTranslationRuntime
+	runtime?: SiteRuntime
 ): Promise<SiteData> {
+	const urls = resolveRoadmapUrls(runtime);
 	const [backend, web, mobile] = await Promise.all([
-		fetchJson(BACKEND_ROADMAP_URL),
-		fetchJson(WEB_APP_ROADMAP_URL),
-		fetchJson(MOBILE_ROADMAP_URL)
+		fetchJson(urls.backend),
+		fetchJson(urls.web),
+		fetchJson(urls.mobile)
 	]);
 
 	const [translatedBackend, translatedWeb, translatedMobile] = await Promise.all([

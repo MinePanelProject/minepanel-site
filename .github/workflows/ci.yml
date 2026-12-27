@@ -161,10 +161,9 @@ jobs:
 
   # Playwright parity is intentionally NOT part of the default PR/push path:
   # the suite renders the built Cloudflare worker through `wrangler pages dev`
-  # (needs a workerd-capable host) and the homepage fetches live roadmap JSON
-  # from raw.githubusercontent.com plus GitHub-hosted avatars. It is therefore
-  # owner-gated: run it manually from the Actions tab or locally with
-  # `bun run parity` on a host with network + chromium.
+  # (needs a workerd-capable host) and needs Chromium plus the local preview
+  # fixture harness. It is therefore owner-gated: run it manually from the
+  # Actions tab or locally with `bun run parity`.
   parity:
     needs: [changes, build]
     if: github.event_name == 'workflow_dispatch'
@@ -193,7 +192,7 @@ jobs:
       - name: Install Chromium for Playwright
         run: bunx playwright install --with-deps chromium
 
-      - name: Playwright parity suite (live roadmap URLs)
+      - name: Playwright parity suite (fixture roadmap sources)
         run: bun run parity
 
   gate:

@@ -6,9 +6,8 @@
 // OID(s) reported on stdin by git in a temporary detached worktree so a dirty
 // checkout or HEAD != tip never gives a false result. Never pushes, never
 // commits, and has no bypass switch: CI remains the authority.
-// The Playwright parity suite is NOT part of this gate: it needs live network
-// (raw.githubusercontent.com roadmap JSON, avatars.githubusercontent.com) and
-// a workerd-capable host, so it stays an explicit local/owner-gated run.
+// The Playwright parity suite is NOT part of this gate: it needs a workerd-capable
+// host and Chromium, so it stays an explicit local/owner-gated run.
 
 import { spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';

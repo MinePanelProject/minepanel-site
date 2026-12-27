@@ -22,8 +22,13 @@ import {
 
 const CAND = 'http://127.0.0.1:8788';
 const pageErrors = new WeakMap<Page, string[]>();
+// 1x1 transparent PNG; parity must not depend on GitHub avatar availability.
+const AVATAR_PNG = Buffer.from(
+	'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M/wHwAF/gL+X1L5WQAAAABJRU5ErkJggg==',
+	'base64'
+);
 
-async function ready(page: Page, path = '/') {
+async function stubRemoteAssets(page: Page) {
 	// The analytics origin is exercised as a route stub: preview runs must neither depend on nor
 	// send data to the live tracking service. The requests themselves are still asserted below.
 	await page.route('https://umami.okazakee.dev/**', (route) => {
@@ -35,6 +40,14 @@ async function ready(page: Page, path = '/') {
 			body: isScript ? '' : JSON.stringify({ enabled: false })
 		});
 	});
+	// Avatars stay GitHub-hosted in markup, but the image bytes are stubbed locally.
+	await page.route('https://avatars.githubusercontent.com/**', (route) =>
+		route.fulfill({ status: 200, contentType: 'image/png', body: AVATAR_PNG })
+	);
+}
+
+async function ready(page: Page, path = '/') {
+	await stubRemoteAssets(page);
 	await page.goto(`${CAND}${path}`, { waitUntil: 'networkidle' });
 	await page.waitForSelector(path.endsWith('/privacy') ? '.legal-page' : '#features', {
 		timeout: 30000
@@ -233,7 +246,7 @@ test.describe('homepage redesign', () => {
 		await expect(button).toBeHidden();
 	});
 
-	test('roadmap renders live tracks with accessible tabs and disclosures', async ({ page }) => {
+	test('roadmap renders tracks with accessible tabs and disclosures', async ({ page }) => {
 		await ready(page);
 		await expect(page.locator('#roadmap .section-title')).toHaveText('Roadmap');
 		await expect(page.locator('.roadmap-tab')).toHaveCount(3);
@@ -475,6 +488,7 @@ test.describe('homepage redesign', () => {
 	test('content remains available with JavaScript disabled', async ({ browser }) => {
 		const context = await browser.newContext({ javaScriptEnabled: false });
 		const page = await context.newPage();
+		await stubRemoteAssets(page);
 		await page.goto(CAND, { waitUntil: 'networkidle' });
 		await expect(page.locator('h1')).toHaveText('MinePanel');
 		await expect(page.locator('.core-feature')).toHaveCount(6);
@@ -691,6 +705,9 @@ test.describe('localization', () => {
 					extraHTTPHeaders: { 'Accept-Language': code }
 				});
 				const page = await context.newPage();
+				await page.route('https://avatars.githubusercontent.com/**', (route) =>
+					route.fulfill({ status: 200, contentType: 'image/png', body: AVATAR_PNG })
+				);
 				await page.route('https://umami.okazakee.dev/**', (route) =>
 					route.fulfill({ status: 200, body: '' })
 				);
